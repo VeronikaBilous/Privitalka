@@ -3,7 +3,11 @@
 A phone-first web app for making a New Year greeting card from ready-made Ukrainian-style sets, your own photos and text, then saving it as PNG or JPG to send in messengers or post to stories.
 
 - **Owner / designer:** Вероніка, who works as **CitsyArt**. The product is credited "дизайн CitsyArt".
-- **Status (5 Dec 2026):** a working prototype, published as a Claude artifact: https://claude.ai/artifact/PscLrPKXafBAhjH9n2goFr. The artifact is **public**, so every republish goes live for anyone who has the link.
+- **Status (5 Dec 2026):** a working prototype, live in two places:
+  - **GitHub Pages:** https://veronikabilous.github.io/Privitalka/, served from `index.html` on `main` (root). Every push to `main` redeploys it in about a minute.
+  - **Claude artifact:** https://claude.ai/artifact/PscLrPKXafBAhjH9n2goFr. It does **not** update on push and must be republished separately (see section 8).
+  - Both are **public**: every push or republish goes live for anyone who has the link.
+- **Repository:** https://github.com/VeronikaBilous/Privitalka. It was made **public** on 5 Dec 2026 so the free plan can serve GitHub Pages. Everything committed, this file included, is visible to anyone.
 - **Deadline:** must be usable before New Year's Eve, 31 Dec 2026. The card copy says "2027".
 - **UI language:** Ukrainian only. All user-facing text is in Ukrainian; keep it that way unless the open question below is settled otherwise.
 
@@ -57,6 +61,10 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **File sizes in the export sheet** now use a non-breaking space ("87 КБ") so the number and unit never split across lines.
 - **The `downloads` capability was declared** on the artifact so the save button works inside Claude. Without it the page falls back to a "press and hold the image" hint.
 - **The artifact became public** after the first publish (the owner shared it). Republishing now needs `shared_live: "public"`.
+- **Saving on a laptop (5 Dec).** The save button only showed the press-and-hold hint whenever `claude.use("downloads")` was unavailable, which was useless on a laptop. It now tries, in order: Claude's `downloads.save`, then on touch devices `navigator.share({files})`, then an `<a download>` link. On a laptop the button reads «Зберегти на комп’ютер» and the hint mentions the Downloads folder and right-click «Зберегти зображення як…».
+- **The save button is purple, `#7C3AED`** (hover `#6D28D9`), at the owner's request. It is the one deliberate exception to the single kalyna-red accent in the UI palette. The rest of the UI, including «Готово» and the selected-format outline, is still red.
+- **Export sheet on phones (5 Dec).** The owner tested it on an Android phone. The hint no longer says «На iPhone…». Below 600px the preview now sits on top, PNG and JPG sit side by side, and the button is below them. Before, the narrow side column made the text wrap into many lines. Phone vs laptop (`pointer:coarse`) is checked every time the sheet opens, not only at page load.
+- **Renamed `Привіталка.html` → `index.html`** so GitHub Pages serves it at the site root.
 
 ---
 
@@ -70,7 +78,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 1. **Where the "дизайн CitsyArt" credit links to:** Instagram, Etsy or a website? It is plain text for now. Fix before launch.
 2. **The final graphics.** CitsyArt redraws the sets. Still open: how many sets at launch, by what date, and in what format she delivers (SVG, or PNG with transparency; which tool she draws in). See section 7 for the format the code expects.
-3. **Hosting and real offline mode.** The artifact cannot be offline or installable (see section 6). Pick a host (Netlify or GitHub Pages are the simple options) and a domain.
+3. **Real offline mode and a domain.** The host is settled: **GitHub Pages** (see the status at the top). Still open: the app is not yet offline or installable (manifest, service worker and self-hosted fonts are missing; see section 6), and there is no custom domain. It runs at `veronikabilous.github.io/Privitalka/`.
 4. **Does the audience actually want this?** Nobody can answer this from inside the chat. Suggested test: put the prototype in front of 10–15 people aged 18–30 by ~15 Dec, and watch whether they reach "Зберегти" and send the card on.
 5. **Monetisation.** Asked early on and never answered (free / paid sets / promo). It does not block launch.
 6. **UI language.** Asked early on and never answered explicitly. Currently Ukrainian only.
@@ -83,14 +91,16 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 **Inside the Claude artifact (the current prototype):**
 - It runs in a sandboxed frame. `alert`, `confirm`, `prompt`, `<a download>`, Web Share and **service workers are blocked**.
-- Saving goes through `claude.use("downloads")` → `downloads.save({filename, data: Blob})`. It resolves to `null` when unavailable; the code then shows the press-and-hold hint. In the Claude iOS app this opens the native share sheet.
+- Saving goes through `claude.use("downloads")` → `downloads.save({filename, data: Blob})`. It resolves to `null` when unavailable; the code then falls back to the share sheet or a download link, which the sandbox may block, and the hint explains press-and-hold or right-click. In the Claude iOS app this opens the native share sheet.
 - Only `data:` and `blob:` images load. Fonts load from Google Fonts. Any other network request is blocked.
 - The file input (`<input type=file accept="image/*">`) works and is how the gallery is reached.
 
+**On GitHub Pages** the page runs as an ordinary site, so `<a download>` and Web Share work. `claude.use` does not exist there, so `save()` goes straight to the share sheet (touch devices) or the download link (laptops).
+
 **For the real PWA launch** (still to do):
-- Add `manifest.webmanifest` (name "Привіталка", icons, `display: standalone`, theme colour `#D92B23`) and a service worker that precaches `index.html` and the fonts.
+- Add `manifest.webmanifest` (name "Привіталка", icons, `display: standalone`, theme colour `#D92B23`) and a service worker that precaches `index.html` and the fonts. On GitHub Pages the site lives under `/Privitalka/`, so use relative paths and set the manifest's `start_url` and `scope` to `./`.
 - **Self-host the fonts.** Google Fonts will not be available offline. Use woff2 with the Cyrillic subset.
-- Replace the `claude.use("downloads")` path with `navigator.share({files})` when `navigator.canShare` allows it, and otherwise fall back to an `<a download>` link.
+- ~~Replace the `claude.use("downloads")` path with `navigator.share` / `<a download>`.~~ Done on 5 Dec as a fallback chain (see section 3).
 - iPhone installation is not obvious (Safari → Поділитися → «На початковий екран»). The start screen already explains it.
 - iPhone photo picking converts HEIC automatically. Large photos are drawn scaled, but test memory with 12 MP+ images on older phones.
 
@@ -140,9 +150,12 @@ Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячи�
 
 - **Check syntax:** extract the script and run `node --check`.
 - **Look at it:** take a Playwright screenshot at 390×844 (phone) and 1280×820 (laptop). In a sandbox without network access the Google Fonts fall back, which is expected.
-- **Republish the artifact:**
-  - Use `publish_files` with slug `b93a04fb-af78-4cd8-a4b0-1fa16323be1d`, the latest `base_version`, `shared_live: "public"` and `artifact_title: "Привіталка"`.
+- **Deploy to GitHub Pages:** commit and push to `main`. The site updates in about a minute. Check it with `curl -s -o /dev/null -w "%{http_code}" https://veronikabilous.github.io/Privitalka/`.
+- **Republish the artifact:** this is a separate step and does not happen on push.
+  - Use `publish_files` with slug `b93a04fb-af78-4cd8-a4b0-1fa16323be1d`, `index.html` as the served file, the latest `base_version`, `shared_live: "public"` and `artifact_title: "Привіталка"`.
   - Keep the `downloads` capability declared.
+- **Git on this machine:** no `user.name` or `user.email` is configured globally. Commits have used `git -c user.name=VeronikaBilous -c user.email=VeronikaBilous@users.noreply.github.com commit …`, matching the earlier commits. The GitHub CLI (`gh`) is not installed, so GitHub settings are changed in the browser.
+- **Previewing a local file in the built-in browser:** `location.reload()` can serve a stale snapshot. Navigate to the `file:///` URL again to pick up edits.
 - **Before launch:**
   - Link the CitsyArt credit.
   - Replace the placeholder art.
