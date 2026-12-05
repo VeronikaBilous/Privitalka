@@ -292,11 +292,21 @@ function startSet(i){const s=SETS[i];S.lib=i;S.bg={set:i,i:s.bg0};S.layers=s.sta
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=f==='sq'?1080:1920;S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];if($('#ed').hidden)homePv();else{tools();pane();fit()}}
 function addText(t){change(()=>{S.layers.push(T(t,'Unbounded',SETS[S.lib].tx,W*.07,W/2,H/2));S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
-let dl=null;try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)pr.then(d=>{dl=d}).catch(()=>{})}catch(e){}
+let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+const HINT0=TOUCH?'На iPhone відкриється меню «Поділитися»: обери «Зберегти зображення» або одразу Telegram, Viber чи Instagram.':'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».';
+if(!TOUCH)$('#saveBtn').textContent='Зберегти на комп’ютер';
+function dlLink(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',',')+'\u00a0МБ':Math.round(b.size/1024)+'\u00a0КБ'):'';
-async function openExport(){S.sel=-1;tools();pane();draw();const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);$('#sheet').hidden=false}
-async function save(){const b=EX&&EX[ext];if(!b)return;if(!dl){$('#shHint').textContent='Тут кнопка збереження недоступна. Натисни й утримуй зображення, щоб зберегти його або надіслати.';return}try{await dl.save({filename:`pryvitalka-2027.${ext}`,data:b});toast('Листівку збережено')}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='host_unavailable')$('#shHint').textContent='У цьому застосунку зберегти файл не вийде. Відкрий Привіталку в браузері.';else if(c==='rate_limited')toast('Зачекай секунду й спробуй ще');else $('#shHint').textContent='Натисни й утримуй зображення, щоб зберегти його або надіслати.'}}
+async function openExport(){S.sel=-1;tools();pane();draw();const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);$('#shHint').textContent=HINT0;$('#sheet').hidden=false}
+async function save(){const b=EX&&EX[ext];if(!b)return;const name=`pryvitalka-2027.${ext}`,hint=$('#shHint');
+ const dl=await dlP;
+ if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast('Листівку збережено');return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Зачекай секунду й спробуй ще');return}}}
+ if(TOUCH&&navigator.canShare&&window.File){try{const f=new File([b],name,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ try{dlLink(b,name)}catch(e){}
+ if(TOUCH)hint.textContent='Якщо файл не зберігся, натисни й утримуй зображення, щоб зберегти його або надіслати.';
+ else{toast('Листівку збережено в «Завантаження»');hint.textContent='Не бачиш файл у «Завантаженнях»? Клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».'}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startSet(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}if(d.lib){S.lib=+d.lib;pane();return}
