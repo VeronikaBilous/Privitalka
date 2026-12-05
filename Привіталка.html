@@ -125,7 +125,7 @@ h2{font-size:24px}
 .opt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .big.red{background:#7C3AED;color:#fff}.big.red:hover{background:#6D28D9}.big.red:focus-visible{outline-color:#7C3AED}
 @media(min-width:760px){.sheet{place-items:center}.sh{border-radius:20px}}
-@media(max-width:520px){.shb{grid-template-columns:110px minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.shb{grid-template-columns:minmax(0,1fr);gap:14px}#pv{width:auto;max-width:100%;max-height:34vh;margin:0 auto}.opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.opt{padding:10px 12px}.shb .lbl{margin-top:4px}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -158,7 +158,7 @@ h2{font-size:24px}
           <button class="opt" data-ext="jpg"><b>JPG</b><span>Легший для пересилання · <span id="szj"></span></span></button>
         </div>
         <button class="big red" id="saveBtn" data-act="save">Зберегти або надіслати</button>
-        <p class="hint" id="shHint">На iPhone відкриється меню «Поділитися»: обери «Зберегти зображення» або одразу Telegram, Viber чи Instagram.</p>
+        <p class="hint" id="shHint">Відкриється меню, де можна зберегти листівку в галерею або одразу надіслати її в Telegram, Viber чи Instagram.</p>
       </div>
     </div>
   </div>
@@ -293,14 +293,14 @@ function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=f==='sq'?1080:1920;S
 function addText(t){change(()=>{S.layers.push(T(t,'Unbounded',SETS[S.lib].tx,W*.07,W/2,H/2));S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
-const TOUCH=matchMedia('(pointer:coarse)').matches;
-const HINT0=TOUCH?'На iPhone відкриється меню «Поділитися»: обери «Зберегти зображення» або одразу Telegram, Viber чи Instagram.':'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».';
-if(!TOUCH)$('#saveBtn').textContent='Зберегти на комп’ютер';
+const isTouch=()=>matchMedia('(pointer:coarse)').matches;
+const hint0=()=>isTouch()?'Відкриється меню, де можна зберегти листівку в галерею або одразу надіслати її в Telegram, Viber чи Instagram.':'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».';
+const setSaveUI=()=>{$('#saveBtn').textContent=isTouch()?'Зберегти або надіслати':'Зберегти на комп’ютер';$('#shHint').textContent=hint0()};
 function dlLink(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',',')+'\u00a0МБ':Math.round(b.size/1024)+'\u00a0КБ'):'';
-async function openExport(){S.sel=-1;tools();pane();draw();const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);$('#shHint').textContent=HINT0;$('#sheet').hidden=false}
-async function save(){const b=EX&&EX[ext];if(!b)return;const name=`pryvitalka-2027.${ext}`,hint=$('#shHint');
+async function openExport(){S.sel=-1;tools();pane();draw();const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false}
+async function save(){const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(),name=`pryvitalka-2027.${ext}`,hint=$('#shHint');
  const dl=await dlP;
  if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast('Листівку збережено');return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Зачекай секунду й спробуй ще');return}}}
  if(TOUCH&&navigator.canShare&&window.File){try{const f=new File([b],name,{type:b.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
