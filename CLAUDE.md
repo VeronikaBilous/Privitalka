@@ -85,6 +85,38 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Keyboard:** Ctrl/Cmd+C, V and D copy, paste and duplicate. The arrow keys move through the menu, and Esc closes it.
   - **Deployed** to GitHub Pages on 7 Dec. The artifact was not republished.
 - **Saving from a phone on claude.ai does not work for signed-out viewers (7 Dec).** In the artifact the sandbox blocks Web Share and downloads, and `downloads.save` apparently needs a signed-in Claude user. The «Увійти» bar is claude.ai's own and cannot be removed. When the page is in a frame on a touch device and nothing worked, the hint now explains press-and-hold and links to the GitHub Pages site. **Decision:** share the GitHub Pages link with people; the artifact is only for the owner's own preview. The artifact was not republished with the 7 Dec changes.
+- **Two save buttons and a real installable, offline PWA (7 Dec).** The owner tested on Android: the share sheet offered copy and send but no save, and the home-screen install text did not match Chrome's menu.
+  - **Touch devices** now get «Зберегти в галерею» (purple) and «Надіслати» (purple outline, shown only when `navigator.canShare({files})` works).
+    - On Android, «Зберегти в галерею» downloads the file through `<a download>`. It lands in Downloads and shows in the gallery.
+    - On iPhone (`isIOS`), it opens the share sheet, because that is the only route to Photos. The hint says to pick «Зберегти зображення».
+    - «Надіслати» always opens the share sheet. `save(true)` is the share path.
+  - **Laptops** keep the single «Зберегти на комп’ютер» button.
+  - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (the logo motif on white; `icon-512.png` is also the maskable icon) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
+    - `sw.js` precaches every file. The page is network-first, so a push shows up on the next online visit; fonts and icons are cache-first. **Bump `VER` and the `FILES` list when fonts or icons change.**
+    - The service worker registers only over http(s) and not inside a frame.
+  - **Install:** Android Chrome fires `beforeinstallprompt`, which shows the «Встановити Привіталку» button inside the install instructions. iPhone has no such event, so it relies on the text. The instructions are hidden when the app already runs standalone.
+  - **Fixed in passing:** `.ed{display:grid}` overrode `hidden`, so after «До наборів» the editor stayed visible below the home screen. Added `.ed[hidden]{display:none}`.
+- **Update package 1 (7 Dec): themes, CitsyArt's art, card from scratch.** The owner agreed the scope and decisions before building.
+  - **Themes replace sets.** The home page shows theme tiles and a «З нуля» tile:
+    - «Українське Різдво» merges the old Петриківка, Вишиванка and Колядна ніч sets with 14 of her pictures;
+    - «Зимова казка» has 8 pictures: gnomes and cats, the things that are "not Ukrainian";
+    - «Добрий ранок», «З днем народження» and «Кохання» each have one of her picture backgrounds and no own elements yet. She will add more elements per theme later.
+  - **Elements and backgrounds from every theme** are available in every card. The tabs list the current theme's groups first, then the rest under theme headings ("sorted by relevance").
+  - **Her art.**
+    - Sources live in `art/ukr`, `art/zyma` (with `art/names.json`: display names and original file names) and `картинки/`.
+    - The app uses WebP copies in `assets/`. Elements are at most 700 px, quality 0.8, 1.5 MB in total. Backgrounds are 1080×1920 and 1080×1080, 0.5 MB in total.
+    - She deleted «Усміхнений гном» herself.
+  - **Photos:**
+    - A new photo comes in **whole** (`sh:'none'`, not cropped) and **without a frame**.
+    - The shapes are Ціле / Арка / Коло / Кадр. «Кадр» is now a 4:5 crop; it used to be identical to the whole photo.
+    - The frame is a separate «Без рамки / Кольорова рамка» choice, in the panel and in the menu.
+  - **«З нуля» and «Своє фото» backgrounds** offer two choices. «Заповнити» covers the card and crops the edges. «Вмістити» shows the whole photo and paints the gaps one colour. The default gap colour is the photo's average colour; the theme palette and a free colour picker are also offered.
+  - **No New Year wording in general places.**
+    - The home lead and the meta/manifest descriptions are neutral.
+    - The export file is `pryvitalka-YYYY-MM-DD.png`.
+    - Greetings inside themes still say «З Новим роком!».
+  - **Fixed:** the home format switch did not highlight the chosen format.
+  - The service worker is `pryvitalka-v2` and precaches all 28 art files, about 2 MB.
 
 ---
 
@@ -98,7 +130,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 1. **Where the "дизайн CitsyArt" credit links to:** Instagram, Etsy or a website? It is plain text for now. Fix before launch.
 2. **The final graphics.** CitsyArt redraws the sets. Still open: how many sets at launch, by what date, and in what format she delivers (SVG, or PNG with transparency; which tool she draws in). See section 7 for the format the code expects.
-3. **Real offline mode and a domain.** The host is settled: **GitHub Pages** (see the status at the top). Still open: the app is not yet offline or installable (manifest, service worker and self-hosted fonts are missing; see section 6), and there is no custom domain. It runs at `veronikabilous.github.io/Privitalka/`.
+3. **Real offline mode and a domain.** The host is settled: **GitHub Pages** (see the status at the top). The app is installable and works offline since 7 Dec (see section 3). Still open: there is no custom domain. It runs at `veronikabilous.github.io/Privitalka/`.
 4. **Does the audience actually want this?** Nobody can answer this from inside the chat. Suggested test: put the prototype in front of 10–15 people aged 18–30 by ~15 Dec, and watch whether they reach "Зберегти" and send the card on.
 5. **Monetisation.** Asked early on and never answered (free / paid sets / promo). It does not block launch.
 6. **UI language.** Asked early on and never answered explicitly. Currently Ukrainian only.
@@ -112,14 +144,14 @@ These were settled in a question-by-question interview with the owner. Each deci
 **Inside the Claude artifact (the current prototype):**
 - It runs in a sandboxed frame. `alert`, `confirm`, `prompt`, `<a download>`, Web Share and **service workers are blocked**.
 - Saving goes through `claude.use("downloads")` → `downloads.save({filename, data: Blob})`. It resolves to `null` when unavailable; the code then falls back to the share sheet or a download link, which the sandbox may block, and the hint explains press-and-hold or right-click. In the Claude iOS app this opens the native share sheet.
-- Only `data:` and `blob:` images load. Fonts load from Google Fonts. Any other network request is blocked.
+- Only `data:` and `blob:` images load. Any other network request is blocked. Since 7 Dec the fonts are self-hosted files in `fonts/`, so a single-file artifact would fall back to system fonts. **Before republishing**, publish `fonts/` with `index.html` (publish_files takes several files), or inline the fonts.
 - The file input (`<input type=file accept="image/*">`) works and is how the gallery is reached.
 
 **On GitHub Pages** the page runs as an ordinary site, so `<a download>` and Web Share work. `claude.use` does not exist there, so `save()` goes straight to the share sheet (touch devices) or the download link (laptops).
 
-**For the real PWA launch** (still to do):
-- Add `manifest.webmanifest` (name "Привіталка", icons, `display: standalone`, theme colour `#D92B23`) and a service worker that precaches `index.html` and the fonts. On GitHub Pages the site lives under `/Privitalka/`, so use relative paths and set the manifest's `start_url` and `scope` to `./`.
-- **Self-host the fonts.** Google Fonts will not be available offline. Use woff2 with the Cyrillic subset.
+**PWA** (done on 7 Dec; see section 3):
+- Manifest, service worker and self-hosted fonts are in place. On GitHub Pages the site lives under `/Privitalka/`, so every path is relative and the manifest's `start_url` and `scope` are `./`.
+- Safari may evict the cache of a site that was not added to the home screen after a few weeks unused. Installed, it stays.
 - ~~Replace the `claude.use("downloads")` path with `navigator.share` / `<a download>`.~~ Done on 5 Dec as a fallback chain (see section 3).
 - iPhone installation is not obvious (Safari → Поділитися → «На початковий екран»). The start screen already explains it.
 - iPhone photo picking converts HEIC automatically. Large photos are drawn scaled, but test memory with 12 MP+ images on older phones.
@@ -128,20 +160,20 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 ## 7. Code map
 
-Everything is one file, **`index.html`**: CSS in `<style>` blocks, then the HTML, then one script wrapped in `{ }`. There is no build step and there are no dependencies.
+The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`, `sw.js`, `icons/` and `fonts/`. `index.html` holds CSS in `<style>` blocks, then the HTML, then one script wrapped in `{ }`. There is no build step and there are no dependencies.
 
-**Screens:** `#home` (choose a set and a format), `#ed` (the editor), `#sheet` (the export dialog). They are toggled with `hidden` by `show(ed)`.
+**Screens:** `#home` (choose a theme or «З нуля», and a format), `#ed` (the editor), `#sheet` (the export dialog). They are toggled with `hidden` by `show(ed)`.
 
 **Canvas.** The logical size is 1080×1920 (story) or 1080×1080 (square), held in `W` and `H`. The editor canvas is scaled to fit `#stage` by `fit()`, using a ResizeObserver and DPR capped at 2. The export renders the same scene to an offscreen W×H canvas, so the editor and the export are pixel-identical. Key functions:
 - `render(ctx, scene, ui)` draws the background, then the layers, then the selection UI only when `ui` is true.
 - `drawLayer(ctx, L)` and `drawSel(ctx)` draw a single layer and the selection outline.
 
-**State:** `S = {fmt, lib, bg, layers, sel, tab, dirty}`
-- `bg` is `{set, i}` (an index into a set's backgrounds) or `{img}` (the user's photo).
+**State:** `S = {fmt, th, bg, layers, sel, tab, dirty}`. `th` is an index into `THEMES`, and `TH()` returns the current theme.
+- `bg` is `{id}` (a key of `BG`) or `{img, fit:'cover'|'contain', pad, auto}` for the user's photo. `pad` is the gap colour; `auto` is the photo's average colour.
 - `layers` hold three layer types:
-  - `{t:'el', set, i, x, y, s, r, fx}` is a set element; `s` is its width in logical px.
+  - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
   - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.
-  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx}` is a photo; `sh` is `arch`, `circle` or `rect`, and `fr` turns on the frame in the set's accent `fc`.
+  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx}` is a photo; `sh` is `none` (whole, the default), `arch`, `circle` or `rect` (4:5). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
 - `x` and `y` are the centre and `r` is rotation in radians.
 
 **History:** `hist` / `fut` stacks of `snap()` copies, capped at 80. Wrap every discrete edit in `change(fn)`. Drags and pinches push one snapshot on `pointerup`. Text and size fields push one on `change`.
@@ -152,17 +184,32 @@ Everything is one file, **`index.html`**: CSS in `<style>` blocks, then the HTML
 - Tapping empty space deselects.
 - On desktop, Delete removes the selected layer, Esc deselects, and Ctrl/Cmd+Z undoes (with Shift to redo).
 
-**Sets** are the `SETS` array. Each set has `name`, `desc`, `pal` (palette; `pal[0]` is the ground), `acc` (photo frame colour), `tx` (default text colour), `els`, `bgs` (`[name, drawFn(ctx, W, H)]`), `bg0` (the starter background) and `start(W, H, isSquare, cy)`, which returns the starter layers.
+**Themes** are the `THEMES` array.
+- Each theme has: `id`, `name`, `desc`, `pal` (text and gap colours), `acc` (photo frame colour), `tx` (default text colour), `bg0`, `bgs` (keys of `BG`), `grs` (keys of `GR`), `phr` (ready greetings) and `start(W, H, isSquare, cy)`, which returns the starter layers.
+- The `blank:true` theme is «З нуля».
 
-**Elements** are plain data, `{n, w, h, shapes:[...]}`, drawn with `Path2D` (`paint()`) and turned into SVG for thumbnails (`svgOf()`). There are no image files, so nothing can taint the canvas on export. Shapes are made with:
+**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`). Each has a `name`, an optional thumbnail `bg` and `els`.
+
+**Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has two files, `assets/bg/<src>-story.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
+
+**Pictures load through `im(src)`**, a cache. It returns the image once it has loaded; until then the drawing skips it, and the canvas redraws when it arrives. `openExport()` awaits every picture in the scene (`srcsOf`, `imReady`) before rendering.
+
+**Elements** are either pictures, `{n, w, h, src}` (WebP, same origin, so the export canvas stays untainted), or plain data, `{n, w, h, shapes:[...]}`. Shape elements are drawn with `Path2D` (`paint()`) and turned into SVG for thumbnails (`svgOf()`). Shapes are made with:
 - `sh(d, fill, x, y, angleDeg, scale)` for a filled path;
 - `st(d, stroke, width)` for a stroked path;
 - `pix(cols, rows, fn, name)` for cross-stitch motifs, where `fn(i, j)` returns a colour or `null` and each cell is 8 units.
 Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячий черевичок"), `SP` is a 4-point sparkle, and `Cr(r)` is a circle.
 
-**Backgrounds** are procedural functions: `wreath`, `smar`, `rowan`, `linen`, `rush`, `redc`, `sky` + `hills`, `gold`. Their thumbnails are cached per format in `thumbs`.
+**Procedural background functions:** `wreath`, `smar`, `rowan`, `linen`, `rush`, `redc`, `sky` + `hills`, `gold`. Their thumbnails are cached per format in `thumbs`; picture backgrounds use the file itself as the thumbnail.
 
-**Swapping in CitsyArt's art.** For the current approach, deliver SVG paths, which go into `shapes`. To use raster PNGs instead, add a `{t:'img'}` element type drawn with `drawImage`. Keep the images as same-origin files or `data:` URIs so the export canvas stays untainted. Keep the total weight of each set small, because it is all downloaded on the first visit.
+**Adding CitsyArt's art.**
+1. She drops PNGs into `art/<theme>/` or `картинки/`.
+2. Crop the transparent margins.
+3. Convert to WebP. Elements: at most 700 px, quality about 0.8. Backgrounds: 1080×1920 and 1080×1080, quality about 0.84. The last conversion ran in the browser pane: a canvas did `toBlob('image/webp')` and PUT the result to a small local node server. There is no WebP encoder on this machine.
+4. Put the files in `assets/`.
+5. Add them to `GR` or `BG`, add every file to `FILES` in `sw.js` and bump `VER`.
+
+Watch the total weight, because all of it is downloaded on the first visit.
 
 ---
 
@@ -180,5 +227,5 @@ Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячи�
   - Link the CitsyArt credit.
   - Replace the placeholder art.
   - Remove the footer line "Графіка наборів поки що робоча заготовка".
-  - Add the manifest and service worker, and self-host the fonts.
+  - Swap the temporary icons in `icons/` for CitsyArt's own, and bump `VER` in `sw.js`.
   - Test save and share on a real iPhone (Safari and the installed PWA) and a real Android phone (Chrome).
