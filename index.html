@@ -37,6 +37,7 @@ h1,h2,.logo,.nm{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-
 .home{overflow-y:auto}
 .hb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,4vw);max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px}
+.logo img{border-radius:9px;display:block;flex:none}
 .seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
 .seg .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -63,7 +64,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 <div id="app">
 <section class="scr home" id="home">
   <header class="hb">
-    <div class="logo"><svg width="30" height="30" viewBox="-15 -15 30 30" aria-hidden="true"><rect x="-9" y="-9" width="18" height="18" fill="#F2B33D"/><rect x="-9" y="-9" width="18" height="18" fill="#D92B23" transform="rotate(45)"/><circle r="4.5" fill="#fff"/></svg>Привіталка</div>
+    <div class="logo"><img src="icons/icon-192.png" width="34" height="34" alt="">Привіталка</div>
     <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">Сторіс 9:16</button><button data-fmt="sq">Квадрат 1:1</button></div>
   </header>
   <div class="hm">
