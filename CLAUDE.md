@@ -71,6 +71,19 @@ These were settled in a question-by-question interview with the owner. Each deci
   - The wheel or a trackpad pinch zooms; the corner buttons − / % / + work too, and tapping % fits the card.
   - The backing store is re-rasterised 160 ms after a gesture and capped at about 12 MP. A view change never enters undo history.
   - `fit(true)` resets the view; this happens when a set opens and when the format changes.
+- **Element context menu (7 Dec).** The owner asked for a menu on each element and picked every proposed item.
+  - **How it opens:** long-press (500 ms, touch or pen only, cancelled by 8 px of movement or a second finger), right-click, or the «Ще» button in `#selbar`. It is rendered into `#cm` by `menuHTML(i)`, and the actions live in `cmAct(a, v)`.
+  - **Element items:** Копіювати; Дублювати; Повернути на 90°; Вирівняти; Віддзеркалити and Віддзеркалити згори вниз (not for text); На передній / задній план; По центру листівки (по ширині / по висоті / у центр); Прозорість 100/75/50/25%; Скинути розмір; Заблокувати.
+  - **Text adds:** Змінити текст, Шрифт і колір, Обведення.
+  - **Photo adds:** Замінити фото, Форма, Рамка. They are followed by Видалити.
+  - **Empty space:** Вставити (at the pressed point), Додати напис, Додати фото, Змінити фон.
+  - **New layer fields:**
+    - `fy` is the vertical flip.
+    - `op` is opacity; it is absent when 1.
+    - `lk` is locked. `hit()` skips locked layers unless `all` is passed, and locked layers show no resize handle. `#selbar` then shows «Розблокувати».
+    - `s0` is the original size; `keepS0()` sets it on creation.
+  - **Keyboard:** Ctrl/Cmd+C, V and D copy, paste and duplicate. The arrow keys move through the menu, and Esc closes it.
+  - **Deployed** to GitHub Pages on 7 Dec. The artifact was not republished.
 - **Saving from a phone on claude.ai does not work for signed-out viewers (7 Dec).** In the artifact the sandbox blocks Web Share and downloads, and `downloads.save` apparently needs a signed-in Claude user. The «Увійти» bar is claude.ai's own and cannot be removed. When the page is in a frame on a touch device and nothing worked, the hint now explains press-and-hold and links to the GitHub Pages site. **Decision:** share the GitHub Pages link with people; the artifact is only for the owner's own preview. The artifact was not republished with the 7 Dec changes.
 
 ---
