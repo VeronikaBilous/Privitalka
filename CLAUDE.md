@@ -91,7 +91,7 @@ These were settled in a question-by-question interview with the owner. Each deci
     - On iPhone (`isIOS`), it opens the share sheet, because that is the only route to Photos. The hint says to pick «Зберегти зображення».
     - «Надіслати» always opens the share sheet. `save(true)` is the share path.
   - **Laptops** keep the single «Зберегти на комп’ютер» button.
-  - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (the logo motif on white; `icon-512.png` is also the maskable icon) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
+  - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (since 7 Dec CitsyArt's own icon, a winking cat with a card and a brush on lilac `#DBC2E8`. The source is `картинки/Privitalka-icon.png`; its transparent rounded corners are filled with lilac. `icon-maskable-512.png` is the same art at 78% for Android's circle mask) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
     - `sw.js` precaches every file. The page is network-first, so a push shows up on the next online visit; fonts and icons are cache-first. **Bump `VER` and the `FILES` list when fonts or icons change.**
     - The service worker registers only over http(s) and not inside a frame.
   - **Install:** Android Chrome fires `beforeinstallprompt`, which shows the «Встановити Привіталку» button inside the install instructions. iPhone has no such event, so it relies on the text. The instructions are hidden when the app already runs standalone.
@@ -227,5 +227,4 @@ Watch the total weight, because all of it is downloaded on the first visit.
   - Link the CitsyArt credit.
   - Replace the placeholder art.
   - Remove the footer line "Графіка наборів поки що робоча заготовка".
-  - Swap the temporary icons in `icons/` for CitsyArt's own, and bump `VER` in `sw.js`.
   - Test save and share on a real iPhone (Safari and the installed PWA) and a real Android phone (Chrome).
