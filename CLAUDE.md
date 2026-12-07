@@ -65,6 +65,13 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **The save button is purple, `#7C3AED`** (hover `#6D28D9`), at the owner's request. It is the one deliberate exception to the single kalyna-red accent in the UI palette. The rest of the UI, including «Готово» and the selected-format outline, is still red.
 - **Export sheet on phones (5 Dec).** The owner tested it on an Android phone. The hint no longer says «На iPhone…». Below 600px the preview now sits on top, PNG and JPG sit side by side, and the button is below them. Before, the narrow side column made the text wrap into many lines. Phone vs laptop (`pointer:coarse`) is checked every time the sheet opens, not only at page load.
 - **Renamed `Привіталка.html` → `index.html`** so GitHub Pages serves it at the site root.
+- **Zooming the card in the editor (7 Dec).** The owner asked to zoom inside the card window so she can edit small elements. Zoom goes from 100% to 500%, and the view lives in `VW = {k, x, y, bw, bh}`. (`V` was already taken by the vyshyvanka palette.) The canvas element is resized and translated inside `#stage`, so `lp()` and `U()` keep mapping correctly through `getBoundingClientRect`. Pointer events now live on `#stage`, not `#cv`:
+  - Two fingers that start on empty space zoom the view. Two fingers on the selected layer still scale and rotate that layer.
+  - One finger on empty space pans; a tap without movement deselects.
+  - The wheel or a trackpad pinch zooms; the corner buttons − / % / + work too, and tapping % fits the card.
+  - The backing store is re-rasterised 160 ms after a gesture and capped at about 12 MP. A view change never enters undo history.
+  - `fit(true)` resets the view; this happens when a set opens and when the format changes.
+- **Saving from a phone on claude.ai does not work for signed-out viewers (7 Dec).** In the artifact the sandbox blocks Web Share and downloads, and `downloads.save` apparently needs a signed-in Claude user. The «Увійти» bar is claude.ai's own and cannot be removed. When the page is in a frame on a touch device and nothing worked, the hint now explains press-and-hold and links to the GitHub Pages site. **Decision:** share the GitHub Pages link with people; the artifact is only for the owner's own preview. The artifact was not republished with the 7 Dec changes.
 
 ---
 
