@@ -73,11 +73,13 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
     <div id="contWrap"></div>
     <div class="sets" id="sets"></div>
     <details class="inst" id="inst">
-      <summary>Як додати Привіталку на екран телефону</summary>
+      <summary>Як додати Привіталку на екран і працювати без інтернету</summary>
       <button class="big ib2" id="instBtn" data-act="install">Встановити Привіталку</button>
-      <p>iPhone: відкрий у Safari, натисни «Поділитися» (квадрат зі стрілкою вгору), прокрути вниз і обери «На початковий екран».</p>
-      <p>Android: відкрий у Chrome, натисни меню ⋮ угорі праворуч і обери «Установити застосунок» або «Додати на головний екран».</p>
-      <p>Після першого відкриття з інтернетом Привіталка працює й без нього. Фото не покидають твій телефон.</p>
+      <p class="ip">iPhone: відкрий у Safari, натисни «Поділитися» (квадрат зі стрілкою вгору), прокрути вниз і обери «На початковий екран».</p>
+      <p class="ip">Android: відкрий у Chrome, натисни меню ⋮ угорі праворуч і обери «Установити застосунок» або «Додати на головний екран».</p>
+      <p>Після першого відкриття з інтернетом Привіталка працює й без нього. Але картинки кожної теми зберігаються на телефоні, лише коли ти відкриваєш цю тему з інтернетом. Тож перед поїздкою чи там, де зв’язок слабкий, відкрий потрібні теми заздалегідь.</p>
+      <p>Без інтернету ще не збережені фони й елементи позначені хмаринкою. Вони завантажаться самі, щойно зв’язок повернеться.</p>
+      <p>Фото не покидають твій телефон.</p>
     </details>
     <div class="foot"><span><b>Привіталка</b> · дизайн CitsyArt</span><span>Графіка наборів поки що робоча заготовка</span></div>
   </div>
@@ -133,6 +135,8 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .sep{border:0;border-top:1px solid var(--line);margin:14px 0 2px}
 .cl.pick{position:relative;overflow:hidden;background:conic-gradient(#F23,#FB2,#4C6,#29E,#93E,#F23);display:inline-block}
 .cl.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.tile.off{color:var(--mut)}.tile.off .th{opacity:.6}.tile.off svg{width:30px;height:30px;margin:25px 0}
+.net{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:var(--sf);box-shadow:0 0 0 1px var(--line);font-size:13px;line-height:1.4}
 .tile.add .th{box-shadow:none;border:1.5px dashed var(--line);color:var(--mut)}
 .big{width:100%;min-height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 .hint{color:var(--mut);font-size:14px;margin:10px 0 0}.hint a{color:var(--acc);font-weight:700;overflow-wrap:anywhere}
@@ -271,25 +275,26 @@ const GR={
  petr:{name:'Петриківка',bg:P.g,els:petr},
  vysh:{name:'Вишиванка',bg:V.c,els:vysh},
  nich:{name:'Колядна ніч',bg:N.b,els:nich},
- zyma:{name:'Зимова казка',els:pic('zyma',[['hnom-z-likhtarem','Гном із ліхтарем',469,700],['hnom-z-vohnykom','Гном із вогником',446,700],['hnom-z-podarunkom','Гном із подарунком',418,700],['hnom-z-yalynkoiu','Гном із ялинкою',450,700],['hnom-vitaietsia','Гном вітається',457,700],['kit-z-podarunkom','Кіт із подарунком',652,700],['koshenia-z-dzvinochkom','Кошеня з дзвіночком',674,700],['yolskyi-kit','Йольський кіт',695,700]])}};
+ zyma:{name:'Зимові персонажі',els:pic('zyma',[['snihovyk-z-hilochkamy','Сніговик із гілочками',357,429],['snihovyk-usmikhnenyi','Сніговик усміхнений',268,382],['zaichyk-u-sharfi','Зайчик у шарфі',283,382],['lysychka-v-sharfi','Лисичка в шарфі',311,374],['oleniatko-v-sharfi','Оленятко в шарфі',280,426],['bilochka-z-shyshkoiu','Білочка з шишкою',306,304],['snihur-na-hiltsi','Снігур на гілці з ягодами',298,282],['dvoie-snihuriv','Двоє снігурів',396,253],['hnom-z-likhtarem','Гном із ліхтарем',469,700],['hnom-z-vohnykom','Гном із вогником',446,700],['hnom-z-podarunkom','Гном із подарунком',418,700],['hnom-z-yalynkoiu','Гном із ялинкою',450,700],['hnom-vitaietsia','Гном вітається',457,700],['kit-z-podarunkom','Кіт із подарунком',652,700],['koshenia-z-dzvinochkom','Кошеня з дзвіночком',674,700],['yolskyi-kit','Йольський кіт',695,700]])},
+ dekor:{name:'Зимовий декор',els:pic('dekor',[['hirlianda','Гірлянда з вогниками',561,254],['yalynova-hilka','Ялинова гілка з шишкою та ягодами',496,350],['burulky','Бурульки',468,259],['snizhynka-velyka','Сніжинка велика',217,237],['snizhynka-mala','Сніжинка мала',137,165],['snizhnyi-vykhor','Сніжний вихор з іскрами',491,223],['bant','Бант на ялинових гілках',452,283],['hilochka-z-yahodamy','Гілочка з червоними ягодами',517,255],['moroznyi-vizerunok','Морозний візерунок кутовий',381,354],['shyshky','Шишки на ялиновій гілці',463,203],['likhtar-iz-shyshkoiu','Ліхтар із шишкою',580,598],['likhtar-z-yahodamy','Ліхтар з ягодами',347,432],['yalynka-v-snihu','Ялинка в снігу',569,641],['khatynka-v-snihu','Хатинка в снігу',529,403],['sanchata-z-pledom','Санчата з пледом',472,280],['rukavychky','Рукавички',304,369],['horniatko-kakao','Горнятко какао',378,354],['snihova-kuchuhura','Снігова кучугура',512,178]])}};
 // Фони: намальовані кодом (fn) або картинки (src: окремо для сторіс і квадрата).
 const BG={
  village:{n:'Село',fn:(c,W,H)=>{sky(c,W,H);hills(c,W,H,true)}},night:{n:'Колядна ніч',fn:(c,W,H)=>{sky(c,W,H);hills(c,W,H,false)}},
  wreath:{n:'Вінок',fn:wreath},smar:{n:'Смарагд',fn:smar},rowan:{n:'Калина',fn:rowan},
  linen:{n:'Льон',fn:linen},rush:{n:'Рушник',fn:rush},redc:{n:'Червоне полотно',fn:redc},gold:{n:'Золото',fn:gold},
- ranok:{n:'Добрий ранок',src:'ranok',col:'#F4EAD0'},bday:{n:'З днем народження',src:'den-narodzhennia',col:'#D9E6F7'},love:{n:'Кохання',src:'kokhannia',col:'#F6C9CB'}};
+ zyma:{n:'Зимова казка',src:'zymova-kazka',col:'#C9D6EA'},ranok:{n:'Добрий ранок',src:'ranok',col:'#F4EAD0'},bday:{n:'З днем народження',src:'den-narodzhennia',col:'#D9E6F7'},love:{n:'Кохання',src:'kokhannia',col:'#F6C9CB'}};
 const bgSrc=b=>`assets/bg/${b.src}-${H===W?'sq':'story'}.webp`;
 const THEMES=[
  {id:'ukr',name:'Українське Різдво',desc:'Колядники, Дідух, петриківка й вишиванка',pal:[N.b,N.y,N.c,N.r,P.g,P.l],acc:N.y,tx:N.c,bg0:'village',
-  bgs:['village','night','wreath','smar','rowan','linen','rush','redc','gold'],grs:['ukr','petr','vysh','nich'],
+  bgs:['village','night','wreath','smar','rowan','linen','rush','redc','gold'],grs:['ukr','dekor','petr','vysh','nich'],
   phr:['З Новим роком!','З Різдвом Христовим!','Христос народився!','Миру, тепла і світла','Зі святами, рідні!','Хай збудеться задумане'],
   start:(W,H,sq,cy)=>sq?[T('З Новим роком!','Playfair Display',N.c,W*.08,W/2,W*.17),T('Нехай зірка веде додому','Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
    :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T('З Новим роком!','Playfair Display',N.c,W*.085,W/2,cy-W*.42),T('Нехай зірка веде додому','Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
- {id:'zyma',name:'Зимова казка',desc:'Гноми, коти й зимові вогники',pal:[N.b,'#FFFFFF',N.y,'#C8201E','#2F7D4A'],acc:'#C8201E',tx:'#FFFFFF',bg0:'night',
-  bgs:['night','gold','smar'],grs:['zyma','nich'],
+ {id:'zyma',name:'Зимова казка',desc:'Звірята, сніговики й зимовий затишок',pal:['#1E3A6E','#C8201E','#FFFFFF',N.y,'#2F7D4A'],acc:'#C8201E',tx:'#1E3A6E',bg0:'zyma',
+  bgs:['zyma','night','gold','smar'],grs:['zyma','dekor','nich'],
   phr:['З Новим роком!','Зимової казки!','Тепла і затишку','Хай буде диво','Зі святами!'],
-  start:(W,H,sq,cy)=>sq?[T('З Новим роком!','Unbounded','#FFFFFF',W*.075,W/2,W*.16),E('zyma',1,W*.3,W*.62,W*.3),E('zyma',5,W*.7,W*.66,W*.36)]
-   :[E('nich',5,W*.8,H*.1,W*.2),T('З Новим\nроком!','Unbounded','#FFFFFF',W*.1,W/2,cy-W*.4),T('Хай буде диво','Caveat',N.y,W*.08,W/2,cy-W*.16),E('zyma',1,W*.3,cy+W*.42,W*.36),E('zyma',5,W*.71,cy+W*.48,W*.42)]},
+  start:(W,H,sq,cy)=>sq?[T('З Новим роком!','Unbounded','#1E3A6E',W*.075,W/2,W*.36),T('Хай буде диво','Caveat','#C8201E',W*.07,W/2,W*.46),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]
+   :[T('З Новим\nроком!','Unbounded','#1E3A6E',W*.1,W/2,cy-W*.3),T('Хай буде диво','Caveat','#C8201E',W*.08,W/2,cy-W*.06),E('zyma',0,W*.3,cy+W*.42,W*.4),E('zyma',3,W*.71,cy+W*.46,W*.36)]},
  {id:'ranok',name:'Добрий ранок',desc:'Сонце, ромашки й тихий світанок',pal:['#2E4A2B','#B7791F','#5A8F3A','#FFF6DD'],acc:'#E9B949',tx:'#2E4A2B',bg0:'ranok',bgs:['ranok'],grs:[],
   phr:['Доброго ранку!','Гарного дня!','Усміхнись новому дню','Кава, сонце і ти','Обіймаю міцно'],
   start:(W,H,sq,cy)=>[T('Доброго\nранку!','Playfair Display','#2E4A2B',W*(sq?.1:.12),W/2,sq?W*.4:cy-W*.25),T('Гарного дня','Caveat','#B7791F',W*.08,W/2,sq?W*.6:cy+W*.0)]},
@@ -306,7 +311,7 @@ const elOf=L=>GR[L.g].els[L.i];
 const FONTS=[['Unbounded',700],['Playfair Display',700],['Caveat',700],['Manrope',800]];
 const FW=Object.fromEntries(FONTS);
 const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3';
+const CLOUD='M7 18h10a4 4 0 00.6-7.95A6 6 0 006.2 9.3 4.4 4.4 0 007 18zM4 4l16 16',IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3';
 const TABS=[['bg','Фон','M4 4h16v16H4zM4 15l5-4 4 3 7-6'],['el','Елементи','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['tx','Текст','M5 6V4h14v2M12 4v16M9 20h6'],['ph','Фото',IMG]];
 
 let W=1080,H=1920;
@@ -366,21 +371,31 @@ function pane(){const p=$('#pane'),t=TH(),ar=`aspect-ratio:${W}/${H}`;
  if(S.tab==='bg'){const b=S.bg;let h='';
   if(b.img){const pads=[...new Set([b.auto,...t.pal,'#FFFFFF','#16181D'].filter(Boolean))];h+=`<span class="lbl" style="margin-top:0">Своє фото</span><div class="row" style="margin-top:0"><button class="chip${b.fit!=='contain'?' on':''}" data-fit="cover">Заповнити</button><button class="chip${b.fit==='contain'?' on':''}" data-fit="contain">Вмістити</button></div><p class="hint">${b.fit==='contain'?'Фото видно повністю. Обери колір для порожніх місць:':'Фото збільшене на весь фон, краї обрізано.'}</p>${b.fit==='contain'?`<div class="row">${pads.map(c=>`<button class="cl${b.pad===c?' on':''}" data-pad="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick" title="Свій колір"><input type="color" id="padc" value="${b.pad||'#ffffff'}" aria-label="Свій колір"></label></div>`:''}<hr class="sep">`}
   h+=`<div class="grid"><button class="tile add${b.img?' on':''}" data-act="bgphoto"><span class="th" style="${ar}">${ic(IMG)}</span>${b.img?'Інше фото':'Своє фото'}</button></div>`;
-  for(const [n,ids] of bgSections())h+=`<span class="lbl">${n}</span><div class="grid">${ids.map(id=>`<button class="tile${!b.img&&b.id===id?' on':''}" data-bg="${id}"><span class="th" style="${ar}"><img alt="" loading="lazy" src="${thumb(id)}"></span>${BG[id].n}</button>`).join('')}</div>`;
+  for(const [n,ids] of bgSections())h+=`<span class="lbl">${n}</span><div class="grid">${ids.map(id=>{const off=BG[id].src&&!have(bgSrc(BG[id]));return`<button class="tile${!b.img&&b.id===id?' on':''}${off?' off':''}" data-bg="${id}"${off?' data-off="1"':''}><span class="th" style="${ar}">${off?ic(CLOUD):`<img alt="" loading="lazy" src="${thumb(id)}">`}</span>${BG[id].n}</button>`}).join('')}</div>`;
   p.innerHTML=h}
- else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${GR[g].name}</span><div class="grid">${GR[g].els.map((d,i)=>`<button class="tile" data-g="${g}" data-el="${i}"><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${d.n}</button>`).join('')}</div>`).join('');
+ else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${GR[g].name}</span><div class="grid">${GR[g].els.map((d,i)=>{const off=d.src&&!have(d.src);return`<button class="tile${off?' off':''}" data-g="${g}" data-el="${i}"${off?' data-off="1"':''}><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${off?ic(CLOUD):d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${d.n}</button>`}).join('')}</div>`).join('');
  else if(S.tab==='tx'){const L=cur('tx');if(!L)p.innerHTML=`<button class="big" data-act="addtx">${ic('M12 5v14M5 12h14')}Додати напис</button><p class="hint">Або почни з готового побажання:</p><div class="row">${t.phr.map((x,i)=>`<button class="chip" data-phr="${i}">${x}</button>`).join('')}</div>`;
   else{const cols=[...new Set([...t.pal,'#FFFFFF','#14161B'])];p.innerHTML=`<label class="lbl" for="tx" style="margin-top:0">Напис</label><textarea id="tx" rows="2">${esc(L.text)}</textarea><span class="lbl">Шрифт</span><div class="row" style="margin-top:0">${FONTS.map(([f])=>`<button class="chip${L.f===f?' on':''}" data-font="${f}" style="font-family:'${f}';font-size:${f==='Caveat'?20:15}px">${f==='Playfair Display'?'Playfair':f}</button>`).join('')}</div><span class="lbl">Колір</span><div class="row" style="margin-top:0">${cols.map(c=>`<button class="cl${L.col===c?' on':''}" data-col="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}</div><div class="row"><label class="lbl" for="tsz" style="margin:0">Розмір</label><input type="range" id="tsz" min="${Math.round(W*.02)}" max="${Math.round(W*.2)}" value="${Math.round(L.s)}"></div><div class="row">${[['left','Ліворуч'],['center','Центр'],['right','Праворуч']].map(([a,n])=>`<button class="chip${L.al===a?' on':''}" data-al="${a}">${n}</button>`).join('')}<button class="chip${L.ol?' on':''}" data-act="ol">Обводка</button></div><button class="link" data-act="addtx">+ Ще один напис</button>`}}
- else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}Обрати фото з галереї</button><p class="hint">Фото лишається на твоєму телефоні й нікуди не надсилається.</p>`+(L?`<span class="lbl">Форма</span><div class="row" style="margin-top:0">${PHS.map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><span class="lbl">Рамка</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">Без рамки</button><button class="chip${L.fr?' on':''}" data-frm="1">Кольорова рамка</button></div>`:'')}}
+ else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}Обрати фото з галереї</button><p class="hint">Фото лишається на твоєму телефоні й нікуди не надсилається.</p>`+(L?`<span class="lbl">Форма</span><div class="row" style="margin-top:0">${PHS.map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><span class="lbl">Рамка</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">Без рамки</button><button class="chip${L.fr?' on':''}" data-frm="1">Кольорова рамка</button></div>`:'')}
+ if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin','<p class="net" role="status">Немає інтернету. Працюють теми, які вже відкривали на цьому телефоні. Картинки з хмаринкою завантажаться, коли зв’язок повернеться.</p>')}
 function select(i){S.sel=i;const L=S.layers[i];if(L)S.tab=L.t==='tx'?'tx':L.t==='ph'?'ph':'el';tools();pane();draw()}
 function show(ed){$('#home').hidden=ed;$('#ed').hidden=!ed;if(ed){S.dirty=true;tools();pane();requestAnimationFrame(()=>fit(true))}else{S.sel=-1;homePv()}}
-function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true)}
+function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t)}
+// Без інтернету: картинки теми зберігаються на телефоні, коли тему відкрили (їх перехоплює і зберігає sw.js).
+function keepTheme(t){if(!(navigator.serviceWorker&&navigator.serviceWorker.controller))return;const s=new Set();t.bgs.forEach(id=>{const b=BG[id];if(b.src)['story','sq'].forEach(f=>s.add(`assets/bg/${b.src}-${f}.webp`))});t.grs.forEach(g=>GR[g].els.forEach(d=>d.src&&s.add(d.src)));setTimeout(()=>s.forEach(u=>fetch(u).then(r=>{if(r.ok)CACHED.add(u)}).catch(()=>{})),1500)}
+// Без інтернету: які картинки вже збережені на телефоні. Незбережені позначені хмаринкою, а коли зв’язок повертається, вони довантажуються.
+const CACHED=new Set();let NET=navigator.onLine;
+const have=u=>NET||CACHED.has(u)||!!(IM[u]&&IM[u].naturalWidth);
+function allSrcs(){const s=[];for(const id in BG){const b=BG[id];if(b.src)['story','sq'].forEach(f=>s.push(`assets/bg/${b.src}-${f}.webp`))}for(const g in GR)GR[g].els.forEach(d=>d.src&&s.push(d.src));return s}
+async function scanCache(){if(!('caches'in window))return;try{await Promise.all(allSrcs().map(u=>caches.match(u,{ignoreSearch:true}).then(m=>{if(m)CACHED.add(u)})))}catch(e){}if(!$('#ed').hidden)pane()}
+function netChange(){NET=navigator.onLine;if(NET){for(const u in IM)if(IM[u].complete&&!IM[u].naturalWidth)delete IM[u];draw();if(!$('#home').hidden)homePv()}else scanCache();if(!$('#ed').hidden)pane()}
+addEventListener('online',netChange);addEventListener('offline',netChange);if(!NET)scanCache();
 // Середній колір фото: ним за замовчуванням зафарбовуються порожні місця у «Вмістити».
 function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)t[k]+=d[i+k];return'#'+t.map(v=>Math.round(v/(n*n)).toString(16).padStart(2,'0')).join('')}catch(e){return'#FFFFFF'}}
 function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true)}
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=f==='sq'?1080:1920;S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
 function addText(t){const th=TH();change(()=>{const L=T(t,'Unbounded',th.tx,W*.07,W/2,H/2);if(th.blank)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
 const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const isTouch=()=>matchMedia('(pointer:coarse)').matches;
@@ -409,10 +424,11 @@ async function save(share){const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
+ if(d.off)return toast('Ця картинка ще не збережена на телефоні. Підключись до інтернету, і вона завантажиться.');
  if(d.bg)return change(()=>{S.bg={id:d.bg}});
  if(d.fit&&S.bg.img)return change(()=>{S.bg={...S.bg,fit:d.fit}});
  if(d.pad&&S.bg.img)return change(()=>{S.bg={...S.bg,pad:d.pad}});
- if(d.el)return change(()=>{const el=GR[d.g].els[+d.el];S.layers.push(E(d.g,+d.el,W/2,H/2,W*(el.src?.42:.3)));S.sel=S.layers.length-1});
+ if(d.el)return change(()=>{const el=GR[d.g].els[+d.el];S.layers.push(E(d.g,+d.el,W/2,H/2,el.src?Math.min(W*.42,el.w*1.5):W*.3));S.sel=S.layers.length-1});
  if(d.phr)return addText(TH().phr[+d.phr]);
  if(d.frm&&L)return change(()=>{L.fr=d.frm==='1'});
  if(d.font&&L)return change(()=>{L.f=d.font});if(d.col&&L)return change(()=>{L.col=d.col});if(d.al&&L)return change(()=>{L.al=d.al});if(d.shp&&L)return change(()=>{L.sh=d.shp});
@@ -524,7 +540,7 @@ homePv();tools();
 // Встановлення й робота без інтернету (лише на справжньому сайті, не в перегляді Claude)
 let instEv=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(standalone())$('#inst').hidden=true;
+if(standalone()){document.querySelectorAll('#inst .ip').forEach(p=>p.hidden=true);$('#inst summary').textContent='Як працювати без інтернету'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').classList.add('on')});
 addEventListener('appinstalled',()=>{instEv=null;$('#instBtn').classList.remove('on');toast('Привіталку встановлено')});
 async function install(){if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').classList.remove('on')}

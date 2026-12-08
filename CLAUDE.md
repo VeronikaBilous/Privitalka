@@ -92,7 +92,7 @@ These were settled in a question-by-question interview with the owner. Each deci
     - «Надіслати» always opens the share sheet. `save(true)` is the share path.
   - **Laptops** keep the single «Зберегти на комп’ютер» button.
   - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (since 7 Dec CitsyArt's own icon, a winking cat with a card and a brush on lilac `#DBC2E8`. The source is `картинки/Privitalka-icon.png`; its transparent rounded corners are filled with lilac. `icon-maskable-512.png` is the same art at 78% for Android's circle mask) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
-    - `sw.js` precaches every file. The page is network-first, so a push shows up on the next online visit; fonts and icons are cache-first. **Bump `VER` and the `FILES` list when fonts or icons change.**
+    - `sw.js` precaches every file. The page is network-first, so a push shows up on the next online visit; fonts and icons are cache-first. **Bump `VER` and the `FILES` list when fonts or icons change.** Since 8 Dec art is cached lazily (see update package 2).
     - The service worker registers only over http(s) and not inside a frame.
   - **Install:** Android Chrome fires `beforeinstallprompt`, which shows the «Встановити Привіталку» button inside the install instructions. iPhone has no such event, so it relies on the text. The instructions are hidden when the app already runs standalone.
   - **Fixed in passing:** `.ed{display:grid}` overrode `hidden`, so after «До наборів» the editor stayed visible below the home screen. Added `.ed[hidden]{display:none}`.
@@ -117,6 +117,14 @@ These were settled in a question-by-question interview with the owner. Each deci
     - Greetings inside themes still say «З Новим роком!».
   - **Fixed:** the home format switch did not highlight the chosen format.
   - The service worker is `pryvitalka-v2` and precaches all 28 art files, about 2 MB.
+- **Update package 2 (8 Dec): «Зимова казка» art and lazy caching.**
+  - CitsyArt sent two sheets. Claude cut them into separate WebP files with transparent backgrounds (sources in `картинки/Зимова казка — елементи/` and `картинки/Зимові елементи — універсальні/`).
+  - Group `zyma` is now «Зимові персонажі»: 8 new animals, snowmen and bullfinches, then the old gnomes and cats.
+  - New group `dekor`, «Зимовий декор», has 18 items: the 14 universal elements plus the lantern, sled, house and tree from the character sheet (they are objects, not characters). It is shown in «Зимова казка» and second in «Українське Різдво».
+  - New picture background `zyma` («Зимова казка», light blue) is the theme's default. Text is dark blue `#1E3A6E` with a red Caveat line; the starter card has the snowman and the fox.
+  - **Lazy caching.** `sw.js` (`pryvitalka-v4`) precaches only the page, fonts and icons. Pictures in `assets/` go into a separate cache `pryvitalka-art-1` the first time they are shown, and `keepTheme(t)` in `index.html` fetches all of a theme's pictures 1.5 s after the theme opens. So the first visit stays light however many themes are added, and a theme works offline once it was opened.
+  - **Offline hints** (asked by the owner). `have(src)` is true when online, when the file is in the cache (`CACHED`, filled by `scanCache()` when offline and by `keepTheme`) or already loaded. Unsaved backgrounds and elements show a cloud icon (`.tile.off`, `data-off`); tapping one shows a toast instead of adding it. Offline, the Фон and Елементи tabs start with a `.net` notice. On `online`, failed images are dropped from `IM` and reload. The home instructions («Як додати Привіталку на екран і працювати без інтернету») explain this; in the installed app only the offline part is shown.
+  - A new element's default width is now at most 1.5× its file width, so small pictures (the 137 px snowflake) don't come in blurry.
 
 ---
 
@@ -188,7 +196,7 @@ The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`
 - Each theme has: `id`, `name`, `desc`, `pal` (text and gap colours), `acc` (photo frame colour), `tx` (default text colour), `bg0`, `bgs` (keys of `BG`), `grs` (keys of `GR`), `phr` (ready greetings) and `start(W, H, isSquare, cy)`, which returns the starter layers.
 - The `blank:true` theme is «З нуля».
 
-**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`). Each has a `name`, an optional thumbnail `bg` and `els`.
+**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`). Each has a `name`, an optional thumbnail `bg` and `els`.
 
 **Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has two files, `assets/bg/<src>-story.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
 
@@ -207,7 +215,7 @@ Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячи�
 2. Crop the transparent margins.
 3. Convert to WebP. Elements: at most 700 px, quality about 0.8. Backgrounds: 1080×1920 and 1080×1080, quality about 0.84. The last conversion ran in the browser pane: a canvas did `toBlob('image/webp')` and PUT the result to a small local node server. There is no WebP encoder on this machine.
 4. Put the files in `assets/`.
-5. Add them to `GR` or `BG`, add every file to `FILES` in `sw.js` and bump `VER`.
+5. Add them to `GR` or `BG`. Do not add art to `FILES` in `sw.js`: it is cached lazily. Bump `ART` in `sw.js` only if a picture is replaced under the same file name.
 
 Watch the total weight, because all of it is downloaded on the first visit.
 
