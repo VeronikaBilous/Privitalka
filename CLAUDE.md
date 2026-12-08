@@ -148,6 +148,12 @@ These were settled in a question-by-question interview with the owner. Each deci
   - Photos, card text and anything personal are never sent.
   - The home page has a «Конфіденційність і статистика» block (`#priv`); the owner said it is mandatory.
   - The «Повідомити про помилку» form is postponed.
+- **Colour and gradient backgrounds (8 Dec).** The owner asked for plain colours and simple gradients with changeable colours.
+  - The Фон tab has a «Колір і градієнт» grid of 12 presets (`FILLS`), after «Своє фото» and before the picture backgrounds.
+  - Picking one opens an editor at the top of the tab: type chips (`FT`: Один колір / Згори вниз / Діагональ / Від центру), one or two colour rows (theme palette plus white, cream and ink, and a free picker `#fc-a` / `#fc-b`) and «Поміняти кольори місцями».
+  - State: `S.bg={fill:{t:'solid'|'lin'|'diag'|'rad', a, b}}`, drawn by `paintFill()`; `fillCss()` makes the tile thumbnails. Switching from one colour to a gradient picks a second colour with `shade()`.
+  - No pictures are involved, so these backgrounds always work offline.
+  - Animation (snowfall overlay and video export) was discussed and not requested yet.
 
 ---
 
@@ -200,7 +206,7 @@ The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`
 - `drawLayer(ctx, L)` and `drawSel(ctx)` draw a single layer and the selection outline.
 
 **State:** `S = {fmt, th, bg, layers, sel, tab, dirty}`. `th` is an index into `THEMES`, and `TH()` returns the current theme.
-- `bg` is `{id}` (a key of `BG`) or `{img, fit:'cover'|'contain', pad, auto}` for the user's photo. `pad` is the gap colour; `auto` is the photo's average colour.
+- `bg` is `{id}` (a key of `BG`), `{fill:{t,a,b}}` for a colour or gradient, or `{img, fit:'cover'|'contain', pad, auto}` for the user's photo. `pad` is the gap colour; `auto` is the photo's average colour.
 - `layers` hold three layer types:
   - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
   - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.

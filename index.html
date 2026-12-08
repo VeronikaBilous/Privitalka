@@ -149,6 +149,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:12px 0 6px}
 textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row.sw{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin:0 -2px;scrollbar-width:none}.row.sw::-webkit-scrollbar{display:none}.row.sw .cl{flex:none}
 .cl{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);padding:0}
 .cl.on{box-shadow:0 0 0 2px var(--acc)}
 input[type=range]{flex:1;accent-color:var(--acc);height:36px}
@@ -343,7 +344,14 @@ function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L
 // Форми фото: none — ціле, без обрізки; rect — кадр 4:5; arch — арка; circle — коло.
 function phPath(c,shp,w,h){c.beginPath();if(shp==='circle')c.arc(0,0,w/2,0,Math.PI*2);else if(shp==='arch'){c.moveTo(-w/2,h/2);c.lineTo(-w/2,-h/2+w/2);c.arc(0,-h/2+w/2,w/2,Math.PI,0);c.lineTo(w/2,h/2);c.closePath()}else c.rect(-w/2,-h/2,w,h)}
 function cover(c,img,x,y,w,h,fit){const iw=img.naturalWidth,ih=img.naturalHeight,k=(fit?Math.min:Math.max)(w/iw,h/ih);c.drawImage(img,x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k)}
-function drawBg(c,b){if(b.img){if(b.fit==='contain'){c.fillStyle=b.pad||'#FFFFFF';c.fillRect(0,0,W,H);cover(c,b.img,0,0,W,H,true)}else cover(c,b.img,0,0,W,H);return}
+// Фон-колір чи градієнт: S.bg={fill:{t:'solid'|'lin'|'diag'|'rad',a,b}}. Без картинок, тож працює й без інтернету.
+function paintFill(c,f,W,H){if(f.t==='solid')c.fillStyle=f.a;else{let g;if(f.t==='rad'){const cx=W/2,cy=H*.42;g=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.6)}else if(f.t==='diag'){const dx=W*H*H/(W*W+H*H),dy=W*W*H/(W*W+H*H);g=c.createLinearGradient(W/2-dx,H/2-dy,W/2+dx,H/2+dy)}else g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,f.a);g.addColorStop(1,f.b);c.fillStyle=g}c.fillRect(0,0,W,H)}
+const fillCss=f=>f.t==='solid'?f.a:f.t==='rad'?`radial-gradient(circle at 50% 42%,${f.a},${f.b})`:`linear-gradient(${f.t==='diag'?'to bottom right':'to bottom'},${f.a},${f.b})`;
+const FILLS=[['Біла','solid','#FFFFFF','#FFFFFF'],['Кремова','solid','#F6EFE3','#F6EFE3'],['Калина','solid','#B3241E','#B3241E'],['Зимове небо','lin','#1E3A6E','#DCE8F7'],['Сніг','rad','#FFFFFF','#BFD3EE'],['Ніч','rad','#2C4482','#0B1430'],['Світанок','lin','#FFD9A8','#FFF3C4'],['М’ята','lin','#E4F6EE','#9FD8C2'],['Лаванда','lin','#F1E8FA','#C9B3E8'],['Свято','diag','#7C3AED','#F472B6'],['Кохання','diag','#F9B4C8','#C81E3A'],['Золото','diag','#F6E3A1','#D9A33B']];
+const FT=[['solid','Один колір'],['lin','Згори вниз'],['diag','Діагональ'],['rad','Від центру']];
+// Другий колір за замовчуванням: світліший або темніший відтінок першого.
+function shade(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,l=(r*299+g*587+b*114)/1000,k=l>140?-.35:.55;const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)}
+function drawBg(c,b){if(b.fill)return paintFill(c,b.fill,W,H);if(b.img){if(b.fit==='contain'){c.fillStyle=b.pad||'#FFFFFF';c.fillRect(0,0,W,H);cover(c,b.img,0,0,W,H,true)}else cover(c,b.img,0,0,W,H);return}
  const d=BG[b.id];if(d.fn)return d.fn(c,W,H);const img=im(bgSrc(d));c.fillStyle=d.col||'#EEE';c.fillRect(0,0,W,H);if(img)cover(c,img,0,0,W,H)}
 function drawLayer(c,L){c.save();c.translate(L.x,L.y);c.rotate(L.r);if(L.fx)c.scale(-1,1);if(L.fy)c.scale(1,-1);if(L.op!=null&&L.op<1)c.globalAlpha=L.op;
  if(L.t==='el'){const d=elOf(L),k=L.s/d.w;if(d.src){const img=im(d.src);if(img)c.drawImage(img,-L.s/2,-d.h*k/2,L.s,d.h*k)}else{c.scale(k,k);c.translate(-d.w/2,-d.h/2);paint(c,d.shapes)}}
@@ -383,7 +391,10 @@ const PHS=[['none','Ціле'],['arch','Арка'],['circle','Коло'],['rect'
 function pane(){const p=$('#pane'),t=TH(),ar=`aspect-ratio:${W}/${H}`;
  if(S.tab==='bg'){const b=S.bg;let h='';
   if(b.img){const pads=[...new Set([b.auto,...t.pal,'#FFFFFF','#16181D'].filter(Boolean))];h+=`<span class="lbl" style="margin-top:0">Своє фото</span><div class="row" style="margin-top:0"><button class="chip${b.fit!=='contain'?' on':''}" data-fit="cover">Заповнити</button><button class="chip${b.fit==='contain'?' on':''}" data-fit="contain">Вмістити</button></div><p class="hint">${b.fit==='contain'?'Фото видно повністю. Обери колір для порожніх місць:':'Фото збільшене на весь фон, краї обрізано.'}</p>${b.fit==='contain'?`<div class="row">${pads.map(c=>`<button class="cl${b.pad===c?' on':''}" data-pad="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick" title="Свій колір"><input type="color" id="padc" value="${b.pad||'#ffffff'}" aria-label="Свій колір"></label></div>`:''}<hr class="sep">`}
+  if(b.fill){const f=b.fill,cols=[...new Set([...t.pal,'#FFFFFF','#F6EFE3','#16181D'].map(c=>c.toUpperCase()))],sw=(k,v)=>`<div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${v.toUpperCase()===c?' on':''}" data-fc="${k}" data-fv="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick" title="Свій колір"><input type="color" id="fc-${k}" value="${v.toLowerCase()}" aria-label="Свій колір"></label></div>`;
+   h+=`<span class="lbl" style="margin-top:0">Колір і градієнт</span><div class="row" style="margin-top:0">${FT.map(([k,n])=>`<button class="chip${f.t===k?' on':''}" data-ft="${k}">${n}</button>`).join('')}</div><span class="lbl">${f.t==='solid'?'Колір':f.t==='rad'?'Колір у центрі':'Перший колір'}</span>${sw('a',f.a)}${f.t==='solid'?'':`<span class="lbl">${f.t==='rad'?'Колір по краях':'Другий колір'}</span>${sw('b',f.b)}<button class="link" data-act="fswap">Поміняти кольори місцями</button>`}<hr class="sep">`}
   h+=`<div class="grid"><button class="tile add${b.img?' on':''}" data-act="bgphoto"><span class="th" style="${ar}">${ic(IMG)}</span>${b.img?'Інше фото':'Своє фото'}</button></div>`;
+  {const f=b.fill;h+=`<span class="lbl">Колір і градієнт</span><div class="grid">${FILLS.map(([n,ft,a,b2],i)=>`<button class="tile${f&&f.t===ft&&f.a===a&&(ft==='solid'||f.b===b2)?' on':''}" data-fill="${i}"><span class="th" style="${ar};background:${fillCss({t:ft,a,b:b2})}"></span>${n}</button>`).join('')}</div>`}
   for(const [n,ids] of bgSections())h+=`<span class="lbl">${n}</span><div class="grid">${ids.map(id=>{const off=BG[id].src&&!have(bgSrc(BG[id]));return`<button class="tile${!b.img&&b.id===id?' on':''}${off?' off':''}" data-bg="${id}"${off?' data-off="1"':''}><span class="th" style="${ar}">${off?ic(CLOUD):`<img alt="" loading="lazy" src="${thumb(id)}">`}</span>${BG[id].n}</button>`}).join('')}</div>`;
   p.innerHTML=h}
  else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${GR[g].name}</span><div class="grid">${GR[g].els.map((d,i)=>{const off=d.src&&!have(d.src);return`<button class="tile${off?' off':''}" data-g="${g}" data-el="${i}"${off?' data-off="1"':''}><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${off?ic(CLOUD):d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${d.n}</button>`}).join('')}</div>`).join('');
@@ -442,6 +453,9 @@ async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Н
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
  if(d.off)return toast('Ця картинка ще не збережена на телефоні. Підключись до інтернету, і вона завантажиться.');
+ if(d.fill)return change(()=>{const[,t,a,b2]=FILLS[+d.fill];S.bg={fill:{t,a,b:b2}}});
+ if(d.ft&&S.bg.fill)return change(()=>{const f=S.bg.fill;S.bg={fill:{...f,t:d.ft,b:d.ft!=='solid'&&f.b.toUpperCase()===f.a.toUpperCase()?shade(f.a):f.b}}});
+ if(d.fc&&S.bg.fill)return change(()=>{S.bg={fill:{...S.bg.fill,[d.fc]:d.fv}}});
  if(d.bg)return change(()=>{S.bg={id:d.bg}});
  if(d.fit&&S.bg.img)return change(()=>{S.bg={...S.bg,fit:d.fit}});
  if(d.pad&&S.bg.img)return change(()=>{S.bg={...S.bg,pad:d.pad}});
@@ -459,13 +473,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'down':if(i>0)change(()=>{S.layers.splice(i-1,0,S.layers.splice(i,1)[0]);S.sel=i-1});return;
   case'dup':return change(()=>{S.layers.push({...L,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'flip':return change(()=>{L.fx=!L.fx});case'unlock':return change(()=>{L.lk=false});case'more':{const r=b.getBoundingClientRect();return openMenu(i,r.left,r.top,true)}case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
+  case'fswap':if(S.bg.fill)change(()=>{const f=S.bg.fill;S.bg={fill:{...f,a:f.b,b:f.a}}});return;
   case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();
  }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
 let fieldPre=null;
-document.addEventListener('focusin',e=>{if(e.target.id==='tx'||e.target.id==='tsz'||e.target.id==='padc')fieldPre=snap()});
-document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}});
-document.addEventListener('change',e=>{if((e.target.id==='tx'||e.target.id==='tsz'||e.target.id==='padc')&&fieldPre){hist.push(fieldPre);fut=[];fieldPre=snap();tools();if(e.target.id==='padc')pane()}});
+document.addEventListener('focusin',e=>{if(e.target.id==='tx'||e.target.id==='tsz'||e.target.id==='padc'||e.target.id.startsWith('fc-'))fieldPre=snap()});
+document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}});
+document.addEventListener('change',e=>{if((e.target.id==='tx'||e.target.id==='tsz'||e.target.id==='padc'||e.target.id.startsWith('fc-'))&&fieldPre){hist.push(fieldPre);fut=[];fieldPre=snap();tools();if(e.target.id==='padc'||e.target.id.startsWith('fc-'))pane()}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast('Не вдалося відкрити це фото');return}
  if(fileTo==='blank')startBlank(img);else if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
 document.addEventListener('keydown',e=>{if($('#ed').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
