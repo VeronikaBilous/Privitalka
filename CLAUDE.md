@@ -128,6 +128,15 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **«Надіслати» on laptops (8 Dec).** The button showed on laptops even though the code hid it: `.big{display:flex}` overrode `hidden`. That is now fixed with `.big[hidden]{display:none}`. Pressing it fell through to a download.
   - «Надіслати» now shows on any device where `canShareFiles()` is true. On Windows Chrome and Edge it opens the system «Поділитися» window.
   - `save(true)` only ever shares. If sharing fails, it shows a toast and never downloads silently.
+- **Update package 3 (8 Dec): elements for «День народження», «Добрий ранок» and «Кохання».**
+  - CitsyArt sent sheets and single figures; Claude cut them into 80 WebP elements. Sources are in `картинки/<тема>/`, and the cut files with Ukrainian names are in `картинки/<Тема> — елементи/`.
+  - The light floor spots under the 8 single birthday figures were removed at the owner's request. Of the two suns she kept the larger one, «Усміхнене сонце».
+  - New groups:
+    - `drd` «Святковий декор» (15), `drz` «Святкові звірята» (6), `drl` «Святкові люди» (8), all in `assets/el/dr/`;
+    - `rnd` «Ранковий затишок» (23) and `rnp` «Ранкові персонажі» (10), in `assets/el/ranok/`;
+    - `lvp` «Закохані» (6) and `lvd` «Романтичний декор» (12), in `assets/el/love/`.
+  - The theme's own groups come first, then all other groups (the owner's rule: every card has access to every element, most relevant first). «Кохання» also lists «Святкові люди» third, because its romantic adults fit both themes.
+  - File names are the Ukrainian names transliterated.
 
 ---
 
@@ -199,7 +208,7 @@ The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`
 - Each theme has: `id`, `name`, `desc`, `pal` (text and gap colours), `acc` (photo frame colour), `tx` (default text colour), `bg0`, `bgs` (keys of `BG`), `grs` (keys of `GR`), `phr` (ready greetings) and `start(W, H, isSquare, cy)`, which returns the starter layers.
 - The `blank:true` theme is «З нуля».
 
-**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`). Each has a `name`, an optional thumbnail `bg` and `els`.
+**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`, `drd`, `drz`, `drl`, `rnd`, `rnp`, `lvp`, `lvd`). Each has a `name`, an optional thumbnail `bg` and `els`.
 
 **Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has two files, `assets/bg/<src>-story.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
 
