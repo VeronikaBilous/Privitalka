@@ -137,6 +137,17 @@ These were settled in a question-by-question interview with the owner. Each deci
     - `lvp` «Закохані» (6) and `lvd` «Романтичний декор» (12), in `assets/el/love/`.
   - The theme's own groups come first, then all other groups (the owner's rule: every card has access to every element, most relevant first). «Кохання» also lists «Святкові люди» third, because its romantic adults fit both themes.
   - File names are the Ukrainian names transliterated.
+- **Statistics and privacy (8 Dec).** The owner registered on GoatCounter (`https://veronikabilous.goatcounter.com`).
+  - `startStats()` loads `https://gc.zgo.at/count.js` only on `veronikabilous.github.io` and not in a frame, so local tests are never counted. There are no cookies.
+  - `track(path, title)` sends an event; events wait in a queue until the script loads. Events:
+    - `tema-<id>` and `tema-svoie-foto` when a theme opens;
+    - `hotovo` when «Листівка готова» opens;
+    - `zberehty-png|jpg` and `nadislaty-png|jpg` for saving and sending;
+    - `vstanovleno` when the app is installed;
+    - `zapusk-zastosunku` when the installed app starts.
+  - Photos, card text and anything personal are never sent.
+  - The home page has a «Конфіденційність і статистика» block (`#priv`); the owner said it is mandatory.
+  - The «Повідомити про помилку» form is postponed.
 
 ---
 
@@ -155,7 +166,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 5. **Monetisation.** Asked early on and never answered (free / paid sets / promo). It does not block launch.
 6. **UI language.** Asked early on and never answered explicitly. Currently Ukrainian only.
 7. **The missing four-line brief** (see section 1).
-8. **Success metric.** Not defined. Saves or shares per visitor is the obvious candidate.
+8. **Success metric.** Not defined yet. Since 8 Dec GoatCounter counts visits, saves and sends, so «saves or sends per visitor» can now be measured.
 
 ---
 

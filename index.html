@@ -55,7 +55,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .card .blank svg{width:44px;height:44px}.card .blank b{color:var(--ink)}
 .card:hover .blank{transform:translateY(-4px) rotate(-.6deg)}
 .inst{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;max-width:640px}
-.inst summary{font-weight:700;cursor:pointer;min-height:32px}
+#priv{margin-top:14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}
 .inst p{margin:8px 0;color:var(--mut)}
 .foot{margin-top:28px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot b{color:var(--ink)}
@@ -80,6 +80,12 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
       <p>Після першого відкриття з інтернетом Привіталка працює й без нього. Але картинки кожної теми зберігаються на телефоні, лише коли ти відкриваєш цю тему з інтернетом. Тож перед поїздкою чи там, де зв’язок слабкий, відкрий потрібні теми заздалегідь.</p>
       <p>Без інтернету ще не збережені фони й елементи позначені хмаринкою. Вони завантажаться самі, щойно зв’язок повернеться.</p>
       <p>Фото не покидають твій телефон.</p>
+    </details>
+    <details class="inst" id="priv">
+      <summary>Конфіденційність і статистика</summary>
+      <p>Фото й тексти листівок не покидають твій пристрій: листівка створюється прямо в браузері й нікуди не завантажується.</p>
+      <p>Щоб розуміти, чи Привіталка корисна, ми рахуємо знеособлену статистику через сервіс GoatCounter: скільки разів відкривали Привіталку, які теми обирають, скільки листівок зберігають і надсилають, скільки разів її встановили.</p>
+      <p>Без cookies, без реклами й без особистих даних. Ми не знаємо, хто ти, і не бачимо твоїх фото й листівок. Сервіс бачить лише загальне: тип пристрою, браузер і країну.</p>
     </details>
     <div class="foot"><span><b>Привіталка</b> · дизайн CitsyArt</span><span>Графіка наборів поки що робоча заготовка</span></div>
   </div>
@@ -387,7 +393,9 @@ function pane(){const p=$('#pane'),t=TH(),ar=`aspect-ratio:${W}/${H}`;
  if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin','<p class="net" role="status">Немає інтернету. Працюють теми, які вже відкривали на цьому телефоні. Картинки з хмаринкою завантажаться, коли зв’язок повернеться.</p>')}
 function select(i){S.sel=i;const L=S.layers[i];if(L)S.tab=L.t==='tx'?'tx':L.t==='ph'?'ph':'el';tools();pane();draw()}
 function show(ed){$('#home').hidden=ed;$('#ed').hidden=!ed;if(ed){S.dirty=true;tools();pane();requestAnimationFrame(()=>fit(true))}else{S.sel=-1;homePv()}}
-function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t)}
+function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t);track('tema-'+t.id,'Тема: '+t.name)}
+// Подія для статистики (див. startStats). Поки лічильник не завантажився, події чекають у черзі.
+let gcReady=false;const gcQ=[];function track(path,title){try{if(gcReady&&window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true});else if(gcQ.length<20)gcQ.push([path,title])}catch(e){}}
 // Без інтернету: картинки теми зберігаються на телефоні, коли тему відкрили (їх перехоплює і зберігає sw.js).
 function keepTheme(t){if(!(navigator.serviceWorker&&navigator.serviceWorker.controller))return;const s=new Set();t.bgs.forEach(id=>{const b=BG[id];if(b.src)['story','sq'].forEach(f=>s.add(`assets/bg/${b.src}-${f}.webp`))});t.grs.forEach(g=>GR[g].els.forEach(d=>d.src&&s.add(d.src)));setTimeout(()=>s.forEach(u=>fetch(u).then(r=>{if(r.ok)CACHED.add(u)}).catch(()=>{})),1500)}
 // Без інтернету: які картинки вже збережені на телефоні. Незбережені позначені хмаринкою, а коли зв’язок повертається, вони довантажуються.
@@ -399,7 +407,7 @@ function netChange(){NET=navigator.onLine;if(NET){for(const u in IM)if(IM[u].com
 addEventListener('online',netChange);addEventListener('offline',netChange);if(!NET)scanCache();
 // Середній колір фото: ним за замовчуванням зафарбовуються порожні місця у «Вмістити».
 function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)t[k]+=d[i+k];return'#'+t.map(v=>Math.round(v/(n*n)).toString(16).padStart(2,'0')).join('')}catch(e){return'#FFFFFF'}}
-function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true)}
+function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-svoie-foto','Тема: своє фото')}
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=f==='sq'?1080:1920;S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
 function addText(t){const th=TH();change(()=>{const L=T(t,'Unbounded',th.tx,W*.07,W/2,H/2);if(th.blank)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
@@ -417,9 +425,9 @@ async function shareFile(b,name){try{const f=new File([b],name,{type:b.type});if
 function dlLink(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',',')+'\u00a0МБ':Math.round(b.size/1024)+'\u00a0КБ'):'';
-async function openExport(){S.sel=-1;tools();pane();draw();await Promise.all(srcsOf(S).map(imReady));const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false}
+async function openExport(){S.sel=-1;tools();pane();draw();await Promise.all(srcsOf(S).map(imReady));const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false;track('hotovo','Відкрито «Листівка готова»')}
 const fileDate=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
-async function save(share){const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(),name=`pryvitalka-${fileDate()}.${ext}`,hint=$('#shHint');
+async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Надіслати ':'Зберегти ')+ext.toUpperCase());const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(),name=`pryvitalka-${fileDate()}.${ext}`,hint=$('#shHint');
  const dl=share?null:await dlP;
  if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast('Листівку збережено');return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Зачекай секунду й спробуй ще');return}}}
  // На iPhone до «Фото» веде лише меню «Поділитися»; на Android і ноутбуці файл просто завантажується.
@@ -551,8 +559,12 @@ let instEv=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(standalone()){document.querySelectorAll('#inst .ip').forEach(p=>p.hidden=true);$('#inst summary').textContent='Як працювати без інтернету'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').classList.add('on')});
-addEventListener('appinstalled',()=>{instEv=null;$('#instBtn').classList.remove('on');toast('Привіталку встановлено')});
+addEventListener('appinstalled',()=>{instEv=null;$('#instBtn').classList.remove('on');toast('Привіталку встановлено');track('vstanovleno','Застосунок встановлено')});
 async function install(){if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').classList.remove('on')}
+// Статистика GoatCounter: лише на сайті, без cookies й особистих даних. Рахуються відвідування й дії (тема, збереження, надсилання, встановлення).
+// Фото й тексти листівок ніколи не надсилаються. Пояснення для людей: блок «Конфіденційність і статистика» на головній.
+function startStats(){if(location.hostname!=='veronikabilous.github.io'||inFrame)return;const ep='https://veronikabilous.goatcounter.com/count';window.goatcounter=Object.assign(window.goatcounter||{},{endpoint:ep});const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=ep;s.addEventListener('load',()=>{gcReady=true;if(standalone())gcQ.push(['zapusk-zastosunku','Запуск встановленого застосунку']);gcQ.splice(0).forEach(a=>track(...a))});document.head.appendChild(s)}
+startStats();
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!inFrame)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(document.fonts)Promise.all(FONTS.map(([f,w])=>document.fonts.load(`${w} 40px "${f}"`,'З Новим роком ЇїҐґЄє 2027'))).then(()=>{homePv();draw()}).catch(()=>{});
 }
