@@ -154,6 +154,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - State: `S.bg={fill:{t:'solid'|'lin'|'diag'|'rad', a, b}}`, drawn by `paintFill()`; `fillCss()` makes the tile thumbnails. Switching from one colour to a gradient picks a second colour with `shade()`.
   - No pictures are involved, so these backgrounds always work offline.
   - Animation (snowfall overlay and video export) was discussed and not requested yet.
+- **Copyright (8 Dec).** The home footer says «© 2026 CitsyArt» with a short note: the art belongs to the author, cards may be shared for personal use, but not sold and the art not used separately. It replaced the placeholder line «Графіка наборів поки що робоча заготовка». `NOTICE.md` in the repo says the same in Ukrainian and English and excludes the OFL fonts.
 
 ---
 
@@ -165,7 +166,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 ## 5. Open questions
 
-1. **Where the "дизайн CitsyArt" credit links to:** Instagram, Etsy or a website? It is plain text for now. Fix before launch.
+1. **Where the "дизайн CitsyArt" credit links to.** Decided 8 Dec: it stays plain text until CitsyArt has her own website, then the credit and the © line link there. A signature on exported cards was declined for now.
 2. **The final graphics.** CitsyArt redraws the sets. Still open: how many sets at launch, by what date, and in what format she delivers (SVG, or PNG with transparency; which tool she draws in). See section 7 for the format the code expects.
 3. **Real offline mode and a domain.** The host is settled: **GitHub Pages** (see the status at the top). The app is installable and works offline since 7 Dec (see section 3). Still open: there is no custom domain. It runs at `veronikabilous.github.io/Privitalka/`.
 4. **Does the audience actually want this?** Nobody can answer this from inside the chat. Suggested test: put the prototype in front of 10–15 people aged 18–30 by ~15 Dec, and watch whether they reach "Зберегти" and send the card on.
@@ -263,5 +264,4 @@ Watch the total weight, because all of it is downloaded on the first visit.
 - **Before launch:**
   - Link the CitsyArt credit.
   - Replace the placeholder art.
-  - Remove the footer line "Графіка наборів поки що робоча заготовка".
   - Test save and share on a real iPhone (Safari and the installed PWA) and a real Android phone (Chrome).
