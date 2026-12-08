@@ -148,7 +148,7 @@ textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1p
 input[type=range]{flex:1;accent-color:var(--acc);height:36px}
 .link{border:0;background:none;color:var(--acc);font-weight:800;padding:0;min-height:44px;margin-top:6px}
 .sheet{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:end center;z-index:10}
-.sheet[hidden]{display:none}
+.sheet[hidden],.big[hidden]{display:none}
 .sh{background:var(--bg);width:min(720px,100%);border-radius:20px 20px 0 0;max-height:94%;overflow:auto;padding:14px max(16px,3vw) 22px}
 .shh{display:flex;align-items:center;justify-content:space-between}
 h2{font-size:24px}
@@ -158,7 +158,7 @@ h2{font-size:24px}
 .opt{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column}
 .opt b{font-family:Unbounded,sans-serif;font-size:16px}
 .opt span{color:var(--mut);font-size:14px}
-.opt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.opt.on{border-color:#F29A3E;box-shadow:0 0 0 1px #F29A3E;background:rgba(242,154,62,.07)}
 .big.red{background:#7C3AED;color:#fff}.big.red:hover{background:#6D28D9}.big.red:focus-visible{outline-color:#7C3AED}
 .big.alt{background:none;color:#7C3AED;box-shadow:inset 0 0 0 2px #7C3AED;margin-top:8px}.big.alt:hover{background:rgba(124,58,237,.08)}
 .inst .ib2{display:none;margin:4px 0 10px;width:auto;padding:0 20px;background:var(--acc);color:#fff}.inst .ib2.on{display:inline-flex}
@@ -401,9 +401,9 @@ const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{retu
 const isTouch=()=>matchMedia('(pointer:coarse)').matches;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canShareFiles=()=>{try{return!!(navigator.canShare&&window.File&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]}))}catch(e){return false}};
-function setSaveUI(){const T=isTouch(),sh=T&&canShareFiles(),send=' «Надіслати» відкриє Telegram, Viber чи Instagram.';
+function setSaveUI(){const T=isTouch(),sh=canShareFiles(),send=' «Надіслати» відкриє Telegram, Viber чи Instagram.';
  $('#saveBtn').textContent=T?'Зберегти в галерею':'Зберегти на комп’ютер';$('#shareBtn').hidden=!sh;
- $('#shHint').textContent=!T?'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».'
+ $('#shHint').textContent=!T?'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».'+(sh?' «Надіслати» відкриє системне вікно «Поділитися»: пошта, Telegram та інші програми.':'')
   :isIOS&&sh?'Відкриється меню: обери в ньому «Зберегти зображення», і листівка з’явиться у «Фото».'+send
   :'Листівка збережеться в «Завантаження» і з’явиться в «Галереї».'+(sh?send:'')}
 async function shareFile(b,name){try{const f=new File([b],name,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
@@ -416,7 +416,9 @@ async function save(share){const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(
  const dl=share?null:await dlP;
  if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast('Листівку збережено');return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Зачекай секунду й спробуй ще');return}}}
  // На iPhone до «Фото» веде лише меню «Поділитися»; на Android і ноутбуці файл просто завантажується.
- if(TOUCH&&(share||isIOS)&&await shareFile(b,name))return;
+ // «Надіслати» завжди відкриває вікно «Поділитися» і ніколи не зберігає файл мовчки.
+ if(share){if(await shareFile(b,name))return;toast('Не вдалося відкрити «Поділитися». Збережи листівку й надішли її як файл.');return}
+ if(TOUCH&&isIOS&&await shareFile(b,name))return;
  try{dlLink(b,name)}catch(e){}
  if(TOUCH&&inFrame){toast('Тут кнопка не може зберегти файл');hint.innerHTML='Цей перегляд не дає телефону зберегти файл кнопкою. Натисни й утримуй листівку вище й обери «Завантажити зображення». Або відкрий Привіталку на сайті, там кнопка працює: <a href="'+SITE+'" target="_blank" rel="noopener">veronikabilous.github.io/Privitalka</a>'}
  else if(TOUCH){toast('Листівку збережено в «Завантаження»');hint.textContent='Не бачиш листівку в «Галереї»? Відкрий «Файли» → «Завантаження» або натисни й утримуй зображення вище.'}
