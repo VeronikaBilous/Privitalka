@@ -206,6 +206,12 @@ These were settled in a question-by-question interview with the owner. Each deci
   - `FONTS` is now Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope. `FNAME` holds short chip names and `FCHIP` larger chip sizes for the script fonts. Both licences are appended to `fonts/OFL.txt`.
   - Font chips and the home logo carry `translate="no"`: Chrome's page translation had turned «Caveat» into «Застереження».
   - The service worker is `pryvitalka-v7` and precaches the new font files.
+- **Two morning backgrounds and windows (9 Dec).**
+  - New picture backgrounds in «Добрий ранок»: `ranokK` «Ранкова кімната» (`assets/bg/ranok-kimnata-*`) and `domashnia` «Домашній затишок» (`assets/bg/domashnia-*`), after the theme's own `ranok`. The 9:16 sources were 941×1672 and are stretched to 1080×1920 with the owner's approval: backgrounds are meant to be slightly soft so characters and text stand out.
+  - New element group `vikna` «Вікна» (`assets/el/vikna/`): «Вікно з фіранками» and «Вікно», 1080×1440 with transparent glass, so the background shows through the panes. They are kept at 1080 px (not 700) because they span the card. Their frame alpha (≈252) was made fully opaque. Listed in «Добрий ранок» and in «Зимова казка» after «Зимовий декор».
+  - Windows are ordinary elements: they come in like any other element, and the user builds the «вид за вікном» composition. An automatic full-width placement under the other layers was tried and dropped at the owner's request.
+  - **The owner's rule:** backgrounds are plain choices with nothing attached. Backgrounds and elements are combined only in a theme's starter card; everything else in the editor comes in clean.
+  - «Зимова казка 2» (landscape) and «Зимова казка 3» (window with a view) are still in `картинки/`: they exist only in 3:4, and a background needs all three formats. Waiting for 9:16 and 1:1 versions from the owner.
 
 ---
 
@@ -277,7 +283,7 @@ The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `l
 - Each theme has: `id`, `name`, `desc`, `pal` (text and gap colours), `acc` (photo frame colour), `tx` (default text colour), `bg0`, `bgs` (keys of `BG`), `grs` (keys of `GR`), `phr` (ready greetings) and `start(W, H, isSquare, cy)`, which returns the starter layers.
 - The `blank:true` theme is «З нуля».
 
-**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`, `drd`, `drz`, `drl`, `rnd`, `rnp`, `lvp`, `lvd`). Each has a `name`, an optional thumbnail `bg` and `els`.
+**Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`, `drd`, `drz`, `drl`, `rnd`, `rnp`, `lvp`, `lvd`, `vikna`). Each has a `name`, an optional thumbnail `bg` and `els`.
 
 **Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has three files, `assets/bg/<src>-story.webp`, `<src>-34.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
 

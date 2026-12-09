@@ -93,12 +93,13 @@ I18N.en={
   zyma:'Winter Characters',dekor:'Winter Decorations',
   drd:'Party Decorations',drz:'Party Animals',drl:'Party People',
   rnd:'Cozy Morning',rnp:'Morning Characters',
-  lvp:'Couples in Love',lvd:'Romantic Decorations'
+  lvp:'Couples in Love',lvd:'Romantic Decorations',
+  vikna:'Windows'
  },
  bg:{
   village:'Village',night:'Christmas Carol Night',wreath:'Wreath',smar:'Emerald',rowan:'Kalyna (Viburnum)',
   linen:'Linen',rush:'Rushnyk (Embroidered Towel)',redc:'Red Canvas',gold:'Gold',
-  zyma:'Winter Wonderland',ranok:'Good Morning',bday:'Happy Birthday',love:'Love'
+  zyma:'Winter Wonderland',ranok:'Good Morning',ranokK:'Morning Room',domashnia:'Cozy Home',bday:'Happy Birthday',love:'Love'
  },
  el:{
   // Drawn elements: group.index
@@ -140,6 +141,7 @@ I18N.en={
   'zhinka-u-vechirnii-sukni-z-kelykhom':'Woman in an Evening Gown with a Champagne Glass','cholovik-iz-troiandoiu':'Man with a Rose',
   'cholovik-u-kostiumi-z-buketom':'Man in a Suit with Flowers',
   // Cozy morning
+  'vikno-z-firankamy':'Window with Curtains','vikno':'Window',
   'kava-z-sertsem':'Coffee with Heart Latte Art','chai-iz-lymonom':'Tea with Lemon','usmikhnene-sontse':'Smiling Sun','kruasan':'Croissant',
   'med-iz-romashkamy':'Honey with Daisies','mlyntsi-z-iahodamy':'Pancakes with Berries','myska-z-iahodamy':'Bowl of Berries',
   'buket-romashok-i-voloshok':'Daisy and Cornflower Bouquet','buket-tiulpaniv':'Tulip Bouquet','hlechyk-iz-polovymy-kvitamy':'Jug of Wildflowers',
