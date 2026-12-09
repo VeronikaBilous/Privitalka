@@ -199,6 +199,7 @@ These were settled in a question-by-question interview with the owner. Each deci
     - New events: `lang-en` / `lang-uk` on a manual switch, and `lang-auto-en|uk` once per device on the first visit.
     - Existing event ids are unchanged. The privacy note now mentions the interface language.
   - **Service worker** is `pryvitalka-v6` (v5 at first build, bumped with the 9 Dec review corrections). The `lang/` files are network-first like the page, and they are precached together with `manifest-en.webmanifest`.
+- **Laptop layout fix (9 Dec).** With a mouse (`(hover:hover) and (pointer:fine)`) the colour rows `.row.sw` and the buttons above the tabs (`#selbar`) wrap onto new lines instead of scrolling sideways, which a mouse could not do. On touch they still scroll with a finger, and `#selbar` buttons no longer shrink (`flex:none`), so longer English labels are not cut off.
 
 ---
 

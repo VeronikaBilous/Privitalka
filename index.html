@@ -156,6 +156,9 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .row.sw{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin:0 -2px;scrollbar-width:none}.row.sw::-webkit-scrollbar{display:none}.row.sw .cl,.row.sw .chip{flex:none}
+.selbar button{flex:none}
+/* З мишкою (ноутбук) рядок не погортаєш пальцем, тож кольори й кнопки над вкладками переносяться на новий рядок. */
+@media (hover:hover) and (pointer:fine){.row.sw{flex-wrap:wrap;overflow-x:visible}.selbar{flex-wrap:wrap;overflow-x:visible}}
 .cl{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px light-dark(#D6D1C9,#5E6573);padding:0}
 .cl.on{box-shadow:0 0 0 2px var(--acc)}
 input[type=range]{flex:1;accent-color:var(--acc);height:36px}
