@@ -160,6 +160,12 @@ These were settled in a question-by-question interview with the owner. Each deci
   - CitsyArt sent 3:4 versions of the four picture backgrounds (`картинки/Privitalka_3x4.zip`); they are `assets/bg/<src>-34.webp`. The «Українське Різдво» village is drawn in code, so it needs no file.
   - Theme `start(W,H,sq,cy,p)` gets `p` = true for 3:4 and has its own layout.
   - Below 560px the home format switch moves to its own full-width row under the logo.
+- **Text: contour, curves and auto-contrast (9 Dec).**
+  - The text outline is now called «Контур» everywhere (it was «Обводка» in the tab and «Обведення» in the menu). When it is on, the Текст tab shows «Колір контуру» (Авто plus palette and a free picker; `L.oc`, absent = auto) and «Товщина» (`L.ow`, line width as a share of the font size, default 0.16). `olStyle(L)` gives the stroke.
+  - «Форма рядка»: Пряма / Дуга / Хвиля. `L.cv` is `arc` or `wave`, `L.cb` the bend −100…100 (plus = arch up), `L.wn` the number of waves (1–3). `curve()` computes the geometry and `drawText()` draws letter by letter, all strokes first, then all fills. `tdim()` adds the curve height so selection and hit testing fit.
+  - Auto-contrast: when the background changes or a text is added, `fixText()` compares each text without a contour to the background's average brightness (`bgLum()`) and switches it to the theme's light or dark colour if they are within 0.3.
+  - Starter cards stay text only (the owner's decision).
+- **Four more hearts (9 Dec).** Red, green, pink and purple hearts were recoloured from the blue one and added to `rnd` «Ранковий затишок» (now 27) after the blue and yellow ones. Like those two they are small (102×98).
 
 ---
 
