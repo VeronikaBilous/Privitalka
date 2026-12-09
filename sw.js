@@ -3,12 +3,13 @@
 // VER: сторінка, шрифти й іконки, зберігаються одразу. Зміни VER, коли змінюєш шрифти чи іконки, і додай нові файли до FILES.
 // ART: картинки з assets/, зберігаються, коли їх уперше показали або коли відкрили тему (keepTheme в index.html).
 // Зміни ART, якщо замінюєш картинку під тією самою назвою файлу.
-const VER='pryvitalka-v6',ART='pryvitalka-art-1';
+const VER='pryvitalka-v7',ART='pryvitalka-art-1';
 const FILES=['./','index.html','manifest.webmanifest','manifest-en.webmanifest','lang/uk.js','lang/en.js','fonts/fonts.css',
  'fonts/Unbounded-cyrillic.woff2','fonts/Unbounded-cyrillic-ext.woff2','fonts/Unbounded-latin.woff2',
  'fonts/Manrope-cyrillic.woff2','fonts/Manrope-cyrillic-ext.woff2','fonts/Manrope-latin.woff2',
  'fonts/PlayfairDisplay-cyrillic.woff2','fonts/PlayfairDisplay-latin.woff2',
  'fonts/Caveat-cyrillic.woff2','fonts/Caveat-cyrillic-ext.woff2','fonts/Caveat-latin.woff2',
+ 'fonts/GreatVibes-cyrillic.woff2','fonts/GreatVibes-cyrillic-ext.woff2','fonts/GreatVibes-latin.woff2','fonts/FixelDisplay-Bold.woff2',
  'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-48.png','icons/icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!==ART).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

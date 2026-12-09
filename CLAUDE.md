@@ -37,7 +37,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 | — | Export formats | **PNG** (best quality) and **JPG** (smaller, easier to send). PDF for printing was considered and dropped. | These are the two formats people actually send and post. |
 | — | Saving and sending | **Through the system share sheet.** On iPhone the user taps "Поділитися" and picks "Зберегти зображення" or sends straight to Telegram/Viber/Instagram. The UI says this in a hint. | A web app cannot write to the photo gallery directly. Without the hint, users think the button is broken. |
 | — | Product framing | **A standalone product** named **Привіталка**, design credited to **CitsyArt**. | The owner's choice. It is not just a promo for her Etsy shop. |
-| — | Typeface | **Unbounded 700** for display and the logo, **Manrope** for UI text. Card fonts: Unbounded, Playfair Display, Caveat, Manrope. | Full, good-quality Cyrillic (ґ, є, ї, і) is mandatory. Many trendy fonts lack it or draw it badly. All four are on Google Fonts under the OFL. |
+| — | Typeface | **Unbounded 700** for display and the logo, **Manrope** for UI text. Card fonts: Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope (Fixel and Great Vibes added 9 Dec). | Full, good-quality Cyrillic (ґ, є, ї, і) is mandatory. Many trendy fonts lack it or draw it badly. All four are on Google Fonts under the OFL. |
 | — | UI palette | White ground `#FFFFFF`, ink `#16181D`, one accent of kalyna red `#D92B23`. Dark theme: ground `#0F1115`, accent `#F0463C`. | The interface stays quiet so the card carries all the colour. |
 
 ### Risks named before building, and how they are handled
@@ -200,6 +200,12 @@ These were settled in a question-by-question interview with the owner. Each deci
     - Existing event ids are unchanged. The privacy note now mentions the interface language.
   - **Service worker** is `pryvitalka-v6` (v5 at first build, bumped with the 9 Dec review corrections). The `lang/` files are network-first like the page, and they are precached together with `manifest-en.webmanifest`.
 - **Laptop layout fix (9 Dec).** With a mouse (`(hover:hover) and (pointer:fine)`) the colour rows `.row.sw` and the buttons above the tabs (`#selbar`) wrap onto new lines instead of scrolling sideways, which a mouse could not do. On touch they still scroll with a finger, and `#selbar` buttons no longer shrink (`flex:none`), so longer English labels are not cut off.
+- **Two more card fonts (9 Dec).** At the owner's request:
+  - **Fixel Display Bold** (MacPaw, a Ukrainian-made grotesque, OFL) is `fonts/FixelDisplay-Bold.woff2`, one file for all scripts, taken from github.com/MacPaw/Fixel because it is not on Google Fonts. Its chip reads «Fixel».
+  - **Great Vibes** 400 (a calligraphic script, OFL) is `fonts/GreatVibes-{cyrillic,cyrillic-ext,latin}.woff2` from Google Fonts. Its lines are thin, so on busy backgrounds it reads best with a contour.
+  - `FONTS` is now Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope. `FNAME` holds short chip names and `FCHIP` larger chip sizes for the script fonts. Both licences are appended to `fonts/OFL.txt`.
+  - Font chips and the home logo carry `translate="no"`: Chrome's page translation had turned «Caveat» into «Застереження».
+  - The service worker is `pryvitalka-v7` and precaches the new font files.
 
 ---
 
