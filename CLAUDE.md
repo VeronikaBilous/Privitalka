@@ -86,7 +86,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Deployed** to GitHub Pages on 7 Dec. The artifact was not republished.
 - **Saving from a phone on claude.ai does not work for signed-out viewers (7 Dec).** In the artifact the sandbox blocks Web Share and downloads, and `downloads.save` apparently needs a signed-in Claude user. The «Увійти» bar is claude.ai's own and cannot be removed. When the page is in a frame on a touch device and nothing worked, the hint now explains press-and-hold and links to the GitHub Pages site. **Decision:** share the GitHub Pages link with people; the artifact is only for the owner's own preview. The artifact was not republished with the 7 Dec changes.
 - **Two save buttons and a real installable, offline PWA (7 Dec).** The owner tested on Android: the share sheet offered copy and send but no save, and the home-screen install text did not match Chrome's menu.
-  - **Touch devices** now get «Зберегти в галерею» (purple) and «Надіслати» (purple outline, shown only when `navigator.canShare({files})` works).
+  - **Touch devices** now get «Зберегти зображення» (purple; «Зберегти в галерею» until 9 Dec) and «Надіслати» (purple outline, shown only when `navigator.canShare({files})` works).
     - On Android, «Зберегти в галерею» downloads the file through `<a download>`. It lands in Downloads and shows in the gallery.
     - On iPhone (`isIOS`), it opens the share sheet, because that is the only route to Photos. The hint says to pick «Зберегти зображення».
     - «Надіслати» always opens the share sheet. `save(true)` is the share path.
@@ -171,6 +171,34 @@ These were settled in a question-by-question interview with the owner. Each deci
   - With a mouse (`fineP`), no handle shows until the cursor comes near one of the four corners (`corners(L)`, index 0 top-left … 3 bottom-left); then a handle appears there (`hovC`) and the cursor becomes a resize arrow. Dragging any corner scales and rotates around the centre as before. On touch the handle stays at the bottom-right corner.
   - `ZMIN = 0.5`: the − button, the wheel and a pinch can zoom the view out to 50%.
 - **Four more hearts (9 Dec).** Red, green, pink and purple hearts were recoloured from the blue one and added to `rnd` «Ранковий затишок» (now 27) after the blue and yellow ones. Like those two they are small (102×98).
+- **English version (9 Dec, awaiting the owner's review; not published).** Built on the local branch `english`; the checkpoint before it is the tag `pre-english` (27dc416).
+  - **Dictionaries:**
+    - `lang/uk.js` and `lang/en.js` set `I18N.uk` and `I18N.en`. `ui` holds the interface strings under the same keys in both.
+    - Ukrainian names of themes, groups, backgrounds, elements and greetings stay in the data (`THEMES`, `GR`, `BG`). `en.js` translates them by id: the theme id, the GR key, the BG key, a picture element by its file name, and a drawn element by `group.index`.
+    - Missing English falls back to Ukrainian. **New art needs an English name in `lang/en.js`.**
+    - `lang/REVIEW.md` is the full UA ↔ EN table, generated from these files.
+  - **Interface language** is chosen in this order:
+    1. the `?lang=en|uk` URL parameter;
+    2. the saved choice (`localStorage` `pv-lang`);
+    3. the browser language: `uk*` gives UA, anything else EN.
+
+    The UA/EN switch is in the home header. Switching calls `applyLang()`, which rewrites:
+    - the `data-i18n`, `data-i18n-html`, `data-i18n-aria` and `data-i18n-alt` elements;
+    - `<html lang>`, the title and the meta description;
+    - the manifest link (`manifest-en.webmanifest`, «Pryvitalka — Greeting Card Maker»).
+
+    The card, its texts and the undo history are untouched.
+  - **Greeting language** is separate from the interface language:
+    - It is set with the «Українська / English» chips in the Текст tab, saved as `pv-glang`, and defaults to the interface language.
+    - It picks the ready greetings, the starter texts (`gs(themeId, n, uk)`) and the text of a new label (`yourG()`).
+    - It never changes text already on the card.
+  - **In code:**
+    - `t(key)` gives an interface string. Inside `pane()` and the home cards `t` is the theme, so they use `tt(key)`.
+    - `FILLS`, `FT`, `PHS` and `TABS` now hold ids; their names are the `fill_*`, `ft_*`, `sh_*` and `tab_*` keys.
+  - **Stats:**
+    - New events: `lang-en` / `lang-uk` on a manual switch, and `lang-auto-en|uk` once per device on the first visit.
+    - Existing event ids are unchanged. The privacy note now mentions the interface language.
+  - **Service worker** is `pryvitalka-v6` (v5 at first build, bumped with the 9 Dec review corrections). The `lang/` files are network-first like the page, and they are precached together with `manifest-en.webmanifest`.
 
 ---
 
@@ -214,7 +242,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 
 ## 7. Code map
 
-The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`, `sw.js`, `icons/` and `fonts/`. `index.html` holds CSS in `<style>` blocks, then the HTML, then one script wrapped in `{ }`. There is no build step and there are no dependencies.
+The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `lang/en.js` (see the English version in section 3), plus the PWA files `manifest.webmanifest`, `sw.js`, `icons/` and `fonts/`. `index.html` holds CSS in `<style>` blocks, then the HTML, then one script wrapped in `{ }`. There is no build step and there are no dependencies.
 
 **Screens:** `#home` (choose a theme or «З нуля», and a format), `#ed` (the editor), `#sheet` (the export dialog). They are toggled with `hidden` by `show(ed)`.
 

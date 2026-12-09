@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Привіталка</title>
+<title data-i18n="docTitle">Привіталка</title>
 <meta name="theme-color" content="#D92B23">
-<meta name="description" content="Листівки з готових фонів, елементів і твоїх фото. Дизайн CitsyArt.">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" id="mdesc" content="Листівки з готових фонів, елементів і твоїх фото. Дизайн CitsyArt.">
+<link rel="manifest" id="mfst" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Привіталка">
+<meta name="apple-mobile-web-app-title" id="atitle" content="Привіталка">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="fonts/fonts.css" rel="stylesheet">
@@ -38,7 +38,8 @@ h1,h2,.logo,.nm{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-
 .hb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,4vw);max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px}
 .logo img{border-radius:9px;display:block;flex:none}
-@media(max-width:560px){.hb{flex-wrap:wrap}.hb .seg{width:100%}.hb .seg button{flex:1;padding:0 6px}}
+.hb .lg{margin-left:auto}.lg button{padding:0 11px;min-height:36px;font-size:13px}
+@media(max-width:560px){.hb{flex-wrap:wrap}.hb .fm{width:100%}.hb .fm button{flex:1;padding:0 6px}}
 .seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
 .seg .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -57,7 +58,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .card:hover .blank{transform:translateY(-4px) rotate(-.6deg)}
 .inst{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;max-width:640px}
 #priv{margin-top:14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}
-.inst p{margin:8px 0;color:var(--mut)}
+.inst p{margin:8px 0;color:var(--mut)}.inst a{color:var(--acc);font-weight:700;overflow-wrap:anywhere}
 .foot{margin-top:28px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot b{color:var(--ink)}
 .foot .copy{flex-basis:100%;margin:0;font-size:13px;line-height:1.45}
@@ -66,30 +67,32 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 <div id="app">
 <section class="scr home" id="home">
   <header class="hb">
-    <div class="logo"><img src="icons/icon-192.png" width="34" height="34" alt="">Привіталка</div>
-    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">Сторіс 9:16</button><button data-fmt="post">Допис 3:4</button><button data-fmt="sq">Квадрат 1:1</button></div>
+    <div class="logo"><img src="icons/icon-192.png" width="34" height="34" alt=""><span data-i18n="appName">Привіталка</span></div>
+    <div class="seg lg" role="group" aria-label="Мова інтерфейсу" data-i18n-aria="langLabel"><button data-lang="uk" lang="uk">UA</button><button data-lang="en" lang="en">EN</button></div>
+    <div class="seg fm" role="group" aria-label="Формат листівки" data-i18n-aria="fmtLabel"><button data-fmt="story" class="on" data-i18n="fmtStory">Сторіс 9:16</button><button data-fmt="post" data-i18n="fmtPost">Допис 3:4</button><button data-fmt="sq" data-i18n="fmtSq">Квадрат 1:1</button></div>
   </header>
   <div class="hm">
-    <h1>Обери настрій листівки</h1>
-    <p class="lead">Обери тему або почни зі свого фото. Додай побажання й елементи і надішли листівку рідним.</p>
+    <h1 data-i18n="h1">Обери настрій листівки</h1>
+    <p class="lead" data-i18n="lead">Обери тему або почни зі свого фото. Додай побажання й елементи і надішли листівку рідним.</p>
     <div id="contWrap"></div>
     <div class="sets" id="sets"></div>
     <details class="inst" id="inst">
-      <summary>Як додати Привіталку на екран і працювати без інтернету</summary>
-      <button class="big ib2" id="instBtn" data-act="install">Встановити Привіталку</button>
-      <p class="ip">iPhone: відкрий у Safari, натисни «Поділитися» (квадрат зі стрілкою вгору), прокрути вниз і обери «На початковий екран».</p>
-      <p class="ip">Android: відкрий у Chrome, натисни меню ⋮ угорі праворуч і обери «Установити застосунок» або «Додати на головний екран».</p>
-      <p>Після першого відкриття з інтернетом Привіталка працює й без нього. Але картинки кожної теми зберігаються на телефоні, лише коли ти відкриваєш цю тему з інтернетом. Тож перед поїздкою чи там, де зв’язок слабкий, відкрий потрібні теми заздалегідь.</p>
-      <p>Без інтернету ще не збережені фони й елементи позначені хмаринкою. Вони завантажаться самі, щойно зв’язок повернеться.</p>
-      <p>Фото не покидають твій телефон.</p>
+      <summary data-i18n="instSum">Як додати Привіталку на екран і працювати без інтернету</summary>
+      <button class="big ib2" id="instBtn" data-act="install" data-i18n="instBtn">Встановити Привіталку</button>
+      <p class="ip" data-i18n="instIos">iPhone: відкрий у Safari, натисни «Поділитися» (квадрат зі стрілкою вгору), прокрути вниз і обери «На початковий екран».</p>
+      <p class="ip" data-i18n="instAndroid">Android: відкрий у Chrome, натисни меню ⋮ угорі праворуч і обери «Установити застосунок» або «Додати на головний екран».</p>
+      <p data-i18n="instOff1">Після першого відкриття з інтернетом Привіталка працює й без нього. Але картинки кожної теми зберігаються на телефоні, лише коли ти відкриваєш цю тему з інтернетом. Тож перед поїздкою чи там, де зв’язок слабкий, відкрий потрібні теми заздалегідь.</p>
+      <p data-i18n="instOff2">Без інтернету ще не збережені фони й елементи позначені хмаринкою. Вони завантажаться самі, щойно зв’язок повернеться.</p>
+      <p data-i18n="instPhotos">Фото не покидають твій телефон.</p>
     </details>
     <details class="inst" id="priv">
-      <summary>Конфіденційність і статистика</summary>
-      <p>Фото й тексти листівок не покидають твій пристрій: листівка створюється прямо в браузері й нікуди не завантажується.</p>
-      <p>Щоб розуміти, чи Привіталка корисна, ми рахуємо знеособлену статистику через сервіс GoatCounter: скільки разів відкривали Привіталку, які теми обирають, скільки листівок зберігають і надсилають, скільки разів її встановили.</p>
-      <p>Без cookies, без реклами й без особистих даних. Ми не знаємо, хто ти, і не бачимо твоїх фото й листівок. Сервіс бачить лише загальне: тип пристрою, браузер і країну.</p>
+      <summary data-i18n="privSum">Конфіденційність і статистика</summary>
+      <p data-i18n="priv1">Фото й тексти листівок не покидають твій пристрій: листівка створюється прямо в браузері й нікуди не завантажується.</p>
+      <p data-i18n="priv2">Щоб розуміти, чи Привіталка корисна, ми рахуємо знеособлену статистику через сервіс GoatCounter: скільки разів відкривали Привіталку, які теми обирають, яку мову інтерфейсу, скільки листівок зберігають і надсилають, скільки разів її встановили.</p>
+      <p data-i18n="priv3">Без cookies, без реклами й без особистих даних. Ми не знаємо, хто ти, і не бачимо твоїх фото й листівок. Сервіс бачить лише загальне: тип пристрою, браузер і країну.</p>
+      <p data-i18n-html="priv4"></p>
     </details>
-    <div class="foot"><span><b>Привіталка</b> · дизайн CitsyArt</span><span>© 2026 CitsyArt</span><p class="copy">Ілюстрації, фони й елементи належать авторці. Листівки можна вільно надсилати й публікувати для себе, але не можна продавати їх чи використовувати графіку окремо.</p></div>
+    <div class="foot"><span data-i18n-html="footCredit"><b>Привіталка</b> · дизайн CitsyArt</span><span>© 2026 CitsyArt</span><p class="copy" data-i18n="copy">Ілюстрації, фони й елементи належать авторці. Листівки можна вільно надсилати й публікувати для себе, але не можна продавати їх чи використовувати графіку окремо.</p></div>
   </div>
 </section>
 
@@ -112,7 +115,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .cm hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 .cm .lb{font-size:12px;font-weight:700;color:var(--mut);padding:6px 10px 4px}
 .cm .rw{display:flex;gap:4px;padding:0 6px 6px}
-.cm .rw button{flex:1;min-height:38px;padding:0 6px;border:1px solid var(--line);background:var(--bg);border-radius:9px;font:inherit;font-weight:700;font-size:13px;color:inherit;white-space:nowrap}
+.cm .rw button{flex:1 1 auto;min-height:38px;padding:0 6px;border:1px solid var(--line);background:var(--bg);border-radius:9px;font:inherit;font-weight:700;font-size:13px;color:inherit;white-space:nowrap}
 .cm .rw button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .selbar .lk{color:var(--acc)}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -179,14 +182,14 @@ h2{font-size:24px}
 </style>
 <section class="scr ed" id="ed" hidden>
   <header class="tb">
-    <button class="ib" data-act="home" aria-label="До тем"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button class="ib" id="undo" data-act="undo" aria-label="Скасувати"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg></button>
-    <button class="ib" id="redo" data-act="redo" aria-label="Повторити"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg></button>
+    <button class="ib" data-act="home" aria-label="До тем" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="ib" id="undo" data-act="undo" aria-label="Скасувати" data-i18n-aria="undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg></button>
+    <button class="ib" id="redo" data-act="redo" aria-label="Повторити" data-i18n-aria="redo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg></button>
     <span class="sp"></span>
-    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">9:16</button><button data-fmt="post">3:4</button><button data-fmt="sq">1:1</button></div>
-    <button class="pri" data-act="done">Готово</button>
+    <div class="seg" role="group" aria-label="Формат листівки" data-i18n-aria="fmtLabel"><button data-fmt="story" class="on">9:16</button><button data-fmt="post">3:4</button><button data-fmt="sq">1:1</button></div>
+    <button class="pri" data-act="done" data-i18n="done">Готово</button>
   </header>
-  <div class="stage" id="stage"><canvas id="cv" aria-label="Листівка"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="zm" id="zm" role="group" aria-label="Масштаб"><button class="ib" data-act="zout" aria-label="Віддалити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="pc" id="zpc" data-act="zfit" aria-label="Вмістити листівку повністю">100%</button><button class="ib" data-act="zin" aria-label="Наблизити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Листівка" data-i18n-aria="card"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="zm" id="zm" role="group" aria-label="Масштаб" data-i18n-aria="zoom"><button class="ib" data-act="zout" aria-label="Віддалити" data-i18n-aria="zout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="pc" id="zpc" data-act="zfit" aria-label="Вмістити листівку повністю" data-i18n-aria="zfit">100%</button><button class="ib" data-act="zin" aria-label="Наблизити" data-i18n-aria="zin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
   <aside class="side">
     <div class="selbar" id="selbar" hidden></div>
     <nav class="tabs" id="tabs"></nav>
@@ -196,32 +199,48 @@ h2{font-size:24px}
 
 <div class="sheet" id="sheet" hidden>
   <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
-    <div class="shh"><h2 id="shT">Листівка готова</h2><button class="ib" data-act="close" aria-label="Закрити"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="shh"><h2 id="shT" data-i18n="sheetT">Листівка готова</h2><button class="ib" data-act="close" aria-label="Закрити" data-i18n-aria="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="shb">
-      <img id="pv" alt="Готова листівка">
+      <img id="pv" alt="Готова листівка" data-i18n-alt="pvAlt">
       <div>
-        <span class="lbl">Формат файлу</span>
+        <span class="lbl" data-i18n="fileFmt">Формат файлу</span>
         <div class="opts">
-          <button class="opt on" data-ext="png"><b>PNG</b><span>Найкраща якість · <span id="szp"></span></span></button>
-          <button class="opt" data-ext="jpg"><b>JPG</b><span>Легший для пересилання · <span id="szj"></span></span></button>
+          <button class="opt on" data-ext="png"><b>PNG</b><span><span data-i18n="pngD">Найкраща якість</span> · <span id="szp"></span></span></button>
+          <button class="opt" data-ext="jpg"><b>JPG</b><span><span data-i18n="jpgD">Легший для пересилання</span> · <span id="szj"></span></span></button>
         </div>
-        <button class="big red" id="saveBtn" data-act="save">Зберегти в галерею</button>
-        <button class="big alt" id="shareBtn" data-act="share" hidden>Надіслати</button>
+        <button class="big red" id="saveBtn" data-act="save" data-i18n="saveTouch">Зберегти зображення</button>
+        <button class="big alt" id="shareBtn" data-act="share" hidden data-i18n="share">Надіслати</button>
         <p class="hint" id="shHint"></p>
       </div>
     </div>
   </div>
 </div>
-<div class="cm" id="cm" role="menu" aria-label="Дії з елементом" hidden></div>
+<div class="cm" id="cm" role="menu" aria-label="Дії з елементом" data-i18n-aria="menuLabel" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file" accept="image/*" hidden>
 </div>
 
+<script src="lang/uk.js"></script>
+<script src="lang/en.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const rad=d=>d*Math.PI/180;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Мова інтерфейсу (UI) і мова побажань (gl). Порядок вибору UI: ?lang=, потім збережений вибір, потім мова браузера (українська → uk, решта → en).
+// Назви з даних (THEMES, GR, BG) українською; переклади в lang/en.js під тими самими id. Мова побажань не залежить від мови інтерфейсу.
+const LANGS=['uk','en'],qLang=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let UI=LANGS.includes(qLang)?qLang:LANGS.includes(ls('pv-lang'))?ls('pv-lang'):/^uk\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'uk':'en';
+let GL=LANGS.includes(ls('pv-glang'))?ls('pv-glang'):null;const gl=()=>GL||UI;
+const t=k=>{const d=I18N[UI].ui;return k in d?d[k]:I18N.uk.ui[k]??k};
+const cx=(kind,id,uk)=>UI==='uk'?uk:((I18N[UI][kind]||{})[id]??uk);
+const thName=o=>o.blank?t('blankName'):UI==='uk'?o.name:(I18N[UI].th?.[o.id]?.name??o.name),thDesc=o=>UI==='uk'?o.desc:(I18N[UI].th?.[o.id]?.desc??o.desc);
+const grName=g=>cx('gr',g,GR[g].name),bgName=id=>cx('bg',id,BG[id].n);
+const elId=(g,i)=>{const d=GR[g].els[i];return d.src?d.src.replace(/^.*\/|\.webp$/g,''):g+'.'+i},elName=(g,i)=>cx('el',elId(g,i),GR[g].els[i].n);
+const gs=(id,k,uk)=>gl()==='uk'?uk:(I18N[gl()].start?.[id]?.[k]??uk);
+const phrs=o=>gl()==='uk'?o.phr:(I18N[gl()].phr?.[o.id]??o.phr);
+const yourG=()=>I18N[gl()].yourGreeting||I18N.uk.yourGreeting;
 const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 const ad=(i,c)=>Math.abs(i-c);
 const P={g:'#10281F',r:'#E0322B',y:'#F2B33D',l:'#5FA463',c:'#F6EBDD'};
@@ -307,24 +326,24 @@ const THEMES=[
  {id:'ukr',name:'Українське Різдво',desc:'Колядники, Дідух, петриківка й вишиванка',pal:[N.b,N.y,N.c,N.r,P.g,P.l],acc:N.y,tx:N.c,bg0:'village',
   bgs:['village','night','wreath','smar','rowan','linen','rush','redc','gold'],grs:['ukr','dekor','petr','vysh','nich'],
   phr:['Щасливого Різдва!','З Новим роком!','З Різдвом Христовим!','Христос народився!','Миру, тепла і світла','Зі святами, рідні!','Хай збудеться задумане'],
-  start:(W,H,sq,cy,p)=>p?[E('nich',2,W*.82,H*.08,W*.16),E('nich',5,W*.17,H*.12,W*.14),T('Щасливого Різдва!','Playfair Display',N.c,W*.078,W/2,W*.25),T('Нехай зірка веде додому','Manrope',N.y,W*.04,W/2,W*.35),E('ukr',0,W*.5,W*.86,W*.5)]
-   :sq?[T('Щасливого Різдва!','Playfair Display',N.c,W*.075,W/2,W*.17),T('Нехай зірка веде додому','Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
-   :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T('Щасливого Різдва!','Playfair Display',N.c,W*.08,W/2,cy-W*.42),T('Нехай зірка веде додому','Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
+  start:(W,H,sq,cy,p)=>p?[E('nich',2,W*.82,H*.08,W*.16),E('nich',5,W*.17,H*.12,W*.14),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.078,W/2,W*.25),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.04,W/2,W*.35),E('ukr',0,W*.5,W*.86,W*.5)]
+   :sq?[T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.075,W/2,W*.17),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
+   :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.08,W/2,cy-W*.42),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
  {id:'zyma',name:'Зимова казка',desc:'Звірята, сніговики й зимовий затишок',pal:['#1E3A6E','#C8201E','#FFFFFF',N.y,'#2F7D4A'],acc:'#C8201E',tx:'#1E3A6E',bg0:'zyma',
   bgs:['zyma','night','gold','smar'],grs:['zyma','dekor','nich'],
   phr:['З Новим роком!','Зимової казки!','Тепла і затишку','Хай буде диво','Зі святами!'],
-  start:(W,H,sq,cy,p)=>p?[T('З Новим\nроком!','Unbounded','#1E3A6E',W*.09,W/2,W*.42),T('Хай буде диво','Caveat','#C8201E',W*.075,W/2,W*.63),E('zyma',0,W*.3,W*.98,W*.34),E('zyma',3,W*.71,W*1.01,W*.31)]
-   :sq?[T('З Новим роком!','Unbounded','#1E3A6E',W*.075,W/2,W*.36),T('Хай буде диво','Caveat','#C8201E',W*.07,W/2,W*.46),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]
-   :[T('З Новим\nроком!','Unbounded','#1E3A6E',W*.1,W/2,cy-W*.3),T('Хай буде диво','Caveat','#C8201E',W*.08,W/2,cy-W*.06),E('zyma',0,W*.3,cy+W*.42,W*.4),E('zyma',3,W*.71,cy+W*.46,W*.36)]},
+  start:(W,H,sq,cy,p)=>p?[T(gs('zyma',0,'З Новим\nроком!'),'Unbounded','#1E3A6E',W*.09,W/2,W*.42),T(gs('zyma',1,'Хай буде диво'),'Caveat','#C8201E',W*.075,W/2,W*.63),E('zyma',0,W*.3,W*.98,W*.34),E('zyma',3,W*.71,W*1.01,W*.31)]
+   :sq?[T(gs('zyma',2,'З Новим роком!'),'Unbounded','#1E3A6E',W*.075,W/2,W*.36),T(gs('zyma',1,'Хай буде диво'),'Caveat','#C8201E',W*.07,W/2,W*.48),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]
+   :[T(gs('zyma',0,'З Новим\nроком!'),'Unbounded','#1E3A6E',W*.1,W/2,cy-W*.3),T(gs('zyma',1,'Хай буде диво'),'Caveat','#C8201E',W*.08,W/2,cy-W*.06),E('zyma',0,W*.3,cy+W*.42,W*.4),E('zyma',3,W*.71,cy+W*.46,W*.36)]},
  {id:'ranok',name:'Добрий ранок',desc:'Сонце, ромашки й тихий світанок',pal:['#2E4A2B','#B7791F','#5A8F3A','#FFF6DD'],acc:'#E9B949',tx:'#2E4A2B',bg0:'ranok',bgs:['ranok'],grs:['rnd','rnp'],
   phr:['Доброго ранку!','Гарного дня!','Усміхнись новому дню','Кава, сонце і ти','Обіймаю міцно'],
-  start:(W,H,sq,cy,p)=>[T('Доброго\nранку!','Playfair Display','#2E4A2B',W*(sq?.1:p?.11:.12),W/2,sq?W*.4:p?W*.46:cy-W*.25),T('Гарного дня','Caveat','#B7791F',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.0)]},
+  start:(W,H,sq,cy,p)=>[T(gs('ranok',0,'Доброго\nранку!'),'Playfair Display','#2E4A2B',W*(sq?.1:p?.11:.12),W/2,sq?W*.4:p?W*.46:cy-W*.25),T(gs('ranok',1,'Гарного дня'),'Caveat','#B7791F',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.0)]},
  {id:'bday',name:'З днем народження',desc:'Кульки, подарунки й конфеті',pal:['#7C3AED','#E8467C','#F2B33D','#2A7DE1','#FFFFFF'],acc:'#E8467C',tx:'#7C3AED',bg0:'bday',bgs:['bday'],grs:['drd','drz','drl'],
   phr:['З днем народження!','Щастя, любові й дива','Хай збуваються мрії','Зі святом тебе!','Обіймаю міцно'],
-  start:(W,H,sq,cy,p)=>[T('З днем\nнародження!','Unbounded','#7C3AED',W*(sq?.08:p?.085:.09),W/2,sq?W*.4:p?W*.5:cy-W*.25),T('Щастя, любові й дива','Manrope','#E8467C',W*.045,W/2,sq?W*.58:p?W*.71:cy-W*.02)]},
+  start:(W,H,sq,cy,p)=>[T(gs('bday',0,'З днем\nнародження!'),'Unbounded','#7C3AED',W*(sq?.08:p?.085:.09),W/2,sq?W*.4:p?W*.5:cy-W*.25),T(gs('bday',1,'Щастя, любові й дива'),'Manrope','#E8467C',W*.045,W/2,sq?W*.58:p?W*.71:cy-W*.02)]},
  {id:'love',name:'Кохання',desc:'Серця, стрічки й ніжний рожевий',pal:['#A3132B','#5A0F1C','#FFFFFF','#E8467C'],acc:'#A3132B',tx:'#A3132B',bg0:'love',bgs:['love'],grs:['lvp','lvd','drl'],
   phr:['Кохаю тебе','Ти моє серце','Разом назавжди','З Днем закоханих!','Обіймаю міцно'],
-  start:(W,H,sq,cy,p)=>[T('Кохаю\nтебе','Playfair Display','#A3132B',W*(sq?.12:p?.13:.14),W/2,sq?W*.4:p?W*.46:cy-W*.2),T('Ти моє серце','Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.08)]},
+  start:(W,H,sq,cy,p)=>[T(gs('love',0,'Кохаю\nтебе'),'Playfair Display','#A3132B',W*(sq?.12:p?.13:.14),W/2,sq?W*.4:p?W*.46:cy-W*.2),T(gs('love',1,'Ти моє серце'),'Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.08)]},
  {id:'blank',name:'З нуля',blank:true,pal:['#FFFFFF','#16181D','#D92B23','#F2B33D','#7C3AED','#2A7DE1'],acc:'#FFFFFF',tx:'#FFFFFF',bgs:[],grs:[],
   phr:['З Новим роком!','З днем народження!','Кохаю тебе','Доброго ранку!','Обіймаю міцно','Дякую тобі'],start:()=>[]}];
 const TH=()=>THEMES[S.th];
@@ -333,7 +352,7 @@ const FONTS=[['Unbounded',700],['Playfair Display',700],['Caveat',700],['Manrope
 const FW=Object.fromEntries(FONTS);
 const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const CLOUD='M7 18h10a4 4 0 00.6-7.95A6 6 0 006.2 9.3 4.4 4.4 0 007 18zM4 4l16 16',IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3';
-const TABS=[['bg','Фон','M4 4h16v16H4zM4 15l5-4 4 3 7-6'],['el','Елементи','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['tx','Текст','M5 6V4h14v2M12 4v16M9 20h6'],['ph','Фото',IMG]];
+const TABS=[['bg','tab_bg','M4 4h16v16H4zM4 15l5-4 4 3 7-6'],['el','tab_el','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['tx','tab_tx','M5 6V4h14v2M12 4v16M9 20h6'],['ph','tab_ph',IMG]];
 
 let W=1080,H=1920;
 const S={fmt:'story',th:0,bg:{id:'village'},layers:[],sel:-1,tab:'el',dirty:false};
@@ -357,8 +376,8 @@ function cover(c,img,x,y,w,h,fit){const iw=img.naturalWidth,ih=img.naturalHeight
 // Фон-колір чи градієнт: S.bg={fill:{t:'solid'|'lin'|'diag'|'rad',a,b}}. Без картинок, тож працює й без інтернету.
 function paintFill(c,f,W,H){if(f.t==='solid')c.fillStyle=f.a;else{let g;if(f.t==='rad'){const cx=W/2,cy=H*.42;g=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.6)}else if(f.t==='diag'){const dx=W*H*H/(W*W+H*H),dy=W*W*H/(W*W+H*H);g=c.createLinearGradient(W/2-dx,H/2-dy,W/2+dx,H/2+dy)}else g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,f.a);g.addColorStop(1,f.b);c.fillStyle=g}c.fillRect(0,0,W,H)}
 const fillCss=f=>f.t==='solid'?f.a:f.t==='rad'?`radial-gradient(circle at 50% 42%,${f.a},${f.b})`:`linear-gradient(${f.t==='diag'?'to bottom right':'to bottom'},${f.a},${f.b})`;
-const FILLS=[['Біла','solid','#FFFFFF','#FFFFFF'],['Кремова','solid','#F6EFE3','#F6EFE3'],['Калина','solid','#B3241E','#B3241E'],['Зимове небо','lin','#1E3A6E','#DCE8F7'],['Сніг','rad','#FFFFFF','#BFD3EE'],['Ніч','rad','#2C4482','#0B1430'],['Світанок','lin','#FFD9A8','#FFF3C4'],['М’ята','lin','#E4F6EE','#9FD8C2'],['Лаванда','lin','#F1E8FA','#C9B3E8'],['Свято','diag','#7C3AED','#F472B6'],['Кохання','diag','#F9B4C8','#C81E3A'],['Золото','diag','#F6E3A1','#D9A33B']];
-const FT=[['solid','Один колір'],['lin','Згори вниз'],['diag','Діагональ'],['rad','Від центру']];
+const FILLS=[['white','solid','#FFFFFF','#FFFFFF'],['cream','solid','#F6EFE3','#F6EFE3'],['kalyna','solid','#B3241E','#B3241E'],['wsky','lin','#1E3A6E','#DCE8F7'],['snow','rad','#FFFFFF','#BFD3EE'],['night','rad','#2C4482','#0B1430'],['dawn','lin','#FFD9A8','#FFF3C4'],['mint','lin','#E4F6EE','#9FD8C2'],['lavender','lin','#F1E8FA','#C9B3E8'],['party','diag','#7C3AED','#F472B6'],['love','diag','#F9B4C8','#C81E3A'],['gold','diag','#F6E3A1','#D9A33B']];
+const FT=['solid','lin','diag','rad'];
 // Другий колір за замовчуванням: світліший або темніший відтінок першого.
 function shade(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,l=(r*299+g*587+b*114)/1000,k=l>140?-.35:.55;const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)}
 function drawBg(c,b){if(b.fill)return paintFill(c,b.fill,W,H);if(b.img){if(b.fit==='contain'){c.fillStyle=b.pad||'#FFFFFF';c.fillRect(0,0,W,H);cover(c,b.img,0,0,W,H,true)}else cover(c,b.img,0,0,W,H);return}
@@ -394,8 +413,9 @@ const stageRO=new ResizeObserver(()=>fit());stageRO.observe($('#stage'));
 
 const thumbs={};
 function thumb(id){const d=BG[id];if(d.src)return bgSrc(d);const key=S.fmt+id;if(!thumbs[key]){const c=document.createElement('canvas');c.width=160;c.height=Math.round(160*H/W);const x=c.getContext('2d');x.setTransform(160/W,0,0,160/W,0,0);d.fn(x,W,H);thumbs[key]=c.toDataURL('image/jpeg',.85)}return thumbs[key]}
-function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=S.dirty?'<button class="cont" data-act="cont">Продовжити мою листівку</button>':''}
-$('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic(IMG)}<b>Своє фото</b></span><span class="nm">${t.name}</span><span class="ds">Твоє фото чи картинка як фон, а далі текст і елементи з усіх тем</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${t.name}</span><span class="ds">${t.desc}</span></button>`).join('');
+function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=S.dirty?`<button class="cont" data-act="cont">${t('cont')}</button>`:''}
+function buildSets(){$('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic(IMG)}<b>${tt('blankTile')}</b></span><span class="nm">${thName(t)}</span><span class="ds">${tt('blankDesc')}</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${thName(t)}</span><span class="ds">${thDesc(t)}</span></button>`).join('')}
+const tt=t;buildSets();
 
 const snap=()=>({bg:{...S.bg},layers:S.layers.map(l=>({...l})),sel:S.sel});
 function restore(o){S.bg=o.bg;S.layers=o.layers;S.sel=Math.min(o.sel,S.layers.length-1);refresh()}
@@ -406,26 +426,26 @@ function bgLum(){const c=document.createElement('canvas');c.width=c.height=12;co
 function fixText(ls){const tx=ls.filter(l=>l.t==='tx'&&!l.ol);if(!tx.length)return;let b;try{b=bgLum()}catch(e){return}const th=TH(),pal=[...th.pal,'#FFFFFF','#16181D'],lt=pal.filter(c=>lum(c)>.8)[0]||'#FFFFFF',dk=[th.tx,...pal].find(c=>lum(c)<.35)||'#16181D';tx.forEach(l=>{if(Math.abs(lum(l.col)-b)<.3)l.col=Math.abs(lum(lt)-b)>Math.abs(lum(dk)-b)?lt:dk})}
 function refresh(){draw();tools();pane()}
 const cur=t=>{const L=S.layers[S.sel];return L&&L.t===t?L:null};
-function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;const L=S.layers[S.sel],sb=$('#selbar');sb.hidden=!L;if(L)sb.innerHTML=`${L.lk?`<button data-act="unlock" class="lk">${ic(LOCK)}Розблокувати</button>`:''}<button data-act="more" aria-haspopup="menu">${ic('M5 12h.01M12 12h.01M19 12h.01')}Ще</button><button data-act="up">${ic('M12 19V5M6 11l6-6 6 6')}Вище</button><button data-act="down">${ic('M12 5v14M6 13l6 6 6-6')}Нижче</button><button data-act="dup">${ic('M8 8h12v12H8zM4 16V4h12')}Копія</button>${L.t==='tx'?'':`<button data-act="flip">${ic('M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5')}Дзеркало</button>`}<button data-act="del" class="del">${ic('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')}Видалити</button>`;
- $('#tabs').innerHTML=TABS.map(([k,n,d])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" aria-pressed="${S.tab===k}">${ic(d)}${n}</button>`).join('');
+function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;const L=S.layers[S.sel],sb=$('#selbar');sb.hidden=!L;if(L)sb.innerHTML=`${L.lk?`<button data-act="unlock" class="lk">${ic(LOCK)}${t('unlock')}</button>`:''}<button data-act="more" aria-haspopup="menu">${ic('M5 12h.01M12 12h.01M19 12h.01')}${t('more')}</button><button data-act="up">${ic('M12 19V5M6 11l6-6 6 6')}${t('up')}</button><button data-act="down">${ic('M12 5v14M6 13l6 6 6-6')}${t('down')}</button><button data-act="dup">${ic('M8 8h12v12H8zM4 16V4h12')}${t('dupShort')}</button>${L.t==='tx'?'':`<button data-act="flip">${ic('M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5')}${t('flipShort')}</button>`}<button data-act="del" class="del">${ic('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')}${t('del')}</button>`;
+ $('#tabs').innerHTML=TABS.map(([k,n,d])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" aria-pressed="${S.tab===k}">${ic(d)}${t(n)}</button>`).join('');
  document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt))}
-const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[t.name,t.bgs]]:[];for(const o of THEMES){if(o===t||o.blank)continue;const ids=o.bgs.filter(b=>!seen.has(b));ids.forEach(b=>seen.add(b));if(ids.length)out.push([o.name,ids])}return out};
+const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[thName(t),t.bgs]]:[];for(const o of THEMES){if(o===t||o.blank)continue;const ids=o.bgs.filter(b=>!seen.has(b));ids.forEach(b=>seen.add(b));if(ids.length)out.push([thName(o),ids])}return out};
 const elSections=()=>{const t=TH(),ord=[...t.grs,...Object.keys(GR).filter(g=>!t.grs.includes(g))];return ord};
-const PHS=[['none','Ціле'],['arch','Арка'],['circle','Коло'],['rect','Кадр']];
-function pane(){const p=$('#pane'),t=TH(),ar=`aspect-ratio:${W}/${H}`;
+const PHS=['none','arch','circle','rect'];const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
+function pane(){const p=$('#pane'),t=TH(),tt=k=>I18N[UI].ui[k]??I18N.uk.ui[k],ar=`aspect-ratio:${W}/${H}`;
  if(S.tab==='bg'){const b=S.bg;let h='';
-  if(b.img){const pads=[...new Set([b.auto,...t.pal,'#FFFFFF','#16181D'].filter(Boolean))];h+=`<span class="lbl" style="margin-top:0">Своє фото</span><div class="row" style="margin-top:0"><button class="chip${b.fit!=='contain'?' on':''}" data-fit="cover">Заповнити</button><button class="chip${b.fit==='contain'?' on':''}" data-fit="contain">Вмістити</button></div><p class="hint">${b.fit==='contain'?'Фото видно повністю. Обери колір для порожніх місць:':'Фото збільшене на весь фон, краї обрізано.'}</p>${b.fit==='contain'?`<div class="row">${pads.map(c=>`<button class="cl${b.pad===c?' on':''}" data-pad="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick" title="Свій колір"><input type="color" id="padc" value="${b.pad||'#ffffff'}" aria-label="Свій колір"></label></div>`:''}<hr class="sep">`}
-  if(b.fill){const f=b.fill,cols=[...new Set([...t.pal,'#FFFFFF','#F6EFE3','#16181D'].map(c=>c.toUpperCase()))],sw=(k,v)=>`<div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${v.toUpperCase()===c?' on':''}" data-fc="${k}" data-fv="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick" title="Свій колір"><input type="color" id="fc-${k}" value="${v.toLowerCase()}" aria-label="Свій колір"></label></div>`;
-   h+=`<span class="lbl" style="margin-top:0">Колір і градієнт</span><div class="row" style="margin-top:0">${FT.map(([k,n])=>`<button class="chip${f.t===k?' on':''}" data-ft="${k}">${n}</button>`).join('')}</div><span class="lbl">${f.t==='solid'?'Колір':f.t==='rad'?'Колір у центрі':'Перший колір'}</span>${sw('a',f.a)}${f.t==='solid'?'':`<span class="lbl">${f.t==='rad'?'Колір по краях':'Другий колір'}</span>${sw('b',f.b)}<button class="link" data-act="fswap">Поміняти кольори місцями</button>`}<hr class="sep">`}
-  h+=`<div class="grid"><button class="tile add${b.img?' on':''}" data-act="bgphoto"><span class="th" style="${ar}">${ic(IMG)}</span>${b.img?'Інше фото':'Своє фото'}</button></div>`;
-  {const f=b.fill;h+=`<span class="lbl">Колір і градієнт</span><div class="grid">${FILLS.map(([n,ft,a,b2],i)=>`<button class="tile${f&&f.t===ft&&f.a===a&&(ft==='solid'||f.b===b2)?' on':''}" data-fill="${i}"><span class="th" style="${ar};background:${fillCss({t:ft,a,b:b2})}"></span>${n}</button>`).join('')}</div>`}
-  for(const [n,ids] of bgSections())h+=`<span class="lbl">${n}</span><div class="grid">${ids.map(id=>{const off=BG[id].src&&!have(bgSrc(BG[id]));return`<button class="tile${!b.img&&b.id===id?' on':''}${off?' off':''}" data-bg="${id}"${off?' data-off="1"':''}><span class="th" style="${ar}">${off?ic(CLOUD):`<img alt="" loading="lazy" src="${thumb(id)}">`}</span>${BG[id].n}</button>`}).join('')}</div>`;
+  if(b.img){const pads=[...new Set([b.auto,...t.pal,'#FFFFFF','#16181D'].filter(Boolean))];h+=`<span class="lbl" style="margin-top:0">${tt('ownPhoto')}</span><div class="row" style="margin-top:0"><button class="chip${b.fit!=='contain'?' on':''}" data-fit="cover">${tt('fitCover')}</button><button class="chip${b.fit==='contain'?' on':''}" data-fit="contain">${tt('fitContain')}</button></div><p class="hint">${b.fit==='contain'?tt('hintContain'):tt('hintCover')}</p>${b.fit==='contain'?`<div class="row">${pads.map(c=>`<button class="cl${b.pad===c?' on':''}" data-pad="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick" title="${tt('ownColor')}"><input type="color" id="padc" value="${b.pad||'#ffffff'}" aria-label="${tt('ownColor')}"></label></div>`:''}<hr class="sep">`}
+  if(b.fill){const f=b.fill,cols=[...new Set([...t.pal,'#FFFFFF','#F6EFE3','#16181D'].map(c=>c.toUpperCase()))],sw=(k,v)=>`<div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${v.toUpperCase()===c?' on':''}" data-fc="${k}" data-fv="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick" title="${tt('ownColor')}"><input type="color" id="fc-${k}" value="${v.toLowerCase()}" aria-label="${tt('ownColor')}"></label></div>`;
+   h+=`<span class="lbl" style="margin-top:0">${tt('fillsHead')}</span><div class="row" style="margin-top:0">${FT.map(k=>`<button class="chip${f.t===k?' on':''}" data-ft="${k}">${tt('ft_'+k)}</button>`).join('')}</div><span class="lbl">${f.t==='solid'?tt('color'):f.t==='rad'?tt('colorCenter'):tt('colorFirst')}</span>${sw('a',f.a)}${f.t==='solid'?'':`<span class="lbl">${f.t==='rad'?tt('colorEdge'):tt('colorSecond')}</span>${sw('b',f.b)}<button class="link" data-act="fswap">${tt('swap')}</button>`}<hr class="sep">`}
+  h+=`<div class="grid"><button class="tile add${b.img?' on':''}" data-act="bgphoto"><span class="th" style="${ar}">${ic(IMG)}</span>${b.img?tt('otherPhoto'):tt('ownPhoto')}</button></div>`;
+  {const f=b.fill;h+=`<span class="lbl">${tt('fillsHead')}</span><div class="grid">${FILLS.map(([n,ft,a,b2],i)=>`<button class="tile${f&&f.t===ft&&f.a===a&&(ft==='solid'||f.b===b2)?' on':''}" data-fill="${i}"><span class="th" style="${ar};background:${fillCss({t:ft,a,b:b2})}"></span>${tt('fill_'+n)}</button>`).join('')}</div>`}
+  for(const [n,ids] of bgSections())h+=`<span class="lbl">${n}</span><div class="grid">${ids.map(id=>{const off=BG[id].src&&!have(bgSrc(BG[id]));return`<button class="tile${!b.img&&b.id===id?' on':''}${off?' off':''}" data-bg="${id}"${off?' data-off="1"':''}><span class="th" style="${ar}">${off?ic(CLOUD):`<img alt="" loading="lazy" src="${thumb(id)}">`}</span>${bgName(id)}</button>`}).join('')}</div>`;
   p.innerHTML=h}
- else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${GR[g].name}</span><div class="grid">${GR[g].els.map((d,i)=>{const off=d.src&&!have(d.src);return`<button class="tile${off?' off':''}" data-g="${g}" data-el="${i}"${off?' data-off="1"':''}><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${off?ic(CLOUD):d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${d.n}</button>`}).join('')}</div>`).join('');
- else if(S.tab==='tx'){const L=cur('tx');if(!L)p.innerHTML=`<button class="big" data-act="addtx">${ic('M12 5v14M5 12h14')}Додати напис</button><p class="hint">Або почни з готового побажання:</p><div class="row">${t.phr.map((x,i)=>`<button class="chip" data-phr="${i}">${x}</button>`).join('')}</div>`;
-  else{const cols=[...new Set([...t.pal,'#FFFFFF','#14161B'])];p.innerHTML=`<label class="lbl" for="tx" style="margin-top:0">Напис</label><textarea id="tx" rows="2">${esc(L.text)}</textarea><span class="lbl">Шрифт</span><div class="row" style="margin-top:0">${FONTS.map(([f])=>`<button class="chip${L.f===f?' on':''}" data-font="${f}" style="font-family:'${f}';font-size:${f==='Caveat'?20:15}px">${f==='Playfair Display'?'Playfair':f}</button>`).join('')}</div><span class="lbl">Колір</span><div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${L.col===c?' on':''}" data-col="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick${cols.includes(L.col)?'':' on'}" title="Свій колір"><input type="color" id="tcol" value="${L.col.toLowerCase()}" aria-label="Свій колір тексту"></label></div><div class="row"><label class="lbl" for="tsz" style="margin:0">Розмір</label><input type="range" id="tsz" min="${Math.round(W*.02)}" max="${Math.round(W*.2)}" value="${Math.round(L.s)}"></div><div class="row">${[['left','Ліворуч'],['center','Центр'],['right','Праворуч']].map(([a,n])=>`<button class="chip${L.al===a?' on':''}" data-al="${a}">${n}</button>`).join('')}<button class="chip${L.ol?' on':''}" data-act="ol">Контур</button></div>${L.ol?`<span class="lbl">Колір контуру</span><div class="row sw" style="margin-top:0"><button class="chip${L.oc?'':' on'}" data-occ="auto">Авто</button>${cols.map(c=>`<button class="cl${L.oc===c?' on':''}" data-occ="${c}" style="background:${c}" aria-label="Колір ${c}"></button>`).join('')}<label class="cl pick${L.oc&&!cols.includes(L.oc)?' on':''}" title="Свій колір"><input type="color" id="occ" value="${(L.oc||'#FFFFFF').toLowerCase()}" aria-label="Свій колір контуру"></label></div><div class="row"><label class="lbl" for="ow" style="margin:0">Товщина</label><input type="range" id="ow" min="4" max="40" value="${Math.round((L.ow??.16)*100)}"></div>`:''}<span class="lbl">Форма рядка</span><div class="row" style="margin-top:0">${[['line','Пряма'],['arc','Дуга'],['wave','Хвиля']].map(([k,n])=>`<button class="chip${(L.cv||'line')===k?' on':''}" data-cv="${k}">${n}</button>`).join('')}</div>${L.cv?`<div class="row"><label class="lbl" for="cb" style="margin:0">${L.cv==='arc'?'Вигин':'Висота хвилі'}</label><input type="range" id="cb" min="-100" max="100" value="${L.cb??50}"></div>${L.cv==='wave'?`<div class="row"><span class="lbl" style="margin:0">Хвиль</span>${[1,2,3].map(n=>`<button class="chip${(L.wn||2)===n?' on':''}" data-wn="${n}">${n}</button>`).join('')}</div>`:''}`:''}<button class="link" data-act="addtx">+ Ще один напис</button>`}}
- else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}Обрати фото з галереї</button><p class="hint">Фото лишається на твоєму телефоні й нікуди не надсилається.</p>`+(L?`<span class="lbl">Форма</span><div class="row" style="margin-top:0">${PHS.map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><span class="lbl">Рамка</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">Без рамки</button><button class="chip${L.fr?' on':''}" data-frm="1">Кольорова рамка</button></div>`:'')}
- if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin','<p class="net" role="status">Немає інтернету. Працюють теми, які вже відкривали на цьому телефоні. Картинки з хмаринкою завантажаться, коли зв’язок повернеться.</p>')}
+ else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${grName(g)}</span><div class="grid">${GR[g].els.map((d,i)=>{const off=d.src&&!have(d.src);return`<button class="tile${off?' off':''}" data-g="${g}" data-el="${i}"${off?' data-off="1"':''}><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${off?ic(CLOUD):d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${elName(g,i)}</button>`}).join('')}</div>`).join('');
+ else if(S.tab==='tx'){const L=cur('tx');if(!L)p.innerHTML=`<button class="big" data-act="addtx">${ic('M12 5v14M5 12h14')}${tt('addText')}</button><p class="hint">${tt('orPhrase')}</p><div class="row" role="group" aria-label="${tt('greetLang')}"><span class="lbl" style="margin:0">${tt('greetLang')}</span>${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="chip${gl()===k?' on':''}" data-gl="${k}" lang="${k}" aria-pressed="${gl()===k}">${n}</button>`).join('')}</div><div class="row">${phrs(t).map((x,i)=>`<button class="chip" data-phr="${i}">${x}</button>`).join('')}</div>`;
+  else{const cols=[...new Set([...t.pal,'#FFFFFF','#14161B'])];p.innerHTML=`<label class="lbl" for="tx" style="margin-top:0">${tt('textLbl')}</label><textarea id="tx" rows="2">${esc(L.text)}</textarea><span class="lbl">${tt('font')}</span><div class="row" style="margin-top:0">${FONTS.map(([f])=>`<button class="chip${L.f===f?' on':''}" data-font="${f}" style="font-family:'${f}';font-size:${f==='Caveat'?20:15}px">${f==='Playfair Display'?'Playfair':f}</button>`).join('')}</div><span class="lbl">${tt('color')}</span><div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${L.col===c?' on':''}" data-col="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick${cols.includes(L.col)?'':' on'}" title="${tt('ownColor')}"><input type="color" id="tcol" value="${L.col.toLowerCase()}" aria-label="${tt('ownTextColor')}"></label></div><div class="row"><label class="lbl" for="tsz" style="margin:0">${tt('size')}</label><input type="range" id="tsz" min="${Math.round(W*.02)}" max="${Math.round(W*.2)}" value="${Math.round(L.s)}"></div><div class="row">${['left','center','right'].map(a=>`<button class="chip${L.al===a?' on':''}" data-al="${a}">${tt('al_'+a)}</button>`).join('')}<button class="chip${L.ol?' on':''}" data-act="ol">${tt('outline')}</button></div>${L.ol?`<span class="lbl">${tt('olColor')}</span><div class="row sw" style="margin-top:0"><button class="chip${L.oc?'':' on'}" data-occ="auto">${tt('auto')}</button>${cols.map(c=>`<button class="cl${L.oc===c?' on':''}" data-occ="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick${L.oc&&!cols.includes(L.oc)?' on':''}" title="${tt('ownColor')}"><input type="color" id="occ" value="${(L.oc||'#FFFFFF').toLowerCase()}" aria-label="${tt('ownOlColor')}"></label></div><div class="row"><label class="lbl" for="ow" style="margin:0">${tt('thick')}</label><input type="range" id="ow" min="4" max="40" value="${Math.round((L.ow??.16)*100)}"></div>`:''}<span class="lbl">${tt('lineShape')}</span><div class="row" style="margin-top:0">${['line','arc','wave'].map(k=>`<button class="chip${(L.cv||'line')===k?' on':''}" data-cv="${k}">${tt('cv_'+k)}</button>`).join('')}</div>${L.cv?`<div class="row"><label class="lbl" for="cb" style="margin:0">${L.cv==='arc'?tt('bend'):tt('waveH')}</label><input type="range" id="cb" min="-100" max="100" value="${L.cb??50}"></div>${L.cv==='wave'?`<div class="row"><span class="lbl" style="margin:0">${tt('waves')}</span>${[1,2,3].map(n=>`<button class="chip${(L.wn||2)===n?' on':''}" data-wn="${n}">${n}</button>`).join('')}</div>`:''}`:''}<button class="link" data-act="addtx">${tt('moreText')}</button>`}}
+ else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}${tt('pickPhoto')}</button><p class="hint">${tt('photoPriv')}</p>`+(L?`<span class="lbl">${tt('shape')}</span><div class="row" style="margin-top:0">${phs().map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><span class="lbl">${tt('frame')}</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">${tt('noFrame')}</button><button class="chip${L.fr?' on':''}" data-frm="1">${tt('colFrame')}</button></div>`:'')}
+ if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin',`<p class="net" role="status">${tt('net')}</p>`)}
 function select(i){S.sel=i;const L=S.layers[i];if(L)S.tab=L.t==='tx'?'tx':L.t==='ph'?'ph':'el';tools();pane();draw()}
 function show(ed){$('#home').hidden=ed;$('#ed').hidden=!ed;if(ed){S.dirty=true;tools();pane();requestAnimationFrame(()=>fit(true))}else{S.sel=-1;homePv()}}
 function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2,H===FH.post);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t);track('tema-'+t.id,'Тема: '+t.name)}
@@ -451,32 +471,33 @@ const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{retu
 const isTouch=()=>matchMedia('(pointer:coarse)').matches;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canShareFiles=()=>{try{return!!(navigator.canShare&&window.File&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]}))}catch(e){return false}};
-function setSaveUI(){const T=isTouch(),sh=canShareFiles(),send=' «Надіслати» відкриє Telegram, Viber чи Instagram.';
- $('#saveBtn').textContent=T?'Зберегти в галерею':'Зберегти на комп’ютер';$('#shareBtn').hidden=!sh;
- $('#shHint').textContent=!T?'Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».'+(sh?' «Надіслати» відкриє системне вікно «Поділитися»: пошта, Telegram та інші програми.':'')
-  :isIOS&&sh?'Відкриється меню: обери в ньому «Зберегти зображення», і листівка з’явиться у «Фото».'+send
-  :'Листівка збережеться в «Завантаження» і з’явиться в «Галереї».'+(sh?send:'')}
+function setSaveUI(){const T=isTouch(),sh=canShareFiles(),send=t('sendApps');
+ $('#saveBtn').textContent=T?t('saveTouch'):t('saveDesk');$('#shareBtn').hidden=!sh;
+ $('#shHint').textContent=!T?t('hintDesk')+(sh?t('hintDeskShare'):'')
+  :isIOS&&sh?t('hintIos')+send
+  :t('hintAndroid')+(sh?send:'')}
 async function shareFile(b,name){try{const f=new File([b],name,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
 function dlLink(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',',')+'\u00a0МБ':Math.round(b.size/1024)+'\u00a0КБ'):'';
-async function openExport(){S.sel=-1;tools();pane();draw();await Promise.all(srcsOf(S).map(imReady));const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast('Не вдалося створити файл');return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false;track('hotovo','Відкрито «Листівка готова»')}
+const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',t('dec'))+'\u00a0'+t('mb'):Math.round(b.size/1024)+'\u00a0'+t('kb')):'';
+async function openExport(){S.sel=-1;tools();pane();draw();await Promise.all(srcsOf(S).map(imReady));const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast(t('fileErr'));return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false;track('hotovo','Відкрито «Листівка готова»')}
 const fileDate=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Надіслати ':'Зберегти ')+ext.toUpperCase());const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(),name=`pryvitalka-${fileDate()}.${ext}`,hint=$('#shHint');
  const dl=share?null:await dlP;
- if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast('Листівку збережено');return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast('Зачекай секунду й спробуй ще');return}}}
+ if(dl){try{const r=await dl.save({filename:name,data:b});if(r!==null){toast(t('saved'));return}}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='rate_limited'){toast(t('rate'));return}}}
  // На iPhone до «Фото» веде лише меню «Поділитися»; на Android і ноутбуці файл просто завантажується.
  // «Надіслати» завжди відкриває вікно «Поділитися» і ніколи не зберігає файл мовчки.
- if(share){if(await shareFile(b,name))return;toast('Не вдалося відкрити «Поділитися». Збережи листівку й надішли її як файл.');return}
+ if(share){if(await shareFile(b,name))return;toast(t('shareFail'));return}
  if(TOUCH&&isIOS&&await shareFile(b,name))return;
  try{dlLink(b,name)}catch(e){}
- if(TOUCH&&inFrame){toast('Тут кнопка не може зберегти файл');hint.innerHTML='Цей перегляд не дає телефону зберегти файл кнопкою. Натисни й утримуй листівку вище й обери «Завантажити зображення». Або відкрий Привіталку на сайті, там кнопка працює: <a href="'+SITE+'" target="_blank" rel="noopener">veronikabilous.github.io/Privitalka</a>'}
- else if(TOUCH){toast('Листівку збережено в «Завантаження»');hint.textContent='Не бачиш листівку в «Галереї»? Відкрий «Файли» → «Завантаження» або натисни й утримуй зображення вище.'}
- else{toast('Листівку збережено в «Завантаження»');hint.textContent='Не бачиш файл у «Завантаженнях»? Клацни правою кнопкою на зображенні й обери «Зберегти зображення як…».'}}
+ if(TOUCH&&inFrame){toast(t('frameNo'));hint.innerHTML=esc(t('frameHint'))+' <a href="'+SITE+(UI==='en'?'?lang=en':'')+'" target="_blank" rel="noopener">veronikabilous.github.io/Privitalka</a>'}
+ else if(TOUCH){toast(t('savedDl'));hint.textContent=t('hintTouchAfter')}
+ else{toast(t('savedDl'));hint.textContent=t('hintDeskAfter')}}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
- if(d.off)return toast('Ця картинка ще не збережена на телефоні. Підключись до інтернету, і вона завантажиться.');
+ if(d.lang)return setLang(d.lang);if(d.gl){GL=d.gl;ls('pv-glang',GL);pane();return}
+ if(d.off)return toast(t('offTile'));
  if(d.fill)return change(()=>{const[,t,a,b2]=FILLS[+d.fill];S.bg={fill:{t,a,b:b2}}});
  if(d.ft&&S.bg.fill)return change(()=>{const f=S.bg.fill;S.bg={fill:{...f,t:d.ft,b:d.ft!=='solid'&&f.b.toUpperCase()===f.a.toUpperCase()?shade(f.a):f.b}}});
  if(d.fc&&S.bg.fill)return change(()=>{S.bg={fill:{...S.bg.fill,[d.fc]:d.fv}}});
@@ -484,7 +505,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.fit&&S.bg.img)return change(()=>{S.bg={...S.bg,fit:d.fit}});
  if(d.pad&&S.bg.img)return change(()=>{S.bg={...S.bg,pad:d.pad}});
  if(d.el)return change(()=>{const el=GR[d.g].els[+d.el];S.layers.push(E(d.g,+d.el,W/2,H/2,el.src?Math.min(W*.42,el.w*1.5):W*.3));S.sel=S.layers.length-1});
- if(d.phr)return addText(TH().phr[+d.phr]);
+ if(d.phr)return addText(phrs(TH())[+d.phr]);
  if(d.frm&&L)return change(()=>{L.fr=d.frm==='1'});
  if(d.cv&&L)return change(()=>{if(d.cv==='line'){delete L.cv;return}if(L.cv!==d.cv)L.cb=d.cv==='arc'?50:40;L.cv=d.cv});if(d.wn&&L)return change(()=>{L.wn=+d.wn});if(d.occ&&L)return change(()=>{if(d.occ==='auto')delete L.oc;else L.oc=d.occ});
  if(d.font&&L)return change(()=>{L.f=d.font});if(d.col&&L)return change(()=>{L.col=d.col});if(d.al&&L)return change(()=>{L.al=d.al});if(d.shp&&L)return change(()=>{L.sh=d.shp});
@@ -492,7 +513,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const i=S.sel;
  switch(d.act){
   case'home':return show(false);case'cont':return show(true);case'undo':if(hist.length){fut.push(snap());restore(hist.pop())}return;case'redo':if(fut.length){hist.push(snap());restore(fut.pop())}return;
-  case'addtx':return addText('Твоє побажання');case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':fileTo='blank';return $('#file').click();
+  case'addtx':return addText(yourG());case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':fileTo='blank';return $('#file').click();
   case'ol':return change(()=>{L.ol=!L.ol});case'fr':return change(()=>{L.fr=!L.fr});
   case'up':if(i<S.layers.length-1)change(()=>{S.layers.splice(i+1,0,S.layers.splice(i,1)[0]);S.sel=i+1});return;
   case'down':if(i>0)change(()=>{S.layers.splice(i-1,0,S.layers.splice(i,1)[0]);S.sel=i-1});return;
@@ -507,7 +528,7 @@ const FLD=new Set(['tx','tsz','padc','cb','ow','occ','tcol']);
 document.addEventListener('focusin',e=>{if(FLD.has(e.target.id)||e.target.id.startsWith('fc-'))fieldPre=snap()});
 document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}});
 document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol')pane();if(bgc)draw()}});
-$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast('Не вдалося відкрити це фото');return}
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}
  if(fileTo==='blank')startBlank(img);else if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
 document.addEventListener('keydown',e=>{if($('#ed').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
  if((e.key==='Delete'||e.key==='Backspace')&&L){e.preventDefault();change(()=>{S.layers.splice(S.sel,1);S.sel=-1})}
@@ -548,19 +569,19 @@ function openAt(x,y){const p=lp({clientX:x,clientY:y});cmPt={x:Math.min(W,Math.m
 const cmIt=(a,label,icon,o={})=>`<button class="it${o.cls?' '+o.cls:''}" role="menuitem" data-cm="${a}"${o.dis?' disabled':''}>${icon?ic(icon):''}<span>${label}</span>${o.on?'<span class="ck">✓</span>':''}</button>`;
 const cmRow=(a,opts,curV)=>`<div class="rw">${opts.map(([v,n])=>`<button role="menuitemradio" aria-checked="${v===curV}" class="${v===curV?'on':''}" data-cm="${a}" data-v="${v}">${n}</button>`).join('')}</div>`;
 function menuHTML(i){const L=S.layers[i];
- if(!L)return cmIt('paste','Вставити','M9 4h6v3H9zM7 5H5v16h14V5h-2',{dis:!clip})+cmIt('addtx','Додати напис','M5 6V4h14v2M12 4v16M9 20h6')+cmIt('addph','Додати фото',IMG)+cmIt('bg','Змінити фон','M3 3h18v18H3zM3 15l6-6 12 12');
+ if(!L)return cmIt('paste',t('paste'),'M9 4h6v3H9zM7 5H5v16h14V5h-2',{dis:!clip})+cmIt('addtx',t('addText'),'M5 6V4h14v2M12 4v16M9 20h6')+cmIt('addph',t('addPhoto'),IMG)+cmIt('bg',t('chBg'),'M3 3h18v18H3zM3 15l6-6 12 12');
  const tx=L.t==='tx',ph=L.t==='ph',n=S.layers.length,op=Math.round((L.op??1)*100);
- return cmIt('copy','Копіювати','M9 9h11v11H9zM5 15H4V4h11v1')+cmIt('dup','Дублювати','M8 8h12v12H8zM4 16V4h12')+'<hr>'
- +cmIt('rot90','Повернути на 90°','M20 11a8 8 0 10-2.3 5.7M20 4v7h-7')+cmIt('rot0','Вирівняти','M4 12h16M4 6h16M4 18h16',{dis:Math.abs(L.r)<1e-6})
- +(tx?'':cmIt('flip','Віддзеркалити','M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5',{on:L.fx})+cmIt('flipv','Віддзеркалити згори вниз','M3 12h18M7 8l5-5 5 5M7 16l5 5 5-5',{on:L.fy}))+'<hr>'
- +cmIt('front','На передній план','M12 19V5M5 12l7-7 7 7',{dis:i===n-1})+cmIt('back','На задній план','M12 5v14M5 12l7 7 7-7',{dis:i===0})
- +'<div class="lb">По центру листівки</div>'+cmRow('ctr',[['h','По ширині'],['v','По висоті'],['c','У центр']],'')
- +'<div class="lb">Прозорість</div>'+cmRow('op',[[100,'100%'],[75,'75%'],[50,'50%'],[25,'25%']],op)+'<hr>'
- +cmIt('rs','Скинути розмір','M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6',{dis:L.s0==null||Math.abs(L.s-L.s0)<.5})
- +cmIt('lock',L.lk?'Розблокувати':'Заблокувати',LOCK,{on:L.lk})
- +(tx?'<hr>'+cmIt('edtx','Змінити текст','M4 20h4l10-10-4-4L4 16zM13 7l4 4')+cmIt('tstyle','Шрифт і колір','M5 20l6-16h2l6 16M8 14h8')+cmIt('ol','Контур','M4 4h16v16H4z',{on:L.ol}):'')
- +(ph?'<hr>'+cmIt('reph','Замінити фото',IMG)+'<div class="lb">Форма</div>'+cmRow('shp',PHS,L.sh||'none')+'<div class="lb">Рамка</div>'+cmRow('frm',[['0','Без рамки'],['1','Кольорова']],L.fr?'1':'0'):'')
- +'<hr>'+cmIt('del','Видалити','M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',{cls:'del'})}
+ return cmIt('copy',t('copyIt'),'M9 9h11v11H9zM5 15H4V4h11v1')+cmIt('dup',t('dup'),'M8 8h12v12H8zM4 16V4h12')+'<hr>'
+ +cmIt('rot90',t('rot90'),'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7')+cmIt('rot0',t('rot0'),'M4 12h16M4 6h16M4 18h16',{dis:Math.abs(L.r)<1e-6})
+ +(tx?'':cmIt('flip',t('flipH'),'M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5',{on:L.fx})+cmIt('flipv',t('flipV'),'M3 12h18M7 8l5-5 5 5M7 16l5 5 5-5',{on:L.fy}))+'<hr>'
+ +cmIt('front',t('front'),'M12 19V5M5 12l7-7 7 7',{dis:i===n-1})+cmIt('back',t('backward'),'M12 5v14M5 12l7 7 7-7',{dis:i===0})
+ +'<div class="lb">'+t('ctrHead')+'</div>'+cmRow('ctr',['h','v','c'].map(k=>[k,t('ctr_'+k)]),'')
+ +'<div class="lb">'+t('opacity')+'</div>'+cmRow('op',[[100,'100%'],[75,'75%'],[50,'50%'],[25,'25%']],op)+'<hr>'
+ +cmIt('rs',t('resetSize'),'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6',{dis:L.s0==null||Math.abs(L.s-L.s0)<.5})
+ +cmIt('lock',L.lk?t('unlock'):t('lock'),LOCK,{on:L.lk})
+ +(tx?'<hr>'+cmIt('edtx',t('edtx'),'M4 20h4l10-10-4-4L4 16zM13 7l4 4')+cmIt('tstyle',t('tstyle'),'M5 20l6-16h2l6 16M8 14h8')+cmIt('ol',t('outline'),'M4 4h16v16H4z',{on:L.ol}):'')
+ +(ph?'<hr>'+cmIt('reph',t('reph'),IMG)+'<div class="lb">'+t('shape')+'</div>'+cmRow('shp',phs(),L.sh||'none')+'<div class="lb">'+t('frame')+'</div>'+cmRow('frm',[['0',t('noFrame')],['1',t('colFrameShort')]],L.fr?'1':'0'):'')
+ +'<hr>'+cmIt('del',t('del'),'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',{cls:'del'})}
 function openMenu(i,x,y,above){if(above)cmPt=null;if(i>=0&&i!==S.sel)select(i);const m=$('#cm');m.innerHTML=menuHTML(i);m.hidden=false;cmAt=Date.now();
  const w=m.offsetWidth,h=m.offsetHeight,vw=innerWidth,vh=innerHeight;let l=Math.min(x,vw-w-8),t=above?y-h-6:y+4;if(t+h>vh-8)t=y-h-4;l=Math.max(8,l);t=Math.max(8,Math.min(t,vh-h-8));m.style.left=l+'px';m.style.top=t+'px';
  if(!isTouch())m.querySelector('button:not(:disabled)')?.focus({preventScroll:true})}
@@ -571,12 +592,12 @@ $('#cm').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!
 $('#cm').addEventListener('keydown',e=>{const it=[...$('#cm').querySelectorAll('button:not(:disabled)')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length]?.focus()}else if(e.key==='Escape'){e.stopPropagation();closeCm()}});
 function cmAct(a,v){const i=S.sel,L=S.layers[i];
  if(a==='paste'){if(!clip)return;return change(()=>{const n={...clip,lk:false};if(cmPt){n.x=cmPt.x;n.y=cmPt.y}else{n.x+=W*.04;n.y+=W*.04}S.layers.push(n);S.sel=S.layers.length-1;cmPt=null})}
- if(a==='addtx')return change(()=>{S.layers.push(T('Твоє побажання','Unbounded',TH().tx,W*.07,cmPt?cmPt.x:W/2,cmPt?cmPt.y:H/2));S.sel=S.layers.length-1;S.tab='tx'});
+ if(a==='addtx')return change(()=>{S.layers.push(T(yourG(),'Unbounded',TH().tx,W*.07,cmPt?cmPt.x:W/2,cmPt?cmPt.y:H/2));S.sel=S.layers.length-1;S.tab='tx'});
  if(a==='addph'){fileTo='layer';return $('#file').click()}
  if(a==='bg'){S.tab='bg';S.sel=-1;tools();pane();draw();return}
  if(!L)return;
  switch(a){
-  case'copy':clip={...L};cmPt=null;return toast('Скопійовано');
+  case'copy':clip={...L};cmPt=null;return toast(t('copied'));
   case'dup':return change(()=>{S.layers.push({...L,lk:false,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'rot90':return change(()=>{const r=L.r+Math.PI/2;L.r=Math.atan2(Math.sin(r),Math.cos(r));if(Math.abs(L.r)<1e-9)L.r=0});
   case'rot0':return change(()=>{L.r=0});
@@ -597,17 +618,22 @@ function cmAct(a,v){const i=S.sel,L=S.layers[i];
 stg.addEventListener('wheel',e=>{if(e.target.closest('.zm'))return;e.preventDefault();const q=sp(e);zoomAt(VW.k*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),q.x,q.y)},{passive:false});
 stg.addEventListener('pointerup',up);stg.addEventListener('pointercancel',up);
 
-homePv();tools();
+// Перемкнути мову інтерфейсу: оновлюється лише інтерфейс; листівка, її тексти й історія змін не змінюються.
+function applyLang(){document.documentElement.lang=UI;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));document.querySelectorAll('[data-i18n-alt]').forEach(e=>e.alt=t(e.dataset.i18nAlt));
+ $('#mdesc').content=t('metaDesc');$('#atitle').content=t('appName');const mf=UI==='en'?'manifest-en.webmanifest':'manifest.webmanifest';if($('#mfst').getAttribute('href')!==mf)$('#mfst').setAttribute('href',mf);
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===UI);b.setAttribute('aria-pressed',b.dataset.lang===UI)});buildSets();homePv();tools();if(!$('#ed').hidden)pane();if(!$('#sheet').hidden&&EX){$('#szp').textContent=kb(EX.png);$('#szj').textContent=kb(EX.jpg);setSaveUI()}if(!$('#cm').hidden)closeCm()}
+function setLang(l){if(!LANGS.includes(l)||l===UI)return;UI=l;ls('pv-lang',l);if(qLang){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}applyLang();track('lang-'+l,'Мова інтерфейсу: '+l)}
+applyLang();
 // Встановлення й робота без інтернету (лише на справжньому сайті, не в перегляді Claude)
 let instEv=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(standalone()){document.querySelectorAll('#inst .ip').forEach(p=>p.hidden=true);$('#inst summary').textContent='Як працювати без інтернету'}
+if(standalone()){document.querySelectorAll('#inst .ip').forEach(p=>p.hidden=true);{const m=$('#inst summary');m.dataset.i18n='instSumApp';m.textContent=t('instSumApp')}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('#instBtn').classList.add('on')});
-addEventListener('appinstalled',()=>{instEv=null;$('#instBtn').classList.remove('on');toast('Привіталку встановлено');track('vstanovleno','Застосунок встановлено')});
+addEventListener('appinstalled',()=>{instEv=null;$('#instBtn').classList.remove('on');toast(t('installed'));track('vstanovleno','Застосунок встановлено')});
 async function install(){if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('#instBtn').classList.remove('on')}
 // Статистика GoatCounter: лише на сайті, без cookies й особистих даних. Рахуються відвідування й дії (тема, збереження, надсилання, встановлення).
 // Фото й тексти листівок ніколи не надсилаються. Пояснення для людей: блок «Конфіденційність і статистика» на головній.
-function startStats(){if(location.hostname!=='veronikabilous.github.io'||inFrame)return;const ep='https://veronikabilous.goatcounter.com/count';window.goatcounter=Object.assign(window.goatcounter||{},{endpoint:ep});const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=ep;s.addEventListener('load',()=>{gcReady=true;if(standalone())gcQ.push(['zapusk-zastosunku','Запуск встановленого застосунку']);gcQ.splice(0).forEach(a=>track(...a))});document.head.appendChild(s)}
+function startStats(){if(location.hostname!=='veronikabilous.github.io'||inFrame)return;const ep='https://veronikabilous.goatcounter.com/count';window.goatcounter=Object.assign(window.goatcounter||{},{endpoint:ep});const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=ep;s.addEventListener('load',()=>{gcReady=true;if(standalone())gcQ.push(['zapusk-zastosunku','Запуск встановленого застосунку']);if(!ls('pv-lang-seen')){ls('pv-lang-seen','1');gcQ.push(['lang-auto-'+UI,'Мова інтерфейсу при першому відкритті: '+UI])}gcQ.splice(0).forEach(a=>track(...a))});document.head.appendChild(s)}
 startStats();
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&!inFrame)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(document.fonts)Promise.all(FONTS.map(([f,w])=>document.fonts.load(`${w} 40px "${f}"`,'З Новим роком ЇїҐґЄє 2027'))).then(()=>{homePv();draw()}).catch(()=>{});
