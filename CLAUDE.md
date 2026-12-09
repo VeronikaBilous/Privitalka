@@ -212,6 +212,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - Windows are ordinary elements: they come in like any other element, and the user builds the «вид за вікном» composition. An automatic full-width placement under the other layers was tried and dropped at the owner's request.
   - **The owner's rule:** backgrounds are plain choices with nothing attached. Backgrounds and elements are combined only in a theme's starter card; everything else in the editor comes in clean.
   - «Зимова казка 2» (landscape) and «Зимова казка 3» (window with a view) are still in `картинки/`: they exist only in 3:4, and a background needs all three formats. Waiting for 9:16 and 1:1 versions from the owner.
+- **Installed app title bar and no page translation (9 Dec).** On a laptop the installed app showed a red title bar: it came from `theme-color` / `theme_color` `#D92B23`. The page now sets `theme-color` per scheme (`#FFFFFF` light, `#0F1115` dark), and both manifests use `#FFFFFF`. `<html translate="no">` plus `<meta name="google" content="notranslate">` stop Chrome from auto-translating the page (it had turned «Сторіс» into «Сторінка»); the app has its own UA/EN switch. Service worker `pryvitalka-v8`.
 
 ---
 

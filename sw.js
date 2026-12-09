@@ -3,7 +3,7 @@
 // VER: сторінка, шрифти й іконки, зберігаються одразу. Зміни VER, коли змінюєш шрифти чи іконки, і додай нові файли до FILES.
 // ART: картинки з assets/, зберігаються, коли їх уперше показали або коли відкрили тему (keepTheme в index.html).
 // Зміни ART, якщо замінюєш картинку під тією самою назвою файлу.
-const VER='pryvitalka-v7',ART='pryvitalka-art-1';
+const VER='pryvitalka-v8',ART='pryvitalka-art-1';
 const FILES=['./','index.html','manifest.webmanifest','manifest-en.webmanifest','lang/uk.js','lang/en.js','fonts/fonts.css',
  'fonts/Unbounded-cyrillic.woff2','fonts/Unbounded-cyrillic-ext.woff2','fonts/Unbounded-latin.woff2',
  'fonts/Manrope-cyrillic.woff2','fonts/Manrope-cyrillic-ext.woff2','fonts/Manrope-latin.woff2',
