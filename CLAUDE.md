@@ -214,6 +214,13 @@ These were settled in a question-by-question interview with the owner. Each deci
   - «Зимова казка 2» (landscape) and «Зимова казка 3» (window with a view) are still in `картинки/`: they exist only in 3:4, and a background needs all three formats. Waiting for 9:16 and 1:1 versions from the owner.
 - **Installed app title bar and no page translation (9 Dec).** On a laptop the installed app showed a red title bar: it came from `theme-color` / `theme_color` `#D92B23`. The page now sets `theme-color` per scheme (`#FFFFFF` light, `#0F1115` dark), and both manifests use `#FFFFFF`. `<html translate="no">` plus `<meta name="google" content="notranslate">` stop Chrome from auto-translating the page (it had turned «Сторіс» into «Сторінка»); the app has its own UA/EN switch. Service worker `pryvitalka-v8`.
 
+- **Layers panel «Шари» (9 Dec, built on the local branch `layers`; checkpoint tag `pre-layers`).** From the owner's spec: select, reorder, hide and lock any object, even one fully covered by another.
+  - **Opening:** the stacked-layers button `#lyBtn` in the editor header (icon only below 600px). It is not a fifth tab. The panel `#lyr` takes the place of the tabs and their pane inside `.side` (`.side.lyon`): on a laptop in the right column, on a phone as a bottom sheet under the card. `#selbar` stays visible above it. Close it with × or the button again.
+  - **Rows** (`buildLyr()`, called from `tools()`): top of the list = front = the end of `S.layers`. Each row has a drag grip, a thumbnail (the picture, the SVG, a drawn canvas for photos, «Aa» in the text's font and colour), a name, an eye and a lock. `lyName()` gives the element's localized name, a quoted text preview or «Фото»; copies of one asset are numbered by `id`, so a number does not change when the layer moves. The background row is always last and has no controls.
+  - **Model:** every layer gets a unique `id` (`ensureIds()` inside `keepS0()`; a copied or pasted layer with a duplicate id gets a new one). `hd:true` means hidden; absent means visible, so older cards work. `render()` skips hidden layers, so they are neither on the canvas nor in PNG/JPG. `hit()` skips them even with `all`. Hidden and locked layers get no resize handle. Locking is the existing `lk`, shared with the context menu and «Розблокувати». A hidden selected layer gets «Показати» in `#selbar`.
+  - **Actions:** clicking a row calls `select(i)` and changes nothing else; Enter or Space on a focused row does the same; right-click opens the usual context menu. The eye (`data-lyv`), the lock (`data-lyk`) and drag-and-drop all go through `change()`, so undo and redo work. Dragging uses pointer events on the grip `.lg` (mouse and touch; `touch-action:none` only on the grip), shows a red drop line `.lyind`, auto-scrolls near the list edges (a 16 ms timer, not rAF, which pauses in background tabs), and on drop splices `S.layers` and selects the moved layer. «Вище / Нижче» and «На передній / задній план» still work, and the panel follows them.
+  - **No saved cards:** the app keeps the card only in memory («Продовжити мою листівку» returns to it). Layer state lives in `S.layers` and survives format and language switches; there is no storage to migrate.
+  - New strings in both dictionaries: `layers, lyList, lyBg, hide, showL, lyPhoto, lyText, lyDrag, lyHint, lyEmpty`. `lang/REVIEW.md` is regenerated. Text previews use «» in Ukrainian and “ ” in English.
 ---
 
 ## 4. Feedback from the other pair
@@ -266,7 +273,7 @@ The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `l
 
 **State:** `S = {fmt, th, bg, layers, sel, tab, dirty}`. `th` is an index into `THEMES`, and `TH()` returns the current theme.
 - `bg` is `{id}` (a key of `BG`), `{fill:{t,a,b}}` for a colour or gradient, or `{img, fit:'cover'|'contain', pad, auto}` for the user's photo. `pad` is the gap colour; `auto` is the photo's average colour.
-- `layers` hold three layer types:
+- `layers` hold three layer types. Every layer also has a unique `id`, an optional `hd` (hidden; see the Layers panel) and `lk` (locked).
   - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
   - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.
   - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx}` is a photo; `sh` is `none` (whole, the default), `arch`, `circle` or `rect` (4:5). `fr` turns on the frame in the theme's accent `fc`; it is off by default.

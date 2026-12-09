@@ -76,7 +76,10 @@ I18N.en={
   paste:'Paste',addPhoto:'Add photo',chBg:'Change background',copyIt:'Copy',dup:'Duplicate',
   rot90:'Rotate 90°',rot0:'Straighten',flipH:'Flip horizontally',flipV:'Flip vertically',
   front:'Bring to front',backward:'Send to back',ctrHead:'Center on card',ctr_h:'Horizontal',ctr_v:'Vertical',ctr_c:'Both',
-  opacity:'Opacity',resetSize:'Reset size',lock:'Lock',edtx:'Edit text',tstyle:'Font & color',reph:'Replace photo'
+  opacity:'Opacity',resetSize:'Reset size',lock:'Lock',edtx:'Edit text',tstyle:'Font & color',reph:'Replace photo',
+  layers:'Layers',lyList:'Card layers',lyBg:'Background',hide:'Hide',showL:'Show',lyPhoto:'Photo',lyText:'Text',
+  lyDrag:'Drag to reorder',lyHint:'Top of the list is the front, bottom is the back. Drag ⋮⋮ to reorder.',
+  lyEmpty:'Elements, text and photos you add will appear here.'
  },
  yourGreeting:'Your greeting',
 

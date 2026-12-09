@@ -160,6 +160,33 @@ textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1p
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .row.sw{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin:0 -2px;scrollbar-width:none}.row.sw::-webkit-scrollbar{display:none}.row.sw .cl,.row.sw .chip{flex:none}
 .selbar button{flex:none}
+/* Шари: панель займає місце вкладок і їхнього вмісту (на ноутбуці праворуч, на телефоні знизу, як шторка). */
+.lyb{display:inline-flex;flex-direction:row;align-items:center;width:auto;padding:0 10px;gap:6px;font-weight:700;font-size:14px}.lyb[aria-pressed=true]{background:var(--sf);color:var(--acc)}
+.lyb{flex:none}@media(max-width:600px){.lyb span{display:none}.lyb{padding:0;width:40px;justify-content:center}}
+.side{position:relative}.side.lyon .tabs,.side.lyon .pane{display:none}
+.lyr{flex:1;min-height:0;display:flex;flex-direction:column}.lyr[hidden]{display:none}
+.lyh{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line);position:relative}
+.lyh b{font-size:15px}.lyh .lyc{color:var(--mut);font-size:13px;font-weight:700}.lyh .sp{flex:1}
+.lyh .grab{display:none}
+.lyhint{margin:0;padding:6px 14px 0;color:var(--mut);font-size:12.5px}
+.lys{list-style:none;margin:0;padding:6px 8px 12px;overflow-y:auto;flex:1;min-height:0;position:relative;overscroll-behavior:contain}
+.lr{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 0;border-radius:12px;min-height:52px;cursor:pointer;position:relative;background:var(--bg)}
+.lr:hover{background:var(--sf)}.lr.on{background:var(--sf);box-shadow:inset 0 0 0 2px var(--acc)}
+.lr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.lr.hd .lt,.lr.hd .ln{opacity:.4}.lr.drag{opacity:.85;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2;pointer-events:none}
+.lg{flex:none;width:30px;height:44px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}
+.lg:active{cursor:grabbing}
+.lt{flex:none;width:44px;height:44px;border-radius:8px;background:var(--sf);display:grid;place-items:center;overflow:hidden}
+.lt img,.lt svg{max-width:40px;max-height:40px;object-fit:contain}
+.lt.tx{font-size:18px;font-weight:700;line-height:1}
+.ln{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln small{display:block;color:var(--mut);font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.lr button{flex:none;border:0;background:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mut)}
+.lr button:hover{background:var(--bg);color:var(--ink)}.lr button.on{color:var(--acc)}
+.lr.bgr{cursor:default;padding-left:38px}.lr.bgr:hover{background:none}
+.lyind{position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:var(--acc);pointer-events:none;margin-top:-2px}
+.lyind::before{content:"";position:absolute;left:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+@media(max-width:899px){.lyr{border-radius:18px 18px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.12);margin-top:-1px}.lyh{padding-top:14px}.lyh .grab{display:block;position:absolute;left:50%;top:5px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line)}}
 /* З мишкою (ноутбук) рядок не погортаєш пальцем, тож кольори й кнопки над вкладками переносяться на новий рядок. */
 @media (hover:hover) and (pointer:fine){.row.sw{flex-wrap:wrap;overflow-x:visible}.selbar{flex-wrap:wrap;overflow-x:visible}}
 .cl{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px light-dark(#D6D1C9,#5E6573);padding:0}
@@ -191,6 +218,7 @@ h2{font-size:24px}
     <button class="ib" data-act="home" aria-label="До тем" data-i18n-aria="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button class="ib" id="undo" data-act="undo" aria-label="Скасувати" data-i18n-aria="undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg></button>
     <button class="ib" id="redo" data-act="redo" aria-label="Повторити" data-i18n-aria="redo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg></button>
+    <button class="ib lyb" id="lyBtn" data-act="layers" aria-pressed="false" aria-label="Шари" data-i18n-aria="layers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg><span data-i18n="layers">Шари</span></button>
     <span class="sp"></span>
     <div class="seg" role="group" aria-label="Формат листівки" data-i18n-aria="fmtLabel"><button data-fmt="story" class="on">9:16</button><button data-fmt="post">3:4</button><button data-fmt="sq">1:1</button></div>
     <button class="pri" data-act="done" data-i18n="done">Готово</button>
@@ -200,6 +228,7 @@ h2{font-size:24px}
     <div class="selbar" id="selbar" hidden></div>
     <nav class="tabs" id="tabs"></nav>
     <div class="pane" id="pane"></div>
+    <div class="lyr" id="lyr" hidden></div>
   </aside>
 </section>
 
@@ -359,7 +388,7 @@ const FONTS=[['Unbounded',700],['Fixel Display',700],['Playfair Display',700],['
 const FNAME={'Playfair Display':'Playfair','Fixel Display':'Fixel'},FCHIP={'Caveat':20,'Great Vibes':22};
 const FW=Object.fromEntries(FONTS);
 const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const CLOUD='M7 18h10a4 4 0 00.6-7.95A6 6 0 006.2 9.3 4.4 4.4 0 007 18zM4 4l16 16',IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3';
+const CLOUD='M7 18h10a4 4 0 00.6-7.95A6 6 0 006.2 9.3 4.4 4.4 0 007 18zM4 4l16 16',IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3',UNLOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 016.8-1.2',EYE='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6',EYEOFF='M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a9.6 9.6 0 005.4-1.6M9.9 9.9a2.8 2.8 0 004.2 4.2',GRIP='M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',LAYERS='M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5';
 const TABS=[['bg','tab_bg','M4 4h16v16H4zM4 15l5-4 4 3 7-6'],['el','tab_el','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['tx','tab_tx','M5 6V4h14v2M12 4v16M9 20h6'],['ph','tab_ph',IMG]];
 
 let W=1080,H=1920;
@@ -407,9 +436,9 @@ const U=()=>W/(cv.getBoundingClientRect().width||W);
 let hovC=-1,fineP=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function corners(L){const{w,h}=dims(L),p=10*U(),a=w/2+p,b=h/2+p,c=Math.cos(L.r),s=Math.sin(L.r);return[[-a,-b],[a,-b],[a,b],[-a,b]].map(([x,y])=>({x:L.x+x*c-y*s,y:L.y+x*s+y*c}))}
 function drawHd(c,x,y,u,f){c.save();c.translate(x,y);if(f)c.scale(-1,1);c.beginPath();c.arc(0,0,14*u,0,Math.PI*2);c.fillStyle='#fff';c.fill();c.lineWidth=2.4*u;c.strokeStyle='#D92B23';c.stroke();c.beginPath();c.moveTo(-5*u,-5*u);c.lineTo(5*u,5*u);c.moveTo(5*u,0);c.lineTo(5*u,5*u);c.lineTo(0,5*u);c.moveTo(-5*u,0);c.lineTo(-5*u,-5*u);c.lineTo(0,-5*u);c.stroke();c.restore()}
-function drawSel(c){const L=S.layers[S.sel];if(!L)return;const{w,h}=dims(L),u=U(),p=10*u;c.save();c.translate(L.x,L.y);c.rotate(L.r);c.lineWidth=3*u;c.strokeStyle='rgba(0,0,0,.45)';c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.lineWidth=1.6*u;c.strokeStyle='#fff';c.setLineDash([7*u,5*u]);c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.setLineDash([]);if(!L.lk){const a=w/2+p,b=h/2+p,P=[[-a,-b],[a,-b],[a,b],[-a,b]];(fineP?(hovC>=0?[hovC]:[]):[2]).forEach(i=>drawHd(c,P[i][0],P[i][1],u,i%2===1))}c.restore()}
+function drawSel(c){const L=S.layers[S.sel];if(!L)return;const{w,h}=dims(L),u=U(),p=10*u;c.save();c.translate(L.x,L.y);c.rotate(L.r);c.lineWidth=3*u;c.strokeStyle='rgba(0,0,0,.45)';c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.lineWidth=1.6*u;c.strokeStyle='#fff';c.setLineDash([7*u,5*u]);c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.setLineDash([]);if(!L.lk&&!L.hd){const a=w/2+p,b=h/2+p,P=[[-a,-b],[a,-b],[a,b],[-a,b]];(fineP?(hovC>=0?[hovC]:[]):[2]).forEach(i=>drawHd(c,P[i][0],P[i][1],u,i%2===1))}c.restore()}
 function drawOv(){const o=$('#ov'),st=$('#stage');if(!o)return;const d=Math.min(devicePixelRatio||1,2),w=Math.round(st.clientWidth*d),h=Math.round(st.clientHeight*d);if(o.width!==w||o.height!==h){o.width=w;o.height=h}const c=o.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);if(S.sel<0||!S.layers[S.sel]||$('#ed').hidden)return;const r=cv.getBoundingClientRect(),sr=st.getBoundingClientRect(),k=r.width/W;if(!k)return;c.setTransform(d*k,0,0,d*k,d*(r.left-sr.left),d*(r.top-sr.top));drawSel(c)}
-function render(c,sc,ui){drawBg(c,sc.bg);for(const L of sc.layers)drawLayer(c,L);if(ui&&S.sel>=0)drawSel(c)}
+function render(c,sc,ui){drawBg(c,sc.bg);for(const L of sc.layers)if(!L.hd)drawLayer(c,L);if(ui&&S.sel>=0)drawSel(c)}
 function draw(){if(!cv.width)return;const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.width/W,0,0);render(c,S,false);drawOv()}
 const VW={k:1,x:0,y:0,bw:0,bh:0},ZMAX=5,ZMIN=.5;let rzT=0;
 function clampV(){const st=$('#stage'),sw=st.clientWidth,sh=st.clientHeight,cw=VW.bw*VW.k,ch=VW.bh*VW.k,mx=cw>sw?(cw-sw)/2+24:0,my=ch>sh?(ch-sh)/2+24:0;VW.x=Math.min(mx,Math.max(-mx,VW.x));VW.y=Math.min(my,Math.max(-my,VW.y))}
@@ -427,16 +456,18 @@ const tt=t;buildSets();
 
 const snap=()=>({bg:{...S.bg},layers:S.layers.map(l=>({...l})),sel:S.sel});
 function restore(o){S.bg=o.bg;S.layers=o.layers;S.sel=Math.min(o.sel,S.layers.length-1);refresh()}
-const keepS0=()=>S.layers.forEach(l=>{if(l.s0==null)l.s0=l.s});
+// Кожен шар має власний id (копії одного елемента нумеруються в панелі за порядком додавання, тож номер не міняється при перестановці) (копії одного елемента — окремі шари). Дублікати id після копіювання отримують новий.
+let LID=0;function ensureIds(){const seen=new Set();for(const l of S.layers){if(l.id==null||seen.has(l.id))l.id=++LID;else LID=Math.max(LID,l.id);seen.add(l.id)}}
+const keepS0=()=>{S.layers.forEach(l=>{if(l.s0==null)l.s0=l.s});ensureIds()};
 function change(fn){hist.push(snap());if(hist.length>80)hist.shift();fut=[];const b0=S.bg,n0=S.layers.length;fn();if(S.bg!==b0)fixText(S.layers);else if(S.layers.length>n0)fixText(S.layers.slice(n0));keepS0();refresh()}
 // Якщо напис зливається з фоном (і в нього немає контуру), він сам стає світлим на темному фоні й темним на світлому.
 function bgLum(){const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');x.setTransform(12/W,0,0,12/H,0,0);drawBg(x,S.bg);const d=x.getImageData(0,0,12,12).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];return t/(d.length/4)/255}
 function fixText(ls){const tx=ls.filter(l=>l.t==='tx'&&!l.ol);if(!tx.length)return;let b;try{b=bgLum()}catch(e){return}const th=TH(),pal=[...th.pal,'#FFFFFF','#16181D'],lt=pal.filter(c=>lum(c)>.8)[0]||'#FFFFFF',dk=[th.tx,...pal].find(c=>lum(c)<.35)||'#16181D';tx.forEach(l=>{if(Math.abs(lum(l.col)-b)<.3)l.col=Math.abs(lum(lt)-b)>Math.abs(lum(dk)-b)?lt:dk})}
 function refresh(){draw();tools();pane()}
 const cur=t=>{const L=S.layers[S.sel];return L&&L.t===t?L:null};
-function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;const L=S.layers[S.sel],sb=$('#selbar');sb.hidden=!L;if(L)sb.innerHTML=`${L.lk?`<button data-act="unlock" class="lk">${ic(LOCK)}${t('unlock')}</button>`:''}<button data-act="more" aria-haspopup="menu">${ic('M5 12h.01M12 12h.01M19 12h.01')}${t('more')}</button><button data-act="up">${ic('M12 19V5M6 11l6-6 6 6')}${t('up')}</button><button data-act="down">${ic('M12 5v14M6 13l6 6 6-6')}${t('down')}</button><button data-act="dup">${ic('M8 8h12v12H8zM4 16V4h12')}${t('dupShort')}</button>${L.t==='tx'?'':`<button data-act="flip">${ic('M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5')}${t('flipShort')}</button>`}<button data-act="del" class="del">${ic('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')}${t('del')}</button>`;
+function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.length;const L=S.layers[S.sel],sb=$('#selbar');sb.hidden=!L;if(L)sb.innerHTML=`${L.hd?`<button data-lyv="${S.sel}" class="lk">${ic(EYEOFF)}${t('showL')}</button>`:''}${L.lk?`<button data-act="unlock" class="lk">${ic(LOCK)}${t('unlock')}</button>`:''}<button data-act="more" aria-haspopup="menu">${ic('M5 12h.01M12 12h.01M19 12h.01')}${t('more')}</button><button data-act="up">${ic('M12 19V5M6 11l6-6 6 6')}${t('up')}</button><button data-act="down">${ic('M12 5v14M6 13l6 6 6-6')}${t('down')}</button><button data-act="dup">${ic('M8 8h12v12H8zM4 16V4h12')}${t('dupShort')}</button>${L.t==='tx'?'':`<button data-act="flip">${ic('M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5')}${t('flipShort')}</button>`}<button data-act="del" class="del">${ic('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3')}${t('del')}</button>`;
  $('#tabs').innerHTML=TABS.map(([k,n,d])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" aria-pressed="${S.tab===k}">${ic(d)}${t(n)}</button>`).join('');
- document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt))}
+ document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt));buildLyr()}
 const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[thName(t),t.bgs]]:[];for(const o of THEMES){if(o===t||o.blank)continue;const ids=o.bgs.filter(b=>!seen.has(b));ids.forEach(b=>seen.add(b));if(ids.length)out.push([thName(o),ids])}return out};
 const elSections=()=>{const t=TH(),ord=[...t.grs,...Object.keys(GR).filter(g=>!t.grs.includes(g))];return ord};
 const PHS=['none','arch','circle','rect'];const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
@@ -502,10 +533,48 @@ async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Н
  else if(TOUCH){toast(t('savedDl'));hint.textContent=t('hintTouchAfter')}
  else{toast(t('savedDl'));hint.textContent=t('hintDeskAfter')}}
 
+// ===== Шари =====
+// Порядок у панелі = порядок S.layers навпаки (верх списку — передній план). Фон завжди внизу й не рухається.
+// Усі дії йдуть через change(), тож працюють «Скасувати / Повторити»; стан шару (hd — прихований, lk — заблокований) зберігається в самому шарі.
+let LYR=false;
+function toggleLyr(on){LYR=on??!LYR;$('.side').classList.toggle('lyon',LYR);$('#lyr').hidden=!LYR;const b=$('#lyBtn');b.setAttribute('aria-pressed',LYR);buildLyr();if(!LYR&&!$('#ed').hidden)pane()}
+function lyName(L,i){if(L.t==='tx'){const s=L.text.replace(/\s+/g,' ').trim();const[o,c]=UI==='uk'?['«','»']:['“','”'];return s?o+(s.length>34?s.slice(0,33)+'…':s)+c:t('lyText')}
+ const base=L.t==='ph'?t('lyPhoto'):elName(L.g,L.i);const ids=S.layers.filter(o=>o.t===L.t&&(L.t==='ph'||(o.g===L.g&&o.i===L.i))).map(o=>o.id).sort((x,y)=>x-y);return ids.length>1?base+' '+(ids.indexOf(L.id)+1):base}
+function bgLabel(){const b=S.bg;return b.id?bgName(b.id):b.fill?t('fillsHead'):t('ownPhoto')}
+function lyThumb(L){if(L.t==='tx')return`<span class="lt tx" style="font-family:'${L.f}';color:${L.col};background:${lum(L.col)>.6?'#3A3D45':'#ECEAE6'}">Aa</span>`;
+ if(L.t==='el'){const d=elOf(L),fl=L.fx||L.fy?` style="transform:scale(${L.fx?-1:1},${L.fy?-1:1})"`:'';return d.src?`<span class="lt"><img src="${d.src}" alt=""${fl}></span>`:`<span class="lt"${fl}>${svgOf(d)}</span>`}
+ return `<canvas class="lt" width="88" height="88" data-thid="${L.id}"></canvas>`}
+function buildLyr(){if(!LYR)return;const box=$('#lyr'),n=S.layers.length;let rows='';
+ for(let i=n-1;i>=0;i--){const L=S.layers[i];rows+=`<li class="lr${i===S.sel?' on':''}${L.hd?' hd':''}" data-li="${i}" tabindex="0" aria-selected="${i===S.sel}"><span class="lg" title="${esc(t('lyDrag'))}" aria-hidden="true">${ic(GRIP)}</span>${lyThumb(L)}<span class="ln">${esc(lyName(L,i))}</span><button data-lyv="${i}" class="${L.hd?'on':''}" aria-pressed="${!!L.hd}" aria-label="${esc(L.hd?t('showL'):t('hide'))}" title="${esc(L.hd?t('showL'):t('hide'))}">${ic(L.hd?EYEOFF:EYE)}</button><button data-lyk="${i}" class="${L.lk?'on':''}" aria-pressed="${!!L.lk}" aria-label="${esc(L.lk?t('unlock'):t('lock'))}" title="${esc(L.lk?t('unlock'):t('lock'))}">${ic(L.lk?LOCK:UNLOCK)}</button></li>`}
+ const st=box.querySelector('.lys')?.scrollTop||0;
+ box.innerHTML=`<div class="lyh"><span class="grab" aria-hidden="true"></span>${ic(LAYERS)}<b>${esc(t('layers'))}</b><span class="lyc">${n}</span><span class="sp"></span><button class="ib" data-act="layers" aria-label="${esc(t('close'))}">${ic('M6 6l12 12M18 6L6 18')}</button></div><p class="lyhint">${esc(n?t('lyHint'):t('lyEmpty'))}</p><ol class="lys" aria-label="${esc(t('lyList'))}">${rows}<li class="lr bgr" aria-disabled="true"><canvas class="lt" width="88" height="88" data-thbg></canvas><span class="ln">${esc(t('lyBg'))}<small>${esc(bgLabel())}</small></span></li></ol>`;
+ const ls2=box.querySelector('.lys');ls2.scrollTop=st;
+ box.querySelectorAll('canvas[data-thid]').forEach(c=>{const L=S.layers.find(o=>o.id===+c.dataset.thid);if(!L)return;const x=c.getContext('2d'),{w,h}=dims(L),cs=Math.abs(Math.cos(L.r)),sn=Math.abs(Math.sin(L.r)),bw=w*cs+h*sn,bh=w*sn+h*cs,k=80/Math.max(bw,bh);x.translate(44,44);x.scale(k,k);x.translate(-L.x,-L.y);try{drawLayer(x,{...L,op:1})}catch(e){}});
+ const cb=box.querySelector('canvas[data-thbg]');if(cb){const x=cb.getContext('2d'),k=88/Math.min(W,H);x.translate(44-W*k/2,44-H*k/2);x.scale(k,k);try{drawBg(x,S.bg)}catch(e){}}
+ const on=ls2.querySelector('.lr.on');if(on){const r=on.getBoundingClientRect(),q=ls2.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)on.scrollIntoView({block:'nearest'})}}
+// Вибір шару в списку не змінює ні порядку, ні положення; заблокований шар теж можна вибрати (щоб розблокувати).
+$('#lyr').addEventListener('click',e=>{if(e.target.closest('button')||lyDragEnd>Date.now()-250)return;const li=e.target.closest('.lr[data-li]');if(li)select(+li.dataset.li)});
+$('#lyr').addEventListener('keydown',e=>{const li=e.target.closest?.('.lr[data-li]');if(!li)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+li.dataset.li)}});
+$('#lyr').addEventListener('contextmenu',e=>{const li=e.target.closest('.lr[data-li]');if(!li)return;e.preventDefault();const i=+li.dataset.li;select(i);openMenu(i,e.clientX,e.clientY,true)});
+// Перетягування за ручку (мишка й палець): лінія показує, куди ляже шар; біля країв список прокручується сам.
+let lyD=null,lyDragEnd=0;
+function lyGap(y){const rows=[...lyD.list.querySelectorAll('.lr[data-li]')].filter(r=>r!==lyD.li);let p=rows.length;for(let k=0;k<rows.length;k++){const r=rows[k].getBoundingClientRect();if(y<r.top+r.height/2){p=k;break}}return{p,rows}}
+function lyShow(){const{p,rows}=lyGap(lyD.y),l=lyD.list,ind=lyD.ind;let top;if(p<rows.length)top=rows[p].offsetTop;else{const bg=l.querySelector('.bgr');top=bg.offsetTop}ind.style.top=top-2+'px';lyD.p=p;lyD.li.style.transform=`translateY(${lyD.y-lyD.y0+l.scrollTop-lyD.st0}px)`}
+function lyTick(){if(!lyD)return;const r=lyD.list.getBoundingClientRect(),m=44;let v=0;if(lyD.y<r.top+m)v=-Math.ceil((r.top+m-lyD.y)/4);else if(lyD.y>r.bottom-m)v=Math.ceil((lyD.y-r.bottom+m)/4);if(v){lyD.list.scrollTop+=v;lyShow()}}
+$('#lyr').addEventListener('pointerdown',e=>{const g=e.target.closest('.lg');if(!g||e.button>0)return;const li=g.closest('.lr[data-li]');if(!li)return;e.preventDefault();const list=li.parentElement,ind=document.createElement('div');ind.className='lyind';list.appendChild(ind);
+ lyD={li,list,ind,from:+li.dataset.li,pid:e.pointerId,y:e.clientY,y0:e.clientY,st0:list.scrollTop,p:null,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}li.classList.add('drag');lyShow();lyD.raf=setInterval(lyTick,16)});
+$('#lyr').addEventListener('pointermove',e=>{if(!lyD||e.pointerId!==lyD.pid)return;e.preventDefault();lyD.y=e.clientY;if(Math.abs(lyD.y-lyD.y0)>4)lyD.moved=true;lyShow()});
+function lyEnd(e,cancel){if(!lyD||e.pointerId!==lyD.pid)return;clearInterval(lyD.raf);const{from,p,moved}=lyD,n=S.layers.length;lyD.ind.remove();lyD.li.classList.remove('drag');lyD.li.style.transform='';lyD=null;lyDragEnd=Date.now();
+ const to=n-1-p;if(cancel||!moved||p==null||to===from){buildLyr();return}
+ change(()=>{const[L]=S.layers.splice(from,1);S.layers.splice(to,0,L);S.sel=to})}
+$('#lyr').addEventListener('pointerup',e=>lyEnd(e,false));$('#lyr').addEventListener('pointercancel',e=>lyEnd(e,true));
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
  if(d.lang)return setLang(d.lang);if(d.gl){GL=d.gl;ls('pv-glang',GL);pane();return}
  if(d.off)return toast(t('offTile'));
+ if(d.lyv!=null){const j=+d.lyv;return change(()=>{const Q=S.layers[j];if(Q.hd)delete Q.hd;else Q.hd=true})}
+ if(d.lyk!=null){const j=+d.lyk;return change(()=>{const Q=S.layers[j];Q.lk=!Q.lk})}
  if(d.fill)return change(()=>{const[,t,a,b2]=FILLS[+d.fill];S.bg={fill:{t,a,b:b2}}});
  if(d.ft&&S.bg.fill)return change(()=>{const f=S.bg.fill;S.bg={fill:{...f,t:d.ft,b:d.ft!=='solid'&&f.b.toUpperCase()===f.a.toUpperCase()?shade(f.a):f.b}}});
  if(d.fc&&S.bg.fill)return change(()=>{S.bg={fill:{...S.bg.fill,[d.fc]:d.fv}}});
@@ -528,7 +597,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'dup':return change(()=>{S.layers.push({...L,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'flip':return change(()=>{L.fx=!L.fx});case'unlock':return change(()=>{L.lk=false});case'more':{const r=b.getBoundingClientRect();return openMenu(i,r.left,r.top,true)}case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
   case'fswap':if(S.bg.fill)change(()=>{const f=S.bg.fill;S.bg={fill:{...f,a:f.b,b:f.a}}});return;
-  case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();
+  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();
  }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
 let fieldPre=null;
@@ -549,13 +618,13 @@ const sp=e=>{const r=stg.getBoundingClientRect();return{x:e.clientX-r.left-r.wid
 const lp=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
 const clampS=(L,s)=>L.t==='tx'?Math.min(Math.max(s,W*.02),W*.4):Math.min(Math.max(s,W*.05),W*2);
 const snapR=r=>{const q=Math.round(r/(Math.PI/2))*(Math.PI/2);return Math.abs(r-q)<.06?q:r};
-function hit(x,y,all){const pad=8*U();for(let i=S.layers.length-1;i>=0;i--){const L=S.layers[i];if(L.lk&&!all)continue;const{w,h}=dims(L),dx=x-L.x,dy=y-L.y,c=Math.cos(-L.r),s=Math.sin(-L.r),lx=dx*c-dy*s,ly=dx*s+dy*c;if(Math.abs(lx)<=w/2+pad&&Math.abs(ly)<=h/2+pad)return i}return -1}
+function hit(x,y,all){const pad=8*U();for(let i=S.layers.length-1;i>=0;i--){const L=S.layers[i];if(L.hd||(L.lk&&!all))continue;const{w,h}=dims(L),dx=x-L.x,dy=y-L.y,c=Math.cos(-L.r),s=Math.sin(-L.r),lx=dx*c-dy*s,ly=dx*s+dy*c;if(Math.abs(lx)<=w/2+pad&&Math.abs(ly)<=h/2+pad)return i}return -1}
 stg.addEventListener('pointerdown',e=>{if(e.target.closest('.zm')||e.button===2)return;if(!$('#cm').hidden){closeCm();return}clearTimeout(lpT);lpT=0;try{stg.setPointerCapture(e.pointerId)}catch(_){}const p=lp(e);pts.set(e.pointerId,p);spt.set(e.pointerId,sp(e));const L0=S.layers[S.sel];
  if(pts.size===2){clearTimeout(lpT);lpT=0;if(L0&&(mode==='mv'||mode==='hd')){const[a,b]=[...pts.values()];mode='pinch';g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,a:Math.atan2(b.y-a.y,b.x-a.x),s:L0.s,r:L0.r,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:L0.x,y:L0.y};return}
   const[a,b]=[...spt.values()];mode='vz';vmoved=true;g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,k:VW.k,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:VW.x,y:VW.y};return}
  if(pts.size>2)return;pre=snap();moved=false;vmoved=false;lp0={x:e.clientX,y:e.clientY};if(e.pointerType!=='mouse')lpT=setTimeout(()=>longPress(lp0.x,lp0.y),500);
  const ms=e.pointerType==='mouse';if(fineP!==ms){fineP=ms;hovC=-1;drawOv()}
- if(L0&&!L0.lk){const cs=corners(L0);for(const j of ms?[0,1,2,3]:[2])if(Math.hypot(p.x-cs[j].x,p.y-cs[j].y)<24*U()){if(ms)hovC=j;mode='hd';g0={d:Math.hypot(p.x-L0.x,p.y-L0.y)||1,a:Math.atan2(p.y-L0.y,p.x-L0.x),s:L0.s,r:L0.r};return}}
+ if(L0&&!L0.lk&&!L0.hd){const cs=corners(L0);for(const j of ms?[0,1,2,3]:[2])if(Math.hypot(p.x-cs[j].x,p.y-cs[j].y)<24*U()){if(ms)hovC=j;mode='hd';g0={d:Math.hypot(p.x-L0.x,p.y-L0.y)||1,a:Math.atan2(p.y-L0.y,p.x-L0.x),s:L0.s,r:L0.r};return}}
  const i=hit(p.x,p.y);if(i<0){const q=spt.get(e.pointerId);mode='pan';g0={sx:q.x,sy:q.y,x:VW.x,y:VW.y};return}
  if(i!==S.sel)select(i);const L=S.layers[i];mode='mv';g0={dx:p.x-L.x,dy:p.y-L.y}});
 stg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!pts.size)hover(e);if(!pts.has(e.pointerId))return;if(lpT&&Math.hypot(e.clientX-lp0.x,e.clientY-lp0.y)>8){clearTimeout(lpT);lpT=0}const q=sp(e);spt.set(e.pointerId,q);
@@ -566,7 +635,7 @@ stg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!pts.size)hov
  else if(mode==='hd'){L.s=clampS(L,g0.s*Math.hypot(p.x-L.x,p.y-L.y)/g0.d);L.r=snapR(g0.r+Math.atan2(p.y-L.y,p.x-L.x)-g0.a)}
  else if(mode==='pinch'&&pts.size>=2){const[a,b]=[...pts.values()];L.s=clampS(L,g0.s*Math.hypot(b.x-a.x,b.y-a.y)/g0.d);L.r=snapR(g0.r+Math.atan2(b.y-a.y,b.x-a.x)-g0.a);L.x=g0.x+(a.x+b.x)/2-g0.cx;L.y=g0.y+(a.y+b.y)/2-g0.cy}
  moved=true;draw()});
-function hover(e){fineP=true;const L=S.layers[S.sel];let j=-1;if(L&&!L.lk){const p=lp(e),cs=corners(L);j=cs.findIndex(q=>Math.hypot(p.x-q.x,p.y-q.y)<24*U())}if(j!==hovC){hovC=j;stg.style.cursor=j<0?'':j%2?'nesw-resize':'nwse-resize';drawOv()}}
+function hover(e){fineP=true;const L=S.layers[S.sel];let j=-1;if(L&&!L.lk&&!L.hd){const p=lp(e),cs=corners(L);j=cs.findIndex(q=>Math.hypot(p.x-q.x,p.y-q.y)<24*U())}if(j!==hovC){hovC=j;stg.style.cursor=j<0?'':j%2?'nesw-resize':'nwse-resize';drawOv()}}
 stg.addEventListener('pointerleave',()=>{if(!pts.size&&hovC>=0){hovC=-1;stg.style.cursor='';drawOv()}});
 const up=e=>{clearTimeout(lpT);lpT=0;if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);spt.delete(e.pointerId);if(!pts.size){if(mode==='pan'&&!vmoved&&S.sel>=0)select(-1);if(moved&&pre){hist.push(pre);fut=[];tools();if(S.tab==='tx')pane()}mode=null;pre=null;moved=false;vmoved=false}else if(mode==='pinch'||mode==='vz')mode=null};
 let lpT=0,lp0={x:0,y:0},cmAt=0,cmPt={x:0,y:0},clip=null;

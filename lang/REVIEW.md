@@ -172,6 +172,16 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | edtx | Змінити текст | Edit text |
 | tstyle | Шрифт і колір | Font & color |
 | reph | Замінити фото | Replace photo |
+| layers | Шари | Layers |
+| lyList | Шари листівки | Card layers |
+| lyBg | Фон | Background |
+| hide | Приховати | Hide |
+| showL | Показати | Show |
+| lyPhoto | Фото | Photo |
+| lyText | Напис | Text |
+| lyDrag | Перетягни, щоб змінити порядок | Drag to reorder |
+| lyHint | Верх списку — передній план, низ — задній. Тягни за ⋮⋮, щоб змінити порядок. | Top of the list is the front, bottom is the back. Drag ⋮⋮ to reorder. |
+| lyEmpty | Тут з’являться елементи, написи й фото, які ти додаси. | Elements, text and photos you add will appear here. |
 | yourGreeting (new text) | Твоє побажання | Your greeting |
 
 ## 2. Themes
@@ -202,6 +212,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | rnp | Ранкові персонажі | Morning Characters |
 | lvp | Закохані | Couples in Love |
 | lvd | Романтичний декор | Romantic Decorations |
+| vikna | Вікна | Windows |
 
 ## 4. Backgrounds
 
@@ -218,6 +229,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | gold | Золото | Gold |
 | zyma | Зимова казка | Winter Wonderland |
 | ranok | Добрий ранок | Good Morning |
+| ranokK | Ранкова кімната | Morning Room |
+| domashnia | Домашній затишок | Cozy Home |
 | bday | З днем народження | Happy Birthday |
 | love | Кохання | Love |
 
@@ -375,6 +388,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | peliustky-troiand | Пелюстки троянд | Rose Petals |
 | strichka-sertse | Стрічка-серце | Heart-Shaped Ribbon |
 | zolotyi-shleif-iz-sertsem | Золотий шлейф із серцем | Golden Trail with a Heart |
+| vikno-z-firankamy | Вікно з фіранками | Window with Curtains |
+| vikno | Вікно | Window |
 
 ## 6. Ready-made greetings (chips in the Text tab)
 
