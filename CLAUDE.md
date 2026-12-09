@@ -91,7 +91,7 @@ These were settled in a question-by-question interview with the owner. Each deci
     - On iPhone (`isIOS`), it opens the share sheet, because that is the only route to Photos. The hint says to pick «Зберегти зображення».
     - «Надіслати» always opens the share sheet. `save(true)` is the share path.
   - **Laptops** keep the single «Зберегти на комп’ютер» button.
-  - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (since 7 Dec CitsyArt's own icon, a winking cat with a card and a brush on lilac `#DBC2E8`. The source is `картинки/Privitalka-icon.png`; its transparent rounded corners are filled with lilac. `icon-maskable-512.png` is the same art at 78% for Android's circle mask) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
+  - **PWA:** `manifest.webmanifest`, `sw.js`, `icons/` (since 7 Dec CitsyArt's own icon, a winking cat with a card and a brush on lilac `#DBC2E8`. The source is `картинки/архів/Privitalka-icon.png`; its transparent rounded corners are filled with lilac. `icon-maskable-512.png` is the same art at 78% for Android's circle mask) and `fonts/` (self-hosted woff2 subsets: cyrillic, cyrillic-ext and latin, plus `OFL.txt`). Google Fonts is no longer used.
     - `sw.js` precaches every file. The page is network-first, so a push shows up on the next online visit; fonts and icons are cache-first. **Bump `VER` and the `FILES` list when fonts or icons change.** Since 8 Dec art is cached lazily (see update package 2).
     - The service worker registers only over http(s) and not inside a frame.
   - **Install:** Android Chrome fires `beforeinstallprompt`, which shows the «Встановити Привіталку» button inside the install instructions. iPhone has no such event, so it relies on the text. The instructions are hidden when the app already runs standalone.
@@ -118,7 +118,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Fixed:** the home format switch did not highlight the chosen format.
   - The service worker is `pryvitalka-v2` and precaches all 28 art files, about 2 MB.
 - **Update package 2 (8 Dec): «Зимова казка» art and lazy caching.**
-  - CitsyArt sent two sheets. Claude cut them into separate WebP files with transparent backgrounds (sources in `картинки/Зимова казка — елементи/` and `картинки/Зимові елементи — універсальні/`).
+  - CitsyArt sent two sheets. Claude cut them into separate WebP files with transparent backgrounds (sources in `картинки/архів/Зимова казка — елементи/` and `картинки/архів/Зимові елементи — універсальні/`).
   - Group `zyma` is now «Зимові персонажі»: 8 new animals, snowmen and bullfinches, then the old gnomes and cats.
   - New group `dekor`, «Зимовий декор», has 18 items: the 14 universal elements plus the lantern, sled, house and tree from the character sheet (they are objects, not characters). It is shown in «Зимова казка» and second in «Українське Різдво».
   - New picture background `zyma` («Зимова казка», light blue) is the theme's default. Text is dark blue `#1E3A6E` with a red Caveat line; the starter card has the snowman and the fox.
@@ -129,7 +129,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - «Надіслати» now shows on any device where `canShareFiles()` is true. On Windows Chrome and Edge it opens the system «Поділитися» window.
   - `save(true)` only ever shares. If sharing fails, it shows a toast and never downloads silently.
 - **Update package 3 (8 Dec): elements for «День народження», «Добрий ранок» and «Кохання».**
-  - CitsyArt sent sheets and single figures; Claude cut them into 80 WebP elements. Sources are in `картинки/<тема>/`, and the cut files with Ukrainian names are in `картинки/<Тема> — елементи/`.
+  - CitsyArt sent sheets and single figures; Claude cut them into 80 WebP elements. Sources are in `картинки/архів/<тема>/`, and the cut files with Ukrainian names are in `картинки/архів/<Тема> — елементи/`.
   - The light floor spots under the 8 single birthday figures were removed at the owner's request. Of the two suns she kept the larger one, «Усміхнене сонце».
   - New groups:
     - `drd` «Святковий декор» (15), `drz` «Святкові звірята» (6), `drl` «Святкові люди» (8), all in `assets/el/dr/`;
@@ -157,7 +157,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **Copyright (8 Dec).** The home footer says «© 2026 CitsyArt» with a short note: the art belongs to the author, cards may be shared for personal use, but not sold and the art not used separately. It replaced the placeholder line «Графіка наборів поки що робоча заготовка». `NOTICE.md` in the repo says the same in Ukrainian and English and excludes the OFL fonts.
 - **Third format «Допис 3:4» (9 Dec).** 1080×1440, the Instagram profile-grid shape. It sits between «Сторіс 9:16» and «Квадрат 1:1» (editor: 9:16 / 3:4 / 1:1); story stays the default.
   - `S.fmt` is `story`, `post` or `sq`; heights are in `FH`, background file suffixes in `FS` (`-story`, `-34`, `-sq`).
-  - CitsyArt sent 3:4 versions of the four picture backgrounds (`картинки/Privitalka_3x4.zip`); they are `assets/bg/<src>-34.webp`. The «Українське Різдво» village is drawn in code, so it needs no file.
+  - CitsyArt sent 3:4 versions of the four picture backgrounds (`картинки/архів/Privitalka_3x4.zip`); they are `assets/bg/<src>-34.webp`. The «Українське Різдво» village is drawn in code, so it needs no file.
   - Theme `start(W,H,sq,cy,p)` gets `p` = true for 3:4 and has its own layout.
   - Below 560px the home format switch moves to its own full-width row under the logo.
 - **Text: contour, curves and auto-contrast (9 Dec).**
@@ -286,6 +286,7 @@ Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячи�
 
 **Adding CitsyArt's art.**
 1. She drops PNGs into `art/<theme>/` or `картинки/`.
+   - `картинки/` holds only new, unprocessed material. Since 9 Dec, after art is processed and in the app, its sources, sheets and cut copies move to `картинки/архів/` (the owner's rule). Do not touch new files until she asks.
 2. Crop the transparent margins.
 3. Convert to WebP. Elements: at most 700 px, quality about 0.8. Backgrounds: 1080×1920, 1080×1440 and 1080×1080 (all three are needed), quality about 0.84. The last conversion ran in the browser pane: a canvas did `toBlob('image/webp')` and PUT the result to a small local node server. There is no WebP encoder on this machine.
 4. Put the files in `assets/`.
