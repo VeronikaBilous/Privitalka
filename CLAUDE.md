@@ -9,7 +9,7 @@ A phone-first web app for making a New Year greeting card from ready-made Ukrain
   - Both are **public**: every push or republish goes live for anyone who has the link.
 - **Repository:** https://github.com/VeronikaBilous/Privitalka. It was made **public** on 5 Dec 2026 so the free plan can serve GitHub Pages. Everything committed, this file included, is visible to anyone.
 - **Deadline:** must be usable before New Year's Eve, 31 Dec 2026. The card copy says "2027".
-- **UI language:** Ukrainian only. All user-facing text is in Ukrainian; keep it that way unless the open question below is settled otherwise.
+- **UI language:** Ukrainian and English since 9 Dec (see the English version in section 3). Every new interface text needs both dictionaries.
 
 ---
 
@@ -171,7 +171,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - With a mouse (`fineP`), no handle shows until the cursor comes near one of the four corners (`corners(L)`, index 0 top-left … 3 bottom-left); then a handle appears there (`hovC`) and the cursor becomes a resize arrow. Dragging any corner scales and rotates around the centre as before. On touch the handle stays at the bottom-right corner.
   - `ZMIN = 0.5`: the − button, the wheel and a pinch can zoom the view out to 50%.
 - **Four more hearts (9 Dec).** Red, green, pink and purple hearts were recoloured from the blue one and added to `rnd` «Ранковий затишок» (now 27) after the blue and yellow ones. Like those two they are small (102×98).
-- **English version (9 Dec, awaiting the owner's review; not published).** Built on the local branch `english`; the checkpoint before it is the tag `pre-english` (27dc416).
+- **English version (9 Dec, reviewed by the owner and published as 532b172).** Built on the branch `english` and merged into `main`; the checkpoint before it is the tag `pre-english` (27dc416, also on GitHub).
   - **Dictionaries:**
     - `lang/uk.js` and `lang/en.js` set `I18N.uk` and `I18N.en`. `ui` holds the interface strings under the same keys in both.
     - Ukrainian names of themes, groups, backgrounds, elements and greetings stay in the data (`THEMES`, `GR`, `BG`). `en.js` translates them by id: the theme id, the GR key, the BG key, a picture element by its file name, and a drawn element by `group.index`.
