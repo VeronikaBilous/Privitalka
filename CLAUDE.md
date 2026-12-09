@@ -165,6 +165,11 @@ These were settled in a question-by-question interview with the owner. Each deci
   - «Форма рядка»: Пряма / Дуга / Хвиля. `L.cv` is `arc` or `wave`, `L.cb` the bend −100…100 (plus = arch up), `L.wn` the number of waves (1–3). `curve()` computes the geometry and `drawText()` draws letter by letter, all strokes first, then all fills. `tdim()` adds the curve height so selection and hit testing fit.
   - Auto-contrast: when the background changes or a text is added, `fixText()` compares each text without a contour to the background's average brightness (`bgLum()`) and switches it to the theme's light or dark colour if they are within 0.3.
   - Starter cards stay text only (the owner's decision).
+  - Text colours come from the theme's `pal` plus white and near-black; since 9 Dec the row also has «Свій колір» (`#tcol`). Colour swatches have a lighter ring in dark mode so the near-black one stays visible.
+- **Resize from any corner with a mouse; zoom out to 50% (9 Dec).** The owner could not resize on a laptop once the bottom-right corner left the card.
+  - The selection frame and handles are drawn on a separate overlay canvas `#ov` that covers the whole `#stage`, so they show (and can be grabbed) on the grey area around the card. `draw()` renders the card without UI and then calls `drawOv()`.
+  - With a mouse (`fineP`), no handle shows until the cursor comes near one of the four corners (`corners(L)`, index 0 top-left … 3 bottom-left); then a handle appears there (`hovC`) and the cursor becomes a resize arrow. Dragging any corner scales and rotates around the centre as before. On touch the handle stays at the bottom-right corner.
+  - `ZMIN = 0.5`: the − button, the wheel and a pinch can zoom the view out to 50%.
 - **Four more hearts (9 Dec).** Red, green, pink and purple hearts were recoloured from the blue one and added to `rnd` «Ранковий затишок» (now 27) after the blue and yellow ones. Like those two they are small (102×98).
 
 ---
