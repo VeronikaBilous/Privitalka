@@ -162,7 +162,16 @@ textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1p
 .selbar button{flex:none}
 /* Шари: панель займає місце вкладок і їхнього вмісту (на ноутбуці праворуч, на телефоні знизу, як шторка). */
 .lyb{display:inline-flex;flex-direction:row;align-items:center;width:auto;padding:0 10px;gap:6px;font-weight:700;font-size:14px}.lyb[aria-pressed=true]{background:var(--sf);color:var(--acc)}
-.lyb{flex:none}@media(max-width:600px){.lyb span{display:none}.lyb{padding:0;width:40px;justify-content:center}}
+.lyb{flex:none}.zm.lyf{right:auto;left:10px;display:none}.zm.lyf .ib[aria-pressed=true]{color:var(--acc)}
+/* Телефон: кнопка «Шари» — на полотні зліва внизу (навпроти масштабу), а шапка компактніша, щоб усе вміщалося від 360 px. */
+@media(max-width:600px){.lyb{display:none}.zm.lyf{display:flex}.tb{gap:2px;padding:6px}.tb .ib{width:38px;height:40px}.tb .seg button{padding:0 8px;font-size:13px;min-height:36px}.tb .seg{flex:none}.tb .pri{padding:0 14px;margin-left:4px;flex:none}}
+@media(max-width:380px){.tb .ib{width:34px}.tb .seg button{padding:0 6px}.tb .pri{padding:0 12px;font-size:15px}}
+/* Шторку «Шари» на телефоні можна потягнути за смужку вгору чи вниз (або торкнутися її). */
+.sgrab{display:none}
+/* Телефон: усю нижню панель інструментів (і шари) можна тягнути вгору-вниз за смужку; торкання перемикає звичайна / висока. */
+@media(max-width:899px){.sgrab{display:block;flex:none;height:18px;touch-action:none;cursor:ns-resize;position:relative}.sgrab::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--mut);opacity:.55}.lyh{touch-action:none;cursor:ns-resize}.lyh button{cursor:pointer}.lyh .grab{display:none!important}.lyh{padding-top:6px!important}.lyr{border-radius:0!important;box-shadow:none!important;margin-top:0!important}}
+/* Телефон: під картинкою лишається смуга для «Шари» і масштабу, щоб вони не закривали листівку. */
+@media(max-width:899px){#cv{top:calc(50% - 22px)}.zm{bottom:6px;padding:2px;border-radius:12px}.zm .ib{width:36px;height:36px}.zm .pc{height:36px;min-width:46px}.zm.lyf{left:10px}}
 .side{position:relative}.side.lyon .tabs,.side.lyon .pane{display:none}
 .lyr{flex:1;min-height:0;display:flex;flex-direction:column}.lyr[hidden]{display:none}
 .lyh{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line);position:relative}
@@ -174,8 +183,8 @@ textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1p
 .lr:hover{background:var(--sf)}.lr.on{background:var(--sf);box-shadow:inset 0 0 0 2px var(--acc)}
 .lr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .lr.hd .lt,.lr.hd .ln{opacity:.4}.lr.drag{opacity:.85;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2;pointer-events:none}
-.lg{flex:none;width:30px;height:44px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}
-.lg:active{cursor:grabbing}
+.lgrip{flex:none;width:30px;height:44px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}
+.lgrip:active{cursor:grabbing}
 .lt{flex:none;width:44px;height:44px;border-radius:8px;background:var(--sf);display:grid;place-items:center;overflow:hidden}
 .lt img,.lt svg{max-width:40px;max-height:40px;object-fit:contain}
 .lt.tx{font-size:18px;font-weight:700;line-height:1}
@@ -223,8 +232,8 @@ h2{font-size:24px}
     <div class="seg" role="group" aria-label="Формат листівки" data-i18n-aria="fmtLabel"><button data-fmt="story" class="on">9:16</button><button data-fmt="post">3:4</button><button data-fmt="sq">1:1</button></div>
     <button class="pri" data-act="done" data-i18n="done">Готово</button>
   </header>
-  <div class="stage" id="stage"><canvas id="cv" aria-label="Листівка" data-i18n-aria="card"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="zm" id="zm" role="group" aria-label="Масштаб" data-i18n-aria="zoom"><button class="ib" data-act="zout" aria-label="Віддалити" data-i18n-aria="zout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="pc" id="zpc" data-act="zfit" aria-label="Вмістити листівку повністю" data-i18n-aria="zfit">100%</button><button class="ib" data-act="zin" aria-label="Наблизити" data-i18n-aria="zin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
-  <aside class="side">
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Листівка" data-i18n-aria="card"></canvas><canvas id="ov" aria-hidden="true"></canvas><div class="zm lyf"><button class="ib" data-act="layers" aria-label="Шари" data-i18n-aria="layers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></button></div><div class="zm" id="zm" role="group" aria-label="Масштаб" data-i18n-aria="zoom"><button class="ib" data-act="zout" aria-label="Віддалити" data-i18n-aria="zout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="pc" id="zpc" data-act="zfit" aria-label="Вмістити листівку повністю" data-i18n-aria="zfit">100%</button><button class="ib" data-act="zin" aria-label="Наблизити" data-i18n-aria="zin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+  <aside class="side"><div class="sgrab" aria-hidden="true"></div>
     <div class="selbar" id="selbar" hidden></div>
     <nav class="tabs" id="tabs"></nav>
     <div class="pane" id="pane"></div>
@@ -444,7 +453,7 @@ const VW={k:1,x:0,y:0,bw:0,bh:0},ZMAX=5,ZMIN=.5;let rzT=0;
 function clampV(){const st=$('#stage'),sw=st.clientWidth,sh=st.clientHeight,cw=VW.bw*VW.k,ch=VW.bh*VW.k,mx=cw>sw?(cw-sw)/2+24:0,my=ch>sh?(ch-sh)/2+24:0;VW.x=Math.min(mx,Math.max(-mx,VW.x));VW.y=Math.min(my,Math.max(-my,VW.y))}
 function applyView(res){if(!VW.bw)return;clampV();cv.style.width=VW.bw*VW.k+'px';cv.style.height=VW.bh*VW.k+'px';cv.style.transform=`translate(-50%,-50%) translate(${VW.x}px,${VW.y}px)`;$('#zpc').textContent=Math.round(VW.k*100)+'%';$('[data-act=zout]').disabled=VW.k<=ZMIN+.001;
  clearTimeout(rzT);if(res){const a=VW.bw*VW.k*VW.bh*VW.k,d=Math.min(devicePixelRatio||1,2,Math.sqrt(12e6/a));cv.width=Math.round(VW.bw*VW.k*d);cv.height=Math.round(VW.bh*VW.k*d);draw()}else{drawOv();rzT=setTimeout(()=>applyView(true),160)}}
-function fit(reset){const st=$('#stage'),bw=st.clientWidth-28,bh=st.clientHeight-28;if(bw<=0||bh<=0)return;if(reset===true){VW.k=1;VW.x=VW.y=0}VW.bw=Math.min(bw,bh*W/H);VW.bh=VW.bw*H/W;applyView(true)}
+function fit(reset){const st=$('#stage'),bw=st.clientWidth-28,bh=st.clientHeight-28-(matchMedia('(max-width:899px)').matches?44:0);if(bw<=0||bh<=0)return;if(reset===true){VW.k=1;VW.x=VW.y=0}VW.bw=Math.min(bw,bh*W/H);VW.bh=VW.bw*H/W;applyView(true)}
 function zoomAt(k2,px,py){k2=Math.min(ZMAX,Math.max(ZMIN,k2));VW.x=px-(px-VW.x)*k2/VW.k;VW.y=py-(py-VW.y)*k2/VW.k;VW.k=k2;applyView(false)}
 const stageRO=new ResizeObserver(()=>fit());stageRO.observe($('#stage'));
 
@@ -537,7 +546,7 @@ async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Н
 // Порядок у панелі = порядок S.layers навпаки (верх списку — передній план). Фон завжди внизу й не рухається.
 // Усі дії йдуть через change(), тож працюють «Скасувати / Повторити»; стан шару (hd — прихований, lk — заблокований) зберігається в самому шарі.
 let LYR=false;
-function toggleLyr(on){LYR=on??!LYR;$('.side').classList.toggle('lyon',LYR);$('#lyr').hidden=!LYR;const b=$('#lyBtn');b.setAttribute('aria-pressed',LYR);buildLyr();if(!LYR&&!$('#ed').hidden)pane()}
+function toggleLyr(on){LYR=on??!LYR;$('.side').classList.toggle('lyon',LYR);$('#lyr').hidden=!LYR;document.querySelectorAll('[data-act=layers]').forEach(b=>{if(!b.closest('#lyr'))b.setAttribute('aria-pressed',LYR)});buildLyr();if(!LYR&&!$('#ed').hidden)pane()}
 function lyName(L,i){if(L.t==='tx'){const s=L.text.replace(/\s+/g,' ').trim();const[o,c]=UI==='uk'?['«','»']:['“','”'];return s?o+(s.length>34?s.slice(0,33)+'…':s)+c:t('lyText')}
  const base=L.t==='ph'?t('lyPhoto'):elName(L.g,L.i);const ids=S.layers.filter(o=>o.t===L.t&&(L.t==='ph'||(o.g===L.g&&o.i===L.i))).map(o=>o.id).sort((x,y)=>x-y);return ids.length>1?base+' '+(ids.indexOf(L.id)+1):base}
 function bgLabel(){const b=S.bg;return b.id?bgName(b.id):b.fill?t('fillsHead'):t('ownPhoto')}
@@ -545,7 +554,7 @@ function lyThumb(L){if(L.t==='tx')return`<span class="lt tx" style="font-family:
  if(L.t==='el'){const d=elOf(L),fl=L.fx||L.fy?` style="transform:scale(${L.fx?-1:1},${L.fy?-1:1})"`:'';return d.src?`<span class="lt"><img src="${d.src}" alt=""${fl}></span>`:`<span class="lt"${fl}>${svgOf(d)}</span>`}
  return `<canvas class="lt" width="88" height="88" data-thid="${L.id}"></canvas>`}
 function buildLyr(){if(!LYR)return;const box=$('#lyr'),n=S.layers.length;let rows='';
- for(let i=n-1;i>=0;i--){const L=S.layers[i];rows+=`<li class="lr${i===S.sel?' on':''}${L.hd?' hd':''}" data-li="${i}" tabindex="0" aria-selected="${i===S.sel}"><span class="lg" title="${esc(t('lyDrag'))}" aria-hidden="true">${ic(GRIP)}</span>${lyThumb(L)}<span class="ln">${esc(lyName(L,i))}</span><button data-lyv="${i}" class="${L.hd?'on':''}" aria-pressed="${!!L.hd}" aria-label="${esc(L.hd?t('showL'):t('hide'))}" title="${esc(L.hd?t('showL'):t('hide'))}">${ic(L.hd?EYEOFF:EYE)}</button><button data-lyk="${i}" class="${L.lk?'on':''}" aria-pressed="${!!L.lk}" aria-label="${esc(L.lk?t('unlock'):t('lock'))}" title="${esc(L.lk?t('unlock'):t('lock'))}">${ic(L.lk?LOCK:UNLOCK)}</button></li>`}
+ for(let i=n-1;i>=0;i--){const L=S.layers[i];rows+=`<li class="lr${i===S.sel?' on':''}${L.hd?' hd':''}" data-li="${i}" tabindex="0" aria-selected="${i===S.sel}"><span class="lgrip" title="${esc(t('lyDrag'))}" aria-hidden="true">${ic(GRIP)}</span>${lyThumb(L)}<span class="ln">${esc(lyName(L,i))}</span><button data-lyv="${i}" class="${L.hd?'on':''}" aria-pressed="${!!L.hd}" aria-label="${esc(L.hd?t('showL'):t('hide'))}" title="${esc(L.hd?t('showL'):t('hide'))}">${ic(L.hd?EYEOFF:EYE)}</button><button data-lyk="${i}" class="${L.lk?'on':''}" aria-pressed="${!!L.lk}" aria-label="${esc(L.lk?t('unlock'):t('lock'))}" title="${esc(L.lk?t('unlock'):t('lock'))}">${ic(L.lk?LOCK:UNLOCK)}</button></li>`}
  const st=box.querySelector('.lys')?.scrollTop||0;
  box.innerHTML=`<div class="lyh"><span class="grab" aria-hidden="true"></span>${ic(LAYERS)}<b>${esc(t('layers'))}</b><span class="lyc">${n}</span><span class="sp"></span><button class="ib" data-act="layers" aria-label="${esc(t('close'))}">${ic('M6 6l12 12M18 6L6 18')}</button></div><p class="lyhint">${esc(n?t('lyHint'):t('lyEmpty'))}</p><ol class="lys" aria-label="${esc(t('lyList'))}">${rows}<li class="lr bgr" aria-disabled="true"><canvas class="lt" width="88" height="88" data-thbg></canvas><span class="ln">${esc(t('lyBg'))}<small>${esc(bgLabel())}</small></span></li></ol>`;
  const ls2=box.querySelector('.lys');ls2.scrollTop=st;
@@ -556,12 +565,21 @@ function buildLyr(){if(!LYR)return;const box=$('#lyr'),n=S.layers.length;let row
 $('#lyr').addEventListener('click',e=>{if(e.target.closest('button')||lyDragEnd>Date.now()-250)return;const li=e.target.closest('.lr[data-li]');if(li)select(+li.dataset.li)});
 $('#lyr').addEventListener('keydown',e=>{const li=e.target.closest?.('.lr[data-li]');if(!li)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+li.dataset.li)}});
 $('#lyr').addEventListener('contextmenu',e=>{const li=e.target.closest('.lr[data-li]');if(!li)return;e.preventDefault();const i=+li.dataset.li;select(i);openMenu(i,e.clientX,e.clientY,true)});
+// Висота шторки на телефоні: тягни за шапку панелі; дотик без руху перемикає «звичайна / висока».
+const narrow=()=>matchMedia('(max-width:899px)').matches;let shD=null,shH=null;
+function setSheetH(h){shH=h;const ed=$('#ed');if(h==null||!narrow()){ed.style.gridTemplateRows='';shH=null}else ed.style.gridTemplateRows=`auto minmax(0,1fr) ${Math.round(h)}px`;requestAnimationFrame(()=>fit(false))}
+const shLim=h=>Math.min(Math.max(h,200),innerHeight*.82);
+$('.side').addEventListener('pointerdown',e=>{if(!narrow()||!e.target.closest('.sgrab,.lyh')||e.target.closest('button'))return;e.preventDefault();shD={y0:e.clientY,h0:$('.side').getBoundingClientRect().height,pid:e.pointerId,moved:false};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
+$('.side').addEventListener('pointermove',e=>{if(!shD||e.pointerId!==shD.pid)return;const dy=e.clientY-shD.y0;if(Math.abs(dy)>5)shD.moved=true;if(shD.moved)setSheetH(shLim(shD.h0-dy))});
+const shEnd=e=>{if(!shD||e.pointerId!==shD.pid)return;if(!shD.moved){const h=$('.side').getBoundingClientRect().height;setSheetH(h<innerHeight*.6?innerHeight*.75:null)}shD=null};
+$('.side').addEventListener('pointerup',shEnd);$('.side').addEventListener('pointercancel',shEnd);
+addEventListener('resize',()=>{if(shH!=null)setSheetH(narrow()?shLim(shH):null)});
 // Перетягування за ручку (мишка й палець): лінія показує, куди ляже шар; біля країв список прокручується сам.
 let lyD=null,lyDragEnd=0;
 function lyGap(y){const rows=[...lyD.list.querySelectorAll('.lr[data-li]')].filter(r=>r!==lyD.li);let p=rows.length;for(let k=0;k<rows.length;k++){const r=rows[k].getBoundingClientRect();if(y<r.top+r.height/2){p=k;break}}return{p,rows}}
 function lyShow(){const{p,rows}=lyGap(lyD.y),l=lyD.list,ind=lyD.ind;let top;if(p<rows.length)top=rows[p].offsetTop;else{const bg=l.querySelector('.bgr');top=bg.offsetTop}ind.style.top=top-2+'px';lyD.p=p;lyD.li.style.transform=`translateY(${lyD.y-lyD.y0+l.scrollTop-lyD.st0}px)`}
 function lyTick(){if(!lyD)return;const r=lyD.list.getBoundingClientRect(),m=44;let v=0;if(lyD.y<r.top+m)v=-Math.ceil((r.top+m-lyD.y)/4);else if(lyD.y>r.bottom-m)v=Math.ceil((lyD.y-r.bottom+m)/4);if(v){lyD.list.scrollTop+=v;lyShow()}}
-$('#lyr').addEventListener('pointerdown',e=>{const g=e.target.closest('.lg');if(!g||e.button>0)return;const li=g.closest('.lr[data-li]');if(!li)return;e.preventDefault();const list=li.parentElement,ind=document.createElement('div');ind.className='lyind';list.appendChild(ind);
+$('#lyr').addEventListener('pointerdown',e=>{const g=e.target.closest('.lgrip');if(!g||e.button>0)return;const li=g.closest('.lr[data-li]');if(!li)return;e.preventDefault();const list=li.parentElement,ind=document.createElement('div');ind.className='lyind';list.appendChild(ind);
  lyD={li,list,ind,from:+li.dataset.li,pid:e.pointerId,y:e.clientY,y0:e.clientY,st0:list.scrollTop,p:null,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}li.classList.add('drag');lyShow();lyD.raf=setInterval(lyTick,16)});
 $('#lyr').addEventListener('pointermove',e=>{if(!lyD||e.pointerId!==lyD.pid)return;e.preventDefault();lyD.y=e.clientY;if(Math.abs(lyD.y-lyD.y0)>4)lyD.moved=true;lyShow()});
 function lyEnd(e,cancel){if(!lyD||e.pointerId!==lyD.pid)return;clearInterval(lyD.raf);const{from,p,moved}=lyD,n=S.layers.length;lyD.ind.remove();lyD.li.classList.remove('drag');lyD.li.style.transform='';lyD=null;lyDragEnd=Date.now();
