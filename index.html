@@ -42,7 +42,11 @@ h1,h2,.logo,.nm{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-
 .logo{display:flex;align-items:center;gap:10px;font-size:20px}
 .logo img{border-radius:9px;display:block;flex:none}
 .hb .lg{margin-left:auto}.lg button{padding:0 11px;min-height:36px;font-size:13px}
-@media(max-width:560px){.hb{flex-wrap:wrap}.hb .fm{width:100%}.hb .fm button{flex:1;padding:0 6px}}
+@media(max-width:560px){.hb{flex-wrap:wrap}.hb .fm{width:100%}.hb .fm button{flex:1;padding:0 6px}
+/* Телефон: мова в одному рядку з логотипом; видно лише обрану, інша випадає під нею після дотику. */
+.hb .lg{position:relative;padding:3px}.hb .lg button:not(.on){display:none}.hb .lg button.on::after{content:"";display:inline-block;margin-left:6px;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.hb .lg.open button:not(.on){display:block;position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--sf);border-radius:999px;box-shadow:0 6px 18px -8px rgba(0,0,0,.45);z-index:5;color:var(--ink)}
+.hb .lg.open button.on::after{transform:translateY(1px) rotate(-135deg)}}
 .seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
 .seg .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -169,7 +173,7 @@ textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1p
 /* Шторку «Шари» на телефоні можна потягнути за смужку вгору чи вниз (або торкнутися її). */
 .sgrab{display:none}
 /* Телефон: усю нижню панель інструментів (і шари) можна тягнути вгору-вниз за смужку; торкання перемикає звичайна / висока. */
-@media(max-width:899px){.sgrab{display:block;flex:none;height:18px;touch-action:none;cursor:ns-resize;position:relative}.sgrab::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--mut);opacity:.55}.lyh{touch-action:none;cursor:ns-resize}.lyh button{cursor:pointer}.lyh .grab{display:none!important}.lyh{padding-top:6px!important}.lyr{border-radius:0!important;box-shadow:none!important;margin-top:0!important}}
+@media(max-width:899px){.side{overflow:hidden}.sgrab{display:block;flex:none;height:18px;touch-action:none;cursor:ns-resize;position:relative}.sgrab::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--mut);opacity:.55}.lyh{touch-action:none;cursor:ns-resize}.lyh button{cursor:pointer}.lyh .grab{display:none!important}.lyh{padding-top:6px!important}.lyr{border-radius:0!important;box-shadow:none!important;margin-top:0!important}}
 /* Телефон: під картинкою лишається смуга для «Шари» і масштабу, щоб вони не закривали листівку. */
 @media(max-width:899px){#cv{top:calc(50% - 22px)}.zm{bottom:6px;padding:2px;border-radius:12px}.zm .ib{width:36px;height:36px}.zm .pc{height:36px;min-width:46px}.zm.lyf{left:10px}}
 .side{position:relative}.side.lyon .tabs,.side.lyon .pane{display:none}
@@ -565,13 +569,14 @@ function buildLyr(){if(!LYR)return;const box=$('#lyr'),n=S.layers.length;let row
 $('#lyr').addEventListener('click',e=>{if(e.target.closest('button')||lyDragEnd>Date.now()-250)return;const li=e.target.closest('.lr[data-li]');if(li)select(+li.dataset.li)});
 $('#lyr').addEventListener('keydown',e=>{const li=e.target.closest?.('.lr[data-li]');if(!li)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();select(+li.dataset.li)}});
 $('#lyr').addEventListener('contextmenu',e=>{const li=e.target.closest('.lr[data-li]');if(!li)return;e.preventDefault();const i=+li.dataset.li;select(i);openMenu(i,e.clientX,e.clientY,true)});
+document.addEventListener('pointerdown',e=>{const g=$('.hb .lg.open');if(g&&!g.contains(e.target))g.classList.remove('open')});
 // Висота шторки на телефоні: тягни за шапку панелі; дотик без руху перемикає «звичайна / висока».
 const narrow=()=>matchMedia('(max-width:899px)').matches;let shD=null,shH=null;
 function setSheetH(h){shH=h;const ed=$('#ed');if(h==null||!narrow()){ed.style.gridTemplateRows='';shH=null}else ed.style.gridTemplateRows=`auto minmax(0,1fr) ${Math.round(h)}px`;requestAnimationFrame(()=>fit(false))}
-const shLim=h=>Math.min(Math.max(h,200),innerHeight*.82);
+const SH0=18,shLim=h=>h<110?SH0:Math.min(Math.max(h,160),innerHeight*.82);
 $('.side').addEventListener('pointerdown',e=>{if(!narrow()||!e.target.closest('.sgrab,.lyh')||e.target.closest('button'))return;e.preventDefault();shD={y0:e.clientY,h0:$('.side').getBoundingClientRect().height,pid:e.pointerId,moved:false};try{e.target.setPointerCapture(e.pointerId)}catch(_){}});
 $('.side').addEventListener('pointermove',e=>{if(!shD||e.pointerId!==shD.pid)return;const dy=e.clientY-shD.y0;if(Math.abs(dy)>5)shD.moved=true;if(shD.moved)setSheetH(shLim(shD.h0-dy))});
-const shEnd=e=>{if(!shD||e.pointerId!==shD.pid)return;if(!shD.moved){const h=$('.side').getBoundingClientRect().height;setSheetH(h<innerHeight*.6?innerHeight*.75:null)}shD=null};
+const shEnd=e=>{if(!shD||e.pointerId!==shD.pid)return;if(!shD.moved){const h=$('.side').getBoundingClientRect().height;setSheetH(h<=SH0+4?null:h<innerHeight*.6?innerHeight*.75:null)}shD=null};
 $('.side').addEventListener('pointerup',shEnd);$('.side').addEventListener('pointercancel',shEnd);
 addEventListener('resize',()=>{if(shH!=null)setSheetH(narrow()?shLim(shH):null)});
 // Перетягування за ручку (мишка й палець): лінія показує, куди ляже шар; біля країв список прокручується сам.
@@ -589,7 +594,7 @@ $('#lyr').addEventListener('pointerup',e=>lyEnd(e,false));$('#lyr').addEventList
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
  if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
- if(d.lang)return setLang(d.lang);if(d.gl){GL=d.gl;ls('pv-glang',GL);pane();return}
+ if(d.lang){const g=b.closest('.lg');if(g&&matchMedia('(max-width:560px)').matches){if(d.lang===UI){g.classList.toggle('open');return}g.classList.remove('open')}return setLang(d.lang)}if(d.gl){GL=d.gl;ls('pv-glang',GL);pane();return}
  if(d.off)return toast(t('offTile'));
  if(d.lyv!=null){const j=+d.lyv;return change(()=>{const Q=S.layers[j];if(Q.hd)delete Q.hd;else Q.hd=true})}
  if(d.lyk!=null){const j=+d.lyk;return change(()=>{const Q=S.layers[j];Q.lk=!Q.lk})}
