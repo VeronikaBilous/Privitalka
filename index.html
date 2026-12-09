@@ -38,6 +38,7 @@ h1,h2,.logo,.nm{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-
 .hb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,4vw);max-width:1240px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-size:20px}
 .logo img{border-radius:9px;display:block;flex:none}
+@media(max-width:560px){.hb{flex-wrap:wrap}.hb .seg{width:100%}.hb .seg button{flex:1;padding:0 6px}}
 .seg{display:inline-flex;background:var(--sf);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;padding:0 14px;min-height:40px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mut);white-space:nowrap}
 .seg .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -66,7 +67,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 <section class="scr home" id="home">
   <header class="hb">
     <div class="logo"><img src="icons/icon-192.png" width="34" height="34" alt="">Привіталка</div>
-    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">Сторіс 9:16</button><button data-fmt="sq">Квадрат 1:1</button></div>
+    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">Сторіс 9:16</button><button data-fmt="post">Допис 3:4</button><button data-fmt="sq">Квадрат 1:1</button></div>
   </header>
   <div class="hm">
     <h1>Обери настрій листівки</h1>
@@ -181,7 +182,7 @@ h2{font-size:24px}
     <button class="ib" id="undo" data-act="undo" aria-label="Скасувати"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg></button>
     <button class="ib" id="redo" data-act="redo" aria-label="Повторити"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3"/></svg></button>
     <span class="sp"></span>
-    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">9:16</button><button data-fmt="sq">1:1</button></div>
+    <div class="seg" role="group" aria-label="Формат листівки"><button data-fmt="story" class="on">9:16</button><button data-fmt="post">3:4</button><button data-fmt="sq">1:1</button></div>
     <button class="pri" data-act="done">Готово</button>
   </header>
   <div class="stage" id="stage"><canvas id="cv" aria-label="Листівка"></canvas><div class="zm" id="zm" role="group" aria-label="Масштаб"><button class="ib" data-act="zout" aria-label="Віддалити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><button class="pc" id="zpc" data-act="zfit" aria-label="Вмістити листівку повністю">100%</button><button class="ib" data-act="zin" aria-label="Наблизити"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
@@ -298,27 +299,31 @@ const BG={
  wreath:{n:'Вінок',fn:wreath},smar:{n:'Смарагд',fn:smar},rowan:{n:'Калина',fn:rowan},
  linen:{n:'Льон',fn:linen},rush:{n:'Рушник',fn:rush},redc:{n:'Червоне полотно',fn:redc},gold:{n:'Золото',fn:gold},
  zyma:{n:'Зимова казка',src:'zymova-kazka',col:'#C9D6EA'},ranok:{n:'Добрий ранок',src:'ranok',col:'#F4EAD0'},bday:{n:'З днем народження',src:'den-narodzhennia',col:'#D9E6F7'},love:{n:'Кохання',src:'kokhannia',col:'#F6C9CB'}};
-const bgSrc=b=>`assets/bg/${b.src}-${H===W?'sq':'story'}.webp`;
+// Формати: сторіс 1080×1920, допис 1080×1440, квадрат 1080×1080. Картинковий фон має три файли: -story, -34, -sq.
+const FH={story:1920,post:1440,sq:1080},FS={story:'story',post:'34',sq:'sq'};
+const bgSrc=b=>`assets/bg/${b.src}-${FS[S.fmt]}.webp`;
 const THEMES=[
  {id:'ukr',name:'Українське Різдво',desc:'Колядники, Дідух, петриківка й вишиванка',pal:[N.b,N.y,N.c,N.r,P.g,P.l],acc:N.y,tx:N.c,bg0:'village',
   bgs:['village','night','wreath','smar','rowan','linen','rush','redc','gold'],grs:['ukr','dekor','petr','vysh','nich'],
   phr:['Щасливого Різдва!','З Новим роком!','З Різдвом Христовим!','Христос народився!','Миру, тепла і світла','Зі святами, рідні!','Хай збудеться задумане'],
-  start:(W,H,sq,cy)=>sq?[T('Щасливого Різдва!','Playfair Display',N.c,W*.075,W/2,W*.17),T('Нехай зірка веде додому','Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
+  start:(W,H,sq,cy,p)=>p?[E('nich',2,W*.82,H*.08,W*.16),E('nich',5,W*.17,H*.12,W*.14),T('Щасливого Різдва!','Playfair Display',N.c,W*.078,W/2,W*.25),T('Нехай зірка веде додому','Manrope',N.y,W*.04,W/2,W*.35),E('ukr',0,W*.5,W*.86,W*.5)]
+   :sq?[T('Щасливого Різдва!','Playfair Display',N.c,W*.075,W/2,W*.17),T('Нехай зірка веде додому','Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
    :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T('Щасливого Різдва!','Playfair Display',N.c,W*.08,W/2,cy-W*.42),T('Нехай зірка веде додому','Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
  {id:'zyma',name:'Зимова казка',desc:'Звірята, сніговики й зимовий затишок',pal:['#1E3A6E','#C8201E','#FFFFFF',N.y,'#2F7D4A'],acc:'#C8201E',tx:'#1E3A6E',bg0:'zyma',
   bgs:['zyma','night','gold','smar'],grs:['zyma','dekor','nich'],
   phr:['З Новим роком!','Зимової казки!','Тепла і затишку','Хай буде диво','Зі святами!'],
-  start:(W,H,sq,cy)=>sq?[T('З Новим роком!','Unbounded','#1E3A6E',W*.075,W/2,W*.36),T('Хай буде диво','Caveat','#C8201E',W*.07,W/2,W*.46),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]
+  start:(W,H,sq,cy,p)=>p?[T('З Новим\nроком!','Unbounded','#1E3A6E',W*.09,W/2,W*.42),T('Хай буде диво','Caveat','#C8201E',W*.075,W/2,W*.63),E('zyma',0,W*.3,W*.98,W*.34),E('zyma',3,W*.71,W*1.01,W*.31)]
+   :sq?[T('З Новим роком!','Unbounded','#1E3A6E',W*.075,W/2,W*.36),T('Хай буде диво','Caveat','#C8201E',W*.07,W/2,W*.46),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]
    :[T('З Новим\nроком!','Unbounded','#1E3A6E',W*.1,W/2,cy-W*.3),T('Хай буде диво','Caveat','#C8201E',W*.08,W/2,cy-W*.06),E('zyma',0,W*.3,cy+W*.42,W*.4),E('zyma',3,W*.71,cy+W*.46,W*.36)]},
  {id:'ranok',name:'Добрий ранок',desc:'Сонце, ромашки й тихий світанок',pal:['#2E4A2B','#B7791F','#5A8F3A','#FFF6DD'],acc:'#E9B949',tx:'#2E4A2B',bg0:'ranok',bgs:['ranok'],grs:['rnd','rnp'],
   phr:['Доброго ранку!','Гарного дня!','Усміхнись новому дню','Кава, сонце і ти','Обіймаю міцно'],
-  start:(W,H,sq,cy)=>[T('Доброго\nранку!','Playfair Display','#2E4A2B',W*(sq?.1:.12),W/2,sq?W*.4:cy-W*.25),T('Гарного дня','Caveat','#B7791F',W*.08,W/2,sq?W*.6:cy+W*.0)]},
+  start:(W,H,sq,cy,p)=>[T('Доброго\nранку!','Playfair Display','#2E4A2B',W*(sq?.1:p?.11:.12),W/2,sq?W*.4:p?W*.46:cy-W*.25),T('Гарного дня','Caveat','#B7791F',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.0)]},
  {id:'bday',name:'З днем народження',desc:'Кульки, подарунки й конфеті',pal:['#7C3AED','#E8467C','#F2B33D','#2A7DE1','#FFFFFF'],acc:'#E8467C',tx:'#7C3AED',bg0:'bday',bgs:['bday'],grs:['drd','drz','drl'],
   phr:['З днем народження!','Щастя, любові й дива','Хай збуваються мрії','Зі святом тебе!','Обіймаю міцно'],
-  start:(W,H,sq,cy)=>[T('З днем\nнародження!','Unbounded','#7C3AED',W*(sq?.08:.09),W/2,sq?W*.4:cy-W*.25),T('Щастя, любові й дива','Manrope','#E8467C',W*.045,W/2,sq?W*.58:cy-W*.02)]},
+  start:(W,H,sq,cy,p)=>[T('З днем\nнародження!','Unbounded','#7C3AED',W*(sq?.08:p?.085:.09),W/2,sq?W*.4:p?W*.5:cy-W*.25),T('Щастя, любові й дива','Manrope','#E8467C',W*.045,W/2,sq?W*.58:p?W*.71:cy-W*.02)]},
  {id:'love',name:'Кохання',desc:'Серця, стрічки й ніжний рожевий',pal:['#A3132B','#5A0F1C','#FFFFFF','#E8467C'],acc:'#A3132B',tx:'#A3132B',bg0:'love',bgs:['love'],grs:['lvp','lvd','drl'],
   phr:['Кохаю тебе','Ти моє серце','Разом назавжди','З Днем закоханих!','Обіймаю міцно'],
-  start:(W,H,sq,cy)=>[T('Кохаю\nтебе','Playfair Display','#A3132B',W*(sq?.12:.14),W/2,sq?W*.4:cy-W*.2),T('Ти моє серце','Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:cy+W*.08)]},
+  start:(W,H,sq,cy,p)=>[T('Кохаю\nтебе','Playfair Display','#A3132B',W*(sq?.12:p?.13:.14),W/2,sq?W*.4:p?W*.46:cy-W*.2),T('Ти моє серце','Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.08)]},
  {id:'blank',name:'З нуля',blank:true,pal:['#FFFFFF','#16181D','#D92B23','#F2B33D','#7C3AED','#2A7DE1'],acc:'#FFFFFF',tx:'#FFFFFF',bgs:[],grs:[],
   phr:['З Новим роком!','З днем народження!','Кохаю тебе','Доброго ранку!','Обіймаю міцно','Дякую тобі'],start:()=>[]}];
 const TH=()=>THEMES[S.th];
@@ -374,7 +379,7 @@ const stageRO=new ResizeObserver(()=>fit());stageRO.observe($('#stage'));
 
 const thumbs={};
 function thumb(id){const d=BG[id];if(d.src)return bgSrc(d);const key=S.fmt+id;if(!thumbs[key]){const c=document.createElement('canvas');c.width=160;c.height=Math.round(160*H/W);const x=c.getContext('2d');x.setTransform(160/W,0,0,160/W,0,0);d.fn(x,W,H);thumbs[key]=c.toDataURL('image/jpeg',.85)}return thumbs[key]}
-function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=S.dirty?'<button class="cont" data-act="cont">Продовжити мою листівку</button>':''}
+function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=S.dirty?'<button class="cont" data-act="cont">Продовжити мою листівку</button>':''}
 $('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic(IMG)}<b>Своє фото</b></span><span class="nm">${t.name}</span><span class="ds">Твоє фото чи картинка як фон, а далі текст і елементи з усіх тем</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${t.name}</span><span class="ds">${t.desc}</span></button>`).join('');
 
 const snap=()=>({bg:{...S.bg},layers:S.layers.map(l=>({...l})),sel:S.sel});
@@ -405,22 +410,22 @@ function pane(){const p=$('#pane'),t=TH(),ar=`aspect-ratio:${W}/${H}`;
  if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin','<p class="net" role="status">Немає інтернету. Працюють теми, які вже відкривали на цьому телефоні. Картинки з хмаринкою завантажаться, коли зв’язок повернеться.</p>')}
 function select(i){S.sel=i;const L=S.layers[i];if(L)S.tab=L.t==='tx'?'tx':L.t==='ph'?'ph':'el';tools();pane();draw()}
 function show(ed){$('#home').hidden=ed;$('#ed').hidden=!ed;if(ed){S.dirty=true;tools();pane();requestAnimationFrame(()=>fit(true))}else{S.sel=-1;homePv()}}
-function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t);track('tema-'+t.id,'Тема: '+t.name)}
+function startTheme(i){const t=THEMES[i];S.th=i;S.bg={id:t.bg0};S.layers=t.start(W,H,H===W,H/2,H===FH.post);keepS0();S.sel=-1;S.tab='el';hist=[];fut=[];show(true);keepTheme(t);track('tema-'+t.id,'Тема: '+t.name)}
 // Подія для статистики (див. startStats). Поки лічильник не завантажився, події чекають у черзі.
 let gcReady=false;const gcQ=[];function track(path,title){try{if(gcReady&&window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true});else if(gcQ.length<20)gcQ.push([path,title])}catch(e){}}
 // Без інтернету: картинки теми зберігаються на телефоні, коли тему відкрили (їх перехоплює і зберігає sw.js).
-function keepTheme(t){if(!(navigator.serviceWorker&&navigator.serviceWorker.controller))return;const s=new Set();t.bgs.forEach(id=>{const b=BG[id];if(b.src)['story','sq'].forEach(f=>s.add(`assets/bg/${b.src}-${f}.webp`))});t.grs.forEach(g=>GR[g].els.forEach(d=>d.src&&s.add(d.src)));setTimeout(()=>s.forEach(u=>fetch(u).then(r=>{if(r.ok)CACHED.add(u)}).catch(()=>{})),1500)}
+function keepTheme(t){if(!(navigator.serviceWorker&&navigator.serviceWorker.controller))return;const s=new Set();t.bgs.forEach(id=>{const b=BG[id];if(b.src)['story','34','sq'].forEach(f=>s.add(`assets/bg/${b.src}-${f}.webp`))});t.grs.forEach(g=>GR[g].els.forEach(d=>d.src&&s.add(d.src)));setTimeout(()=>s.forEach(u=>fetch(u).then(r=>{if(r.ok)CACHED.add(u)}).catch(()=>{})),1500)}
 // Без інтернету: які картинки вже збережені на телефоні. Незбережені позначені хмаринкою, а коли зв’язок повертається, вони довантажуються.
 const CACHED=new Set();let NET=navigator.onLine;
 const have=u=>NET||CACHED.has(u)||!!(IM[u]&&IM[u].naturalWidth);
-function allSrcs(){const s=[];for(const id in BG){const b=BG[id];if(b.src)['story','sq'].forEach(f=>s.push(`assets/bg/${b.src}-${f}.webp`))}for(const g in GR)GR[g].els.forEach(d=>d.src&&s.push(d.src));return s}
+function allSrcs(){const s=[];for(const id in BG){const b=BG[id];if(b.src)['story','34','sq'].forEach(f=>s.push(`assets/bg/${b.src}-${f}.webp`))}for(const g in GR)GR[g].els.forEach(d=>d.src&&s.push(d.src));return s}
 async function scanCache(){if(!('caches'in window))return;try{await Promise.all(allSrcs().map(u=>caches.match(u,{ignoreSearch:true}).then(m=>{if(m)CACHED.add(u)})))}catch(e){}if(!$('#ed').hidden)pane()}
 function netChange(){NET=navigator.onLine;if(NET){for(const u in IM)if(IM[u].complete&&!IM[u].naturalWidth)delete IM[u];draw();if(!$('#home').hidden)homePv()}else scanCache();if(!$('#ed').hidden)pane()}
 addEventListener('online',netChange);addEventListener('offline',netChange);if(!NET)scanCache();
 // Середній колір фото: ним за замовчуванням зафарбовуються порожні місця у «Вмістити».
 function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)t[k]+=d[i+k];return'#'+t.map(v=>Math.round(v/(n*n)).toString(16).padStart(2,'0')).join('')}catch(e){return'#FFFFFF'}}
 function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-svoie-foto','Тема: своє фото')}
-function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=f==='sq'?1080:1920;S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
+function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
 function addText(t){const th=TH();change(()=>{const L=T(t,'Unbounded',th.tx,W*.07,W/2,H/2);if(th.blank)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}

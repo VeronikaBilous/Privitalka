@@ -155,6 +155,11 @@ These were settled in a question-by-question interview with the owner. Each deci
   - No pictures are involved, so these backgrounds always work offline.
   - Animation (snowfall overlay and video export) was discussed and not requested yet.
 - **Copyright (8 Dec).** The home footer says «© 2026 CitsyArt» with a short note: the art belongs to the author, cards may be shared for personal use, but not sold and the art not used separately. It replaced the placeholder line «Графіка наборів поки що робоча заготовка». `NOTICE.md` in the repo says the same in Ukrainian and English and excludes the OFL fonts.
+- **Third format «Допис 3:4» (9 Dec).** 1080×1440, the Instagram profile-grid shape. It sits between «Сторіс 9:16» and «Квадрат 1:1» (editor: 9:16 / 3:4 / 1:1); story stays the default.
+  - `S.fmt` is `story`, `post` or `sq`; heights are in `FH`, background file suffixes in `FS` (`-story`, `-34`, `-sq`).
+  - CitsyArt sent 3:4 versions of the four picture backgrounds (`картинки/Privitalka_3x4.zip`); they are `assets/bg/<src>-34.webp`. The «Українське Різдво» village is drawn in code, so it needs no file.
+  - Theme `start(W,H,sq,cy,p)` gets `p` = true for 3:4 and has its own layout.
+  - Below 560px the home format switch moves to its own full-width row under the logo.
 
 ---
 
@@ -202,7 +207,7 @@ The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`
 
 **Screens:** `#home` (choose a theme or «З нуля», and a format), `#ed` (the editor), `#sheet` (the export dialog). They are toggled with `hidden` by `show(ed)`.
 
-**Canvas.** The logical size is 1080×1920 (story) or 1080×1080 (square), held in `W` and `H`. The editor canvas is scaled to fit `#stage` by `fit()`, using a ResizeObserver and DPR capped at 2. The export renders the same scene to an offscreen W×H canvas, so the editor and the export are pixel-identical. Key functions:
+**Canvas.** The logical size is 1080×1920 (story), 1080×1440 (post, 3:4) or 1080×1080 (square), held in `W` and `H`. The editor canvas is scaled to fit `#stage` by `fit()`, using a ResizeObserver and DPR capped at 2. The export renders the same scene to an offscreen W×H canvas, so the editor and the export are pixel-identical. Key functions:
 - `render(ctx, scene, ui)` draws the background, then the layers, then the selection UI only when `ui` is true.
 - `drawLayer(ctx, L)` and `drawSel(ctx)` draw a single layer and the selection outline.
 
@@ -228,7 +233,7 @@ The app is one file, **`index.html`**, plus the PWA files `manifest.webmanifest`
 
 **Element groups** are `GR` (`ukr`, `petr`, `vysh`, `nich`, `zyma`, `dekor`, `drd`, `drz`, `drl`, `rnd`, `rnp`, `lvp`, `lvd`). Each has a `name`, an optional thumbnail `bg` and `els`.
 
-**Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has two files, `assets/bg/<src>-story.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
+**Backgrounds** are `BG`. Each is `{n, fn}` (procedural) or `{n, src, col}`. A picture background has three files, `assets/bg/<src>-story.webp`, `<src>-34.webp` and `<src>-sq.webp`, chosen by format with `bgSrc()`. `col` is drawn until the picture loads.
 
 **Pictures load through `im(src)`**, a cache. It returns the image once it has loaded; until then the drawing skips it, and the canvas redraws when it arrives. `openExport()` awaits every picture in the scene (`srcsOf`, `imReady`) before rendering.
 
@@ -243,7 +248,7 @@ Shared path constants: `TD` is the petrykivka teardrop petal ("зозулячи�
 **Adding CitsyArt's art.**
 1. She drops PNGs into `art/<theme>/` or `картинки/`.
 2. Crop the transparent margins.
-3. Convert to WebP. Elements: at most 700 px, quality about 0.8. Backgrounds: 1080×1920 and 1080×1080, quality about 0.84. The last conversion ran in the browser pane: a canvas did `toBlob('image/webp')` and PUT the result to a small local node server. There is no WebP encoder on this machine.
+3. Convert to WebP. Elements: at most 700 px, quality about 0.8. Backgrounds: 1080×1920, 1080×1440 and 1080×1080 (all three are needed), quality about 0.84. The last conversion ran in the browser pane: a canvas did `toBlob('image/webp')` and PUT the result to a small local node server. There is no WebP encoder on this machine.
 4. Put the files in `assets/`.
 5. Add them to `GR` or `BG`. Do not add art to `FILES` in `sw.js`: it is cached lazily. Bump `ART` in `sw.js` only if a picture is replaced under the same file name.
 
