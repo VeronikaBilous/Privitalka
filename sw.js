@@ -16,6 +16,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
  // Сторінка: спершу мережа, щоб оновлення приходили одразу; без інтернету береться збережена копія.
  if(new URL(r.url).pathname.includes('/lang/')){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VER).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true})));return}
+ // Сторінка-прев'ю en/ лише пересилає в застосунок: її не можна зберігати замість самої сторінки.
+ if(r.mode==='navigate'&&/\/en\/(index\.html)?$/.test(new URL(r.url).pathname)){e.respondWith(fetch(r).catch(()=>Response.redirect(new URL('../?lang=en',r.url).href,302)));return}
  if(r.mode==='navigate'||r.url.endsWith('/index.html')){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VER).then(c=>c.put('./',cp))}return res}).catch(()=>caches.match('./',{ignoreSearch:true})));return}
  // Картинки: спершу збережені; нові завантажуються й зберігаються.
  if(new URL(r.url).pathname.includes('/assets/')){e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(ART).then(c=>c.put(r,cp))}return res})));return}
