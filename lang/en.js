@@ -14,7 +14,7 @@ I18N.en={
   fmtLabel:'Card format',
   fmtStory:'Story 9:16',fmtPost:'Post 3:4',fmtSq:'Square 1:1',
   h1:'Choose a theme',
-  lead:'Pick a theme or start with your own photo. Add a greeting and decorations, then send the card to your loved ones.',
+  lead:'Pick a theme or start with a blank canvas. Add a greeting and decorations, then send the card to your loved ones.',
   cont:'Continue editing',
   blankTile:'Blank Canvas',
   blankName:'From Scratch',

@@ -15,7 +15,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | fmtPost | Допис 3:4 | Post 3:4 |
 | fmtSq | Квадрат 1:1 | Square 1:1 |
 | h1 | Обери настрій листівки | Choose a theme |
-| lead | Обери тему або почни зі свого фото. Додай побажання й елементи і надішли листівку рідним. | Pick a theme or start with your own photo. Add a greeting and decorations, then send the card to your loved ones. |
+| lead | Обери тему або почни з чистого полотна. Додай побажання й елементи і надішли листівку рідним. | Pick a theme or start with a blank canvas. Add a greeting and decorations, then send the card to your loved ones. |
 | cont | Продовжити мою листівку | Continue editing |
 | blankTile | Чисте полотно | Blank Canvas |
 | blankName | З нуля | From Scratch |
