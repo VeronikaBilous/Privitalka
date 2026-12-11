@@ -183,6 +183,18 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | lyHint | Верх списку — передній план, низ — задній. Тягни за ⋮⋮, щоб змінити порядок. | Top of the list is the front, bottom is the back. Drag ⋮⋮ to reorder. |
 | lyEmpty | Тут з’являться елементи, написи й фото, які ти додаси. | Elements, text and photos you add will appear here. |
 | delDraft | Видалити чернетку | Delete draft |
+| updBadge | Оновлення | Update |
+| updTitle | Доступне оновлення | Update available |
+| updSize | Потрібно завантажити ≈ {n} | Download size ≈ {n} |
+| updNow | Оновити зараз | Update now |
+| updLater | Пізніше | Later |
+| updBusy | Завантаження… | Downloading… |
+| updMore | та інші покращення | and other improvements |
+| updFail | Не вдалося завантажити оновлення. Працює попередня версія, спробуй пізніше. | Couldn’t download the update. The current version keeps working, so try again later. |
+| updSaveFail | Не вдалося зберегти чернетку, тому оновлення відкладено. | Couldn’t save your draft, so the update was postponed. |
+| updDone | Привіталку оновлено | Pryvitalka has been updated |
+| updReload | Привіталку оновлено в іншому вікні. Перезавантаж сторінку. | Pryvitalka was updated in another window. Please reload the page. |
+| draftOther | Листівку змінено в іншому вікні: показано новішу версію. | Your card was changed in another window, so the newer version is shown. |
 | delQ | Видалити чернетку? | Delete the draft? |
 | delP | Незавершену листівку буде видалено з цього пристрою. Це не можна скасувати. | Your unfinished card will be removed from this device. This can’t be undone. |
 | delYes | Видалити | Delete |

@@ -1,0 +1,127 @@
+{
+ "v": 1,
+ "date": "2026-12-11",
+ "files": {
+  "index.html": {
+   "h": "6917326941087434",
+   "s": 47682
+  },
+  "manifest.webmanifest": {
+   "h": "278919539d039a39",
+   "s": 375
+  },
+  "manifest-en.webmanifest": {
+   "h": "b6545aaf23c575ce",
+   "s": 347
+  },
+  "lang/uk.js": {
+   "h": "2c519d1267c1498b",
+   "s": 5000
+  },
+  "lang/en.js": {
+   "h": "0482dbb5e41227e5",
+   "s": 7216
+  },
+  "fonts/fonts.css": {
+   "h": "47e5d6da552b82de",
+   "s": 616
+  },
+  "fonts/Caveat-cyrillic-ext.woff2": {
+   "h": "864357482c9ec975",
+   "s": 25344
+  },
+  "fonts/Caveat-cyrillic.woff2": {
+   "h": "55a5d86e697f2102",
+   "s": 45396
+  },
+  "fonts/Caveat-latin.woff2": {
+   "h": "15f9638095ad5ec9",
+   "s": 51020
+  },
+  "fonts/FixelDisplay-Bold.woff2": {
+   "h": "24fea0ab4a50f701",
+   "s": 55808
+  },
+  "fonts/GreatVibes-cyrillic-ext.woff2": {
+   "h": "6b071406bf0cb2c4",
+   "s": 4548
+  },
+  "fonts/GreatVibes-cyrillic.woff2": {
+   "h": "80b935e653c6426a",
+   "s": 45244
+  },
+  "fonts/GreatVibes-latin.woff2": {
+   "h": "c59dc73d29daf142",
+   "s": 42800
+  },
+  "fonts/Manrope-cyrillic-ext.woff2": {
+   "h": "3c09135e88bbfcd8",
+   "s": 2588
+  },
+  "fonts/Manrope-cyrillic.woff2": {
+   "h": "447c49583b1b735c",
+   "s": 14352
+  },
+  "fonts/Manrope-latin.woff2": {
+   "h": "8c2def024c1bf31a",
+   "s": 24532
+  },
+  "fonts/PlayfairDisplay-cyrillic.woff2": {
+   "h": "cfbfb0e36791f824",
+   "s": 12360
+  },
+  "fonts/PlayfairDisplay-latin.woff2": {
+   "h": "28453852ea165c47",
+   "s": 23224
+  },
+  "fonts/Unbounded-cyrillic-ext.woff2": {
+   "h": "f25c38d28da3d57b",
+   "s": 1840
+  },
+  "fonts/Unbounded-cyrillic.woff2": {
+   "h": "e30bf6a6063b6a47",
+   "s": 31424
+  },
+  "fonts/Unbounded-latin.woff2": {
+   "h": "22f9b928aa3928a8",
+   "s": 50904
+  },
+  "icons/apple-touch-icon.png": {
+   "h": "c65c30515c509fc0",
+   "s": 23932
+  },
+  "icons/favicon-48.png": {
+   "h": "9d47581c12d1c58e",
+   "s": 3877
+  },
+  "icons/icon-192.png": {
+   "h": "a0dce36cf4a40df5",
+   "s": 24688
+  },
+  "icons/icon-512.png": {
+   "h": "dfa112e2c1280fb9",
+   "s": 64747
+  },
+  "icons/icon-maskable-512.png": {
+   "h": "ab0db83c5dc7ab26",
+   "s": 62950
+  }
+ },
+ "sw": {
+  "h": "a77763e71d3f18c0",
+  "s": 3172
+ },
+ "notes": [
+  {
+   "v": 1,
+   "date": "2026-12-11",
+   "uk": [
+    "Оновлення тепер приходять із попапом: видно, що змінилося і скільки завантажувати"
+   ],
+   "en": [
+    "Updates now come with a pop-up that shows what changed and how much to download"
+   ]
+  }
+ ],
+ "art": []
+}
