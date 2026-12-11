@@ -17,9 +17,9 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | h1 | Обери настрій листівки | Choose a theme |
 | lead | Обери тему або почни зі свого фото. Додай побажання й елементи і надішли листівку рідним. | Pick a theme or start with your own photo. Add a greeting and decorations, then send the card to your loved ones. |
 | cont | Продовжити мою листівку | Continue editing |
-| blankTile | Своє фото | Your Photo |
+| blankTile | Чисте полотно | Blank Canvas |
 | blankName | З нуля | From Scratch |
-| blankDesc | Твоє фото чи картинка як фон, а далі текст і елементи з усіх тем | Your photo or picture as the background, then text and elements from every theme |
+| blankDesc | Фони й кольори, елементи з усіх тем, текст і твоє фото | Backgrounds and colours, elements from every theme, text and your photo |
 | instSum | Як додати Привіталку на екран і працювати без інтернету | How to add Pryvitalka to your home screen and use it offline |
 | instSumApp | Як працювати без інтернету | How to use it offline |
 | instBtn | Встановити Привіталку | Install Pryvitalka |

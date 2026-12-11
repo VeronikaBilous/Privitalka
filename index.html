@@ -423,7 +423,7 @@ const THEMES=[
  {id:'love',name:'Кохання',desc:'Серця, стрічки й ніжний рожевий',pal:['#A3132B','#5A0F1C','#FFFFFF','#E8467C'],acc:'#A3132B',tx:'#A3132B',bg0:'love',bgs:['love'],grs:['lvp','lvd','drl'],
   phr:['Кохаю тебе','Ти моє серце','Разом назавжди','З Днем закоханих!','Обіймаю міцно'],
   start:(W,H,sq,cy,p)=>[T(gs('love',0,'Кохаю\nтебе'),'Playfair Display','#A3132B',W*(sq?.12:p?.13:.14),W/2,sq?W*.4:p?W*.46:cy-W*.2),T(gs('love',1,'Ти моє серце'),'Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.08)]},
- {id:'blank',name:'З нуля',blank:true,pal:['#FFFFFF','#16181D','#D92B23','#F2B33D','#7C3AED','#2A7DE1'],acc:'#FFFFFF',tx:'#FFFFFF',bgs:[],grs:[],
+ {id:'blank',name:'З нуля',blank:true,pal:['#FFFFFF','#16181D','#D92B23','#F2B33D','#7C3AED','#2A7DE1'],acc:'#FFFFFF',tx:'#16181D',bgs:[],grs:[],
   phr:['З Новим роком!','З днем народження!','Кохаю тебе','Доброго ранку!','Обіймаю міцно','Дякую тобі'],start:()=>[]}];
 const TH=()=>THEMES[S.th];
 const elOf=L=>GR[L.g].els[L.i];
@@ -494,7 +494,7 @@ const stageRO=new ResizeObserver(()=>fit());stageRO.observe($('#stage'));
 const thumbs={};
 function thumb(id){const d=BG[id];if(d.src)return bgSrc(d);const key=S.fmt+id;if(!thumbs[key]){const c=document.createElement('canvas');c.width=160;c.height=Math.round(160*H/W);const x=c.getContext('2d');x.setTransform(160/W,0,0,160/W,0,0);d.fn(x,W,H);thumbs[key]=c.toDataURL('image/jpeg',.85)}return thumbs[key]}
 function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=(S.dirty?`<button class="cont" data-act="cont">${t('cont')}</button><button class="link" data-act="delDraft">${t('delDraft')}</button>`:'')+(S.dirty&&dFail?`<p class="dnote" role="status">${t('draftFail')}</p>`:'')}
-function buildSets(){$('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic(IMG)}<b>${tt('blankTile')}</b></span><span class="nm">${thName(t)}</span><span class="ds">${tt('blankDesc')}</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${thName(t)}</span><span class="ds">${thDesc(t)}</span></button>`).join('')}
+function buildSets(){$('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic('M12 5v14M5 12h14')}<b>${tt('blankTile')}</b></span><span class="nm">${thName(t)}</span><span class="ds">${tt('blankDesc')}</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${thName(t)}</span><span class="ds">${thDesc(t)}</span></button>`).join('')}
 const tt=t;buildSets();
 
 const snap=()=>({bg:{...S.bg},layers:S.layers.map(l=>({...l})),sel:S.sel});
@@ -544,9 +544,10 @@ function netChange(){NET=navigator.onLine;if(NET){for(const u in IM)if(IM[u].com
 addEventListener('online',netChange);addEventListener('offline',netChange);if(!NET)scanCache();
 // Середній колір фото: ним за замовчуванням зафарбовуються порожні місця у «Вмістити».
 function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)t[k]+=d[i+k];return'#'+t.map(v=>Math.round(v/(n*n)).toString(16).padStart(2,'0')).join('')}catch(e){return'#FFFFFF'}}
-function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-svoie-foto','Тема: своє фото')}
+// «З нуля»: порожнє кремове полотно без шарів, відкрита вкладка «Фон» (свої фото, кольори, градієнти й фони всіх тем). Фото не вибирається автоматично.
+function startBlank(){S.th=THEMES.findIndex(t=>t.blank);S.bg={fill:{t:'solid',a:'#F6EFE3',b:'#F6EFE3'}};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-z-nulia','Тема: з нуля')}
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));schedSave();if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
-function addText(t){const th=TH();change(()=>{const L=T(t,'Unbounded',th.tx,W*.07,W/2,H/2);if(th.blank)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
+function addText(t){const th=TH();change(()=>{const ph=th.blank&&S.bg.img,L=T(t,'Unbounded',ph?'#FFFFFF':th.tx,W*.07,W/2,H/2);if(ph)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
 const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -643,7 +644,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const i=S.sel;
  switch(d.act){
   case'home':return show(false);case'cont':return show(true);case'undo':if(hist.length){fut.push(snap());restore(hist.pop())}return;case'redo':if(fut.length){hist.push(snap());restore(fut.pop())}return;
-  case'addtx':return addText(yourG());case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':return fresh(()=>{fileTo='blank';$('#file').click()});case'delDraft':return ask(t('delQ'),t('delP'),t('delYes'),delDraft);case'askYes':return askEnd(true);case'askNo':return askEnd(false);
+  case'addtx':return addText(yourG());case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':return fresh(startBlank);case'delDraft':return ask(t('delQ'),t('delP'),t('delYes'),delDraft);case'askYes':return askEnd(true);case'askNo':return askEnd(false);
   case'ol':return change(()=>{L.ol=!L.ol});case'fr':return change(()=>{L.fr=!L.fr});
   case'up':if(i<S.layers.length-1)change(()=>{S.layers.splice(i+1,0,S.layers.splice(i,1)[0]);S.sel=i+1});return;
   case'down':if(i>0)change(()=>{S.layers.splice(i-1,0,S.layers.splice(i,1)[0]);S.sel=i-1});return;
@@ -659,7 +660,7 @@ document.addEventListener('focusin',e=>{if(FLD.has(e.target.id)||e.target.id.sta
 document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}});
 document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol')pane();if(bgc)draw()}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}img._blob=f;
- if(fileTo==='blank')startBlank(img);else if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
+ if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
 document.addEventListener('keydown',e=>{if($('#ed').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
  if((e.key==='Delete'||e.key==='Backspace')&&L){e.preventDefault();change(()=>{S.layers.splice(S.sel,1);S.sel=-1})}
  else if((e.metaKey||e.ctrlKey)&&/^[cvd]$/i.test(e.key)&&(L||e.key.toLowerCase()==='v')){e.preventDefault();cmPt=null;cmAct({c:'copy',v:'paste',d:'dup'}[e.key.toLowerCase()])}

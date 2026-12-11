@@ -140,7 +140,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **Statistics and privacy (8 Dec).** The owner registered on GoatCounter (`https://veronikabilous.goatcounter.com`).
   - `startStats()` loads `https://gc.zgo.at/count.js` only on `veronikabilous.github.io` and not in a frame, so local tests are never counted. There are no cookies.
   - `track(path, title)` sends an event; events wait in a queue until the script loads. Events:
-    - `tema-<id>` and `tema-svoie-foto` when a theme opens;
+    - `tema-<id>` and `tema-z-nulia` («З нуля»; `tema-svoie-foto` until 11 Dec) when a theme opens;
     - `hotovo` when «Листівка готова» opens;
     - `zberehty-png|jpg` and `nadislaty-png|jpg` for saving and sending;
     - `vstanovleno` when the app is installed;
@@ -235,6 +235,12 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Dialogs:** a small in-app `#ask` sheet (system `confirm()` is blocked in the Claude artifact). «Видалити чернетку» asks before clearing both stores. Picking a theme or «Своє фото» while a card exists asks «Почати нову листівку?» (`fresh()`).
   - **Failure:** if storage is unavailable or a write fails, `draftErr()` shows one toast (`draftFail`) and a note under the home buttons; no repeats until a save succeeds again, which clears both. `navigator.storage.persist()` is requested once after the first successful save (not in Firefox, which would show a prompt).
   - New strings in both dictionaries: `delDraft, delQ, delP, delYes, draftDeleted, newQ, newP, newYes, cancel, draftFail, instDraft` (Safari's 7-day limit, hidden in the installed app) and `privDraft` (privacy block). `sw.js` is unchanged.
+- **«З нуля» opens a blank canvas (11 Dec, owner's request).** Before, the tile was labelled «Своє фото» and opened the photo picker at once, which suggested a card from scratch needs a photo.
+  - `startBlank()` now takes no photo: theme `blank`, background `{fill:{t:'solid',a:'#F6EFE3',b:'#F6EFE3'}}` (the existing «Кремовий» preset, chosen by the owner), no layers, Фон tab open with the colour editor on top, then «Своє фото», colours and gradients and every theme's backgrounds. The Елементи tab already lists every group. The `fileTo==='blank'` path is gone; the photo is added only from «Своє фото» or the Фото tab.
+  - Tile: a «+» icon instead of the photo icon; `blankTile` «Чисте полотно» / "Blank Canvas", `blankDesc` «Фони й кольори, елементи з усіх тем, текст і твоє фото». `blankName` stays «З нуля».
+  - Text in «З нуля»: the theme's `tx` is now `#16181D`. `addText()` still makes white text with a contour when the background is a photo, as before.
+  - Stats: the event is now `tema-z-nulia` (was `tema-svoie-foto`, which old GoatCounter records keep).
+  - Works with the draft and the «Почати нову листівку?» confirmation through `fresh(startBlank)`.
 ---
 
 ## 4. Feedback from the other pair
