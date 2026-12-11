@@ -182,6 +182,18 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | lyDrag | Перетягни, щоб змінити порядок | Drag to reorder |
 | lyHint | Верх списку — передній план, низ — задній. Тягни за ⋮⋮, щоб змінити порядок. | Top of the list is the front, bottom is the back. Drag ⋮⋮ to reorder. |
 | lyEmpty | Тут з’являться елементи, написи й фото, які ти додаси. | Elements, text and photos you add will appear here. |
+| delDraft | Видалити чернетку | Delete draft |
+| delQ | Видалити чернетку? | Delete the draft? |
+| delP | Незавершену листівку буде видалено з цього пристрою. Це не можна скасувати. | Your unfinished card will be removed from this device. This can’t be undone. |
+| delYes | Видалити | Delete |
+| draftDeleted | Чернетку видалено | Draft deleted |
+| newQ | Почати нову листівку? | Start a new card? |
+| newP | Поточна чернетка буде замінена новою листівкою. | Your current draft will be replaced with the new card. |
+| newYes | Почати нову | Start new |
+| cancel | Скасувати | Cancel |
+| draftFail | Чернетку не вдалося зберегти на цьому пристрої. Не закривай Привіталку, доки не збережеш листівку. | The draft couldn’t be saved on this device. Keep Pryvitalka open until you save your card. |
+| instDraft | Незавершена листівка зберігається на пристрої. У Safari на iPhone її може бути видалено, якщо тиждень не відкривати Привіталку. Застосунок, доданий на початковий екран, цього обмеження не має. | Your unfinished card is kept on this device. Safari on iPhone may delete it if you don’t open Pryvitalka for a week. The app added to the Home Screen doesn’t have this limit. |
+| privDraft | Незавершена листівка (чернетка) зберігається лише в цьому браузері на твоєму пристрої, щоб її можна було продовжити після закриття. Видалити її можна кнопкою «Видалити чернетку» на головній. | Your unfinished card (draft) is stored only in this browser on your device, so you can continue it after closing. You can delete it with “Delete draft” on the home screen. |
 | yourGreeting (new text) | Твоє побажання | Your greeting |
 
 ## 2. Themes

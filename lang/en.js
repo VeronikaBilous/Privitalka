@@ -79,7 +79,12 @@ I18N.en={
   opacity:'Opacity',resetSize:'Reset size',lock:'Lock',edtx:'Edit text',tstyle:'Font & color',reph:'Replace photo',
   layers:'Layers',lyList:'Card layers',lyBg:'Background',hide:'Hide',showL:'Show',lyPhoto:'Photo',lyText:'Text',
   lyDrag:'Drag to reorder',lyHint:'Top of the list is the front, bottom is the back. Drag ⋮⋮ to reorder.',
-  lyEmpty:'Elements, text and photos you add will appear here.'
+  lyEmpty:'Elements, text and photos you add will appear here.',
+  delDraft:'Delete draft',delQ:'Delete the draft?',delP:'Your unfinished card will be removed from this device. This can’t be undone.',delYes:'Delete',draftDeleted:'Draft deleted',
+  newQ:'Start a new card?',newP:'Your current draft will be replaced with the new card.',newYes:'Start new',cancel:'Cancel',
+  draftFail:'The draft couldn’t be saved on this device. Keep Pryvitalka open until you save your card.',
+  instDraft:'Your unfinished card is kept on this device. Safari on iPhone may delete it if you don’t open Pryvitalka for a week. The app added to the Home Screen doesn’t have this limit.',
+  privDraft:'Your unfinished card (draft) is stored only in this browser on your device, so you can continue it after closing. You can delete it with “Delete draft” on the home screen.'
  },
  yourGreeting:'Your greeting',
 

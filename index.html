@@ -113,11 +113,13 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
       <p class="ip" data-i18n="instAndroid">Android: відкрий у Chrome, натисни меню ⋮ угорі праворуч і обери «Установити застосунок» або «Додати на головний екран».</p>
       <p data-i18n="instOff1">Після першого відкриття з інтернетом Привіталка працює й без нього. Але картинки кожної теми зберігаються на телефоні, лише коли ти відкриваєш цю тему з інтернетом. Тож перед поїздкою чи там, де зв’язок слабкий, відкрий потрібні теми заздалегідь.</p>
       <p data-i18n="instOff2">Без інтернету ще не збережені фони й елементи позначені хмаринкою. Вони завантажаться самі, щойно зв’язок повернеться.</p>
+      <p class="ip" data-i18n="instDraft"></p>
       <p data-i18n="instPhotos">Фото не покидають твій телефон.</p>
     </details>
     <details class="inst" id="priv">
       <summary data-i18n="privSum">Конфіденційність і статистика</summary>
       <p data-i18n="priv1">Фото й тексти листівок не покидають твій пристрій: листівка створюється прямо в браузері й нікуди не завантажується.</p>
+      <p data-i18n="privDraft"></p>
       <p data-i18n="priv2">Щоб розуміти, чи Привіталка корисна, ми рахуємо знеособлену статистику через сервіс GoatCounter: скільки разів відкривали Привіталку, які теми обирають, яку мову інтерфейсу, скільки листівок зберігають і надсилають, скільки разів її встановили.</p>
       <p data-i18n="priv3">Без cookies, без реклами й без особистих даних. Ми не знаємо, хто ти, і не бачимо твоїх фото й листівок. Сервіс бачить лише загальне: тип пристрою, браузер і країну.</p>
       <p data-i18n-html="priv4"></p>
@@ -231,6 +233,8 @@ input[type=range]{flex:1;accent-color:var(--acc);height:36px}
 .link{border:0;background:none;color:var(--acc);font-weight:800;padding:0;min-height:44px;margin-top:6px}
 .sheet{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:end center;z-index:10}
 .sheet[hidden],.big[hidden]{display:none}
+.ask{width:min(440px,100%)}.ask h2{margin:6px 0 8px}.ask p{margin:0 0 18px;line-height:1.45}.askb{display:flex;gap:10px}.askb .big{flex:1}.big.gh{background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#contWrap .link{margin-left:16px}.dnote{font-size:13px;opacity:.75;margin:6px 0 0}
 .sh{background:var(--bg);width:min(720px,100%);border-radius:20px 20px 0 0;max-height:94%;overflow:auto;padding:14px max(16px,3vw) 22px}
 .shh{display:flex;align-items:center;justify-content:space-between}
 h2{font-size:24px}
@@ -287,6 +291,9 @@ h2{font-size:24px}
   </div>
 </div>
 <div class="cm" id="cm" role="menu" aria-label="Дії з елементом" data-i18n-aria="menuLabel" hidden></div>
+<div class="sheet" id="ask" hidden>
+  <div class="sh ask" role="alertdialog" aria-modal="true" aria-labelledby="askT" aria-describedby="askP"><h2 id="askT"></h2><p id="askP"></p><div class="askb"><button class="big gh" id="askN" data-act="askNo"></button><button class="big" id="askY" data-act="askYes"></button></div></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file" accept="image/*" hidden>
 </div>
@@ -475,7 +482,7 @@ function drawHd(c,x,y,u,f){c.save();c.translate(x,y);if(f)c.scale(-1,1);c.beginP
 function drawSel(c){const L=S.layers[S.sel];if(!L)return;const{w,h}=dims(L),u=U(),p=10*u;c.save();c.translate(L.x,L.y);c.rotate(L.r);c.lineWidth=3*u;c.strokeStyle='rgba(0,0,0,.45)';c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.lineWidth=1.6*u;c.strokeStyle='#fff';c.setLineDash([7*u,5*u]);c.strokeRect(-w/2-p,-h/2-p,w+2*p,h+2*p);c.setLineDash([]);if(!L.lk&&!L.hd){const a=w/2+p,b=h/2+p,P=[[-a,-b],[a,-b],[a,b],[-a,b]];(fineP?(hovC>=0?[hovC]:[]):[2]).forEach(i=>drawHd(c,P[i][0],P[i][1],u,i%2===1))}c.restore()}
 function drawOv(){const o=$('#ov'),st=$('#stage');if(!o)return;const d=Math.min(devicePixelRatio||1,2),w=Math.round(st.clientWidth*d),h=Math.round(st.clientHeight*d);if(o.width!==w||o.height!==h){o.width=w;o.height=h}const c=o.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);if(S.sel<0||!S.layers[S.sel]||$('#ed').hidden)return;const r=cv.getBoundingClientRect(),sr=st.getBoundingClientRect(),k=r.width/W;if(!k)return;c.setTransform(d*k,0,0,d*k,d*(r.left-sr.left),d*(r.top-sr.top));drawSel(c)}
 function render(c,sc,ui){drawBg(c,sc.bg);for(const L of sc.layers)if(!L.hd)drawLayer(c,L);if(ui&&S.sel>=0)drawSel(c)}
-function draw(){if(!cv.width)return;const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.width/W,0,0);render(c,S,false);drawOv()}
+function draw(){schedSave();if(!cv.width)return;const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.width/W,0,0);render(c,S,false);drawOv()}
 const VW={k:1,x:0,y:0,bw:0,bh:0},ZMAX=5,ZMIN=.5;let rzT=0;
 function clampV(){const st=$('#stage'),sw=st.clientWidth,sh=st.clientHeight,cw=VW.bw*VW.k,ch=VW.bh*VW.k,mx=cw>sw?(cw-sw)/2+24:0,my=ch>sh?(ch-sh)/2+24:0;VW.x=Math.min(mx,Math.max(-mx,VW.x));VW.y=Math.min(my,Math.max(-my,VW.y))}
 function applyView(res){if(!VW.bw)return;clampV();cv.style.width=VW.bw*VW.k+'px';cv.style.height=VW.bh*VW.k+'px';cv.style.transform=`translate(-50%,-50%) translate(${VW.x}px,${VW.y}px)`;$('#zpc').textContent=Math.round(VW.k*100)+'%';$('[data-act=zout]').disabled=VW.k<=ZMIN+.001;
@@ -486,7 +493,7 @@ const stageRO=new ResizeObserver(()=>fit());stageRO.observe($('#stage'));
 
 const thumbs={};
 function thumb(id){const d=BG[id];if(d.src)return bgSrc(d);const key=S.fmt+id;if(!thumbs[key]){const c=document.createElement('canvas');c.width=160;c.height=Math.round(160*H/W);const x=c.getContext('2d');x.setTransform(160/W,0,0,160/W,0,0);d.fn(x,W,H);thumbs[key]=c.toDataURL('image/jpeg',.85)}return thumbs[key]}
-function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=S.dirty?`<button class="cont" data-act="cont">${t('cont')}</button>`:''}
+function homePv(){document.querySelectorAll('.card canvas').forEach(c=>{const t=THEMES[+c.dataset.i],w=480;c.width=w;c.height=Math.round(w*H/W);const x=c.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);render(x,{bg:{id:t.bg0},layers:t.start(W,H,H===W,H/2,H===FH.post)},false)});document.querySelectorAll('.card .blank').forEach(b=>b.style.aspectRatio=W+'/'+H);$('#contWrap').innerHTML=(S.dirty?`<button class="cont" data-act="cont">${t('cont')}</button><button class="link" data-act="delDraft">${t('delDraft')}</button>`:'')+(S.dirty&&dFail?`<p class="dnote" role="status">${t('draftFail')}</p>`:'')}
 function buildSets(){$('#sets').innerHTML=THEMES.map((t,i)=>t.blank?`<button class="card" data-act="blank"><span class="blank">${ic(IMG)}<b>${tt('blankTile')}</b></span><span class="nm">${thName(t)}</span><span class="ds">${tt('blankDesc')}</span></button>`:`<button class="card" data-start="${i}"><canvas data-i="${i}" aria-hidden="true"></canvas><span class="nm">${thName(t)}</span><span class="ds">${thDesc(t)}</span></button>`).join('')}
 const tt=t;buildSets();
 
@@ -538,7 +545,7 @@ addEventListener('online',netChange);addEventListener('offline',netChange);if(!N
 // Середній колір фото: ним за замовчуванням зафарбовуються порожні місця у «Вмістити».
 function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,t=[0,0,0];for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)t[k]+=d[i+k];return'#'+t.map(v=>Math.round(v/(n*n)).toString(16).padStart(2,'0')).join('')}catch(e){return'#FFFFFF'}}
 function startBlank(img){S.th=THEMES.findIndex(t=>t.blank);const a=avgCol(img);S.bg={img,fit:'cover',pad:a,auto:a};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-svoie-foto','Тема: своє фото')}
-function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
+function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));schedSave();if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
 function addText(t){const th=TH();change(()=>{const L=T(t,'Unbounded',th.tx,W*.07,W/2,H/2);if(th.blank)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
@@ -616,7 +623,7 @@ function lyEnd(e,cancel){if(!lyD||e.pointerId!==lyD.pid)return;clearInterval(lyD
 $('#lyr').addEventListener('pointerup',e=>lyEnd(e,false));$('#lyr').addEventListener('pointercancel',e=>lyEnd(e,true));
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=S.layers[S.sel];
- if(d.fmt)return setFmt(d.fmt);if(d.start)return startTheme(+d.start);if(d.tab){S.tab=d.tab;tools();pane();return}
+ if(d.fmt)return setFmt(d.fmt);if(d.start)return fresh(()=>startTheme(+d.start));if(d.tab){S.tab=d.tab;tools();pane();return}
  if(d.lang){const g=b.closest('.lg');if(g&&matchMedia('(max-width:560px)').matches){if(d.lang===UI){g.classList.toggle('open');return}g.classList.remove('open')}return setLang(d.lang)}if(d.gl){GL=d.gl;ls('pv-glang',GL);pane();return}
  if(d.off)return toast(t('offTile'));
  if(d.lyv!=null){const j=+d.lyv;return change(()=>{const Q=S.layers[j];if(Q.hd)delete Q.hd;else Q.hd=true})}
@@ -636,7 +643,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  const i=S.sel;
  switch(d.act){
   case'home':return show(false);case'cont':return show(true);case'undo':if(hist.length){fut.push(snap());restore(hist.pop())}return;case'redo':if(fut.length){hist.push(snap());restore(fut.pop())}return;
-  case'addtx':return addText(yourG());case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':fileTo='blank';return $('#file').click();
+  case'addtx':return addText(yourG());case'photo':fileTo='layer';return $('#file').click();case'bgphoto':fileTo='bg';return $('#file').click();case'blank':return fresh(()=>{fileTo='blank';$('#file').click()});case'delDraft':return ask(t('delQ'),t('delP'),t('delYes'),delDraft);case'askYes':return askEnd(true);case'askNo':return askEnd(false);
   case'ol':return change(()=>{L.ol=!L.ol});case'fr':return change(()=>{L.fr=!L.fr});
   case'up':if(i<S.layers.length-1)change(()=>{S.layers.splice(i+1,0,S.layers.splice(i,1)[0]);S.sel=i+1});return;
   case'down':if(i>0)change(()=>{S.layers.splice(i-1,0,S.layers.splice(i,1)[0]);S.sel=i-1});return;
@@ -651,7 +658,7 @@ const FLD=new Set(['tx','tsz','padc','cb','ow','occ','tcol']);
 document.addEventListener('focusin',e=>{if(FLD.has(e.target.id)||e.target.id.startsWith('fc-'))fieldPre=snap()});
 document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}});
 document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol')pane();if(bgc)draw()}});
-$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}img._blob=f;
  if(fileTo==='blank')startBlank(img);else if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
 document.addEventListener('keydown',e=>{if($('#ed').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
  if((e.key==='Delete'||e.key==='Backspace')&&L){e.preventDefault();change(()=>{S.layers.splice(S.sel,1);S.sel=-1})}
@@ -746,7 +753,62 @@ function applyLang(){document.documentElement.lang=UI;document.querySelectorAll(
  $('#mdesc').content=t('metaDesc');$('#atitle').content=t('appName');const mf=UI==='en'?'manifest-en.webmanifest':'manifest.webmanifest';if($('#mfst').getAttribute('href')!==mf)$('#mfst').setAttribute('href',mf);
  document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===UI);b.setAttribute('aria-pressed',b.dataset.lang===UI)});buildSets();homePv();tools();if(!$('#ed').hidden)pane();if(!$('#sheet').hidden&&EX){$('#szp').textContent=kb(EX.png);$('#szj').textContent=kb(EX.jpg);setSaveUI()}if(!$('#cm').hidden)closeCm()}
 function setLang(l){if(!LANGS.includes(l)||l===UI)return;UI=l;ls('pv-lang',l);if(qLang){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}applyLang();track('lang-'+l,'Мова інтерфейсу: '+l)}
+// Чернетка: поточна листівка зберігається лише на цьому пристрої (IndexedDB, база pryvitalka) і відновлюється після згортання чи перезапуску.
+// draft/'current' = {v,at,fmt,th(id теми),bg,layers,pids}; фото — оригінальні файли в photos/<pid> як {type,buf}. Історія змін не зберігається.
+// Запис — через 0,3 с після останньої зміни (будь-яка зміна закінчується draw()) і одразу, коли застосунок згортається. Однаковий стан повторно не пишеться.
+const DV=1;let DBH=null,dbP=null,svT=0,svSig='',svBusy=false,svAgain=false,dFail=false,dWarned=false,pAsk=false,PID=0;let SAVED=new Set();
+function db(){if(!dbP)dbP=new Promise((res,rej)=>{try{const q=indexedDB.open('pryvitalka',1);q.onupgradeneeded=()=>{const d=q.result;['draft','photos'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};q.onsuccess=()=>{const d=q.result;d.onversionchange=()=>{d.close();dbP=null;DBH=null};DBH=d;res(d)};q.onerror=()=>rej(q.error);q.onblocked=()=>rej(new Error('blocked'))}catch(e){rej(e)}}).catch(e=>{dbP=null;throw e});return dbP}
+const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function dget(st,k){const d=await db();return rq(d.transaction(st).objectStore(st).get(k))}
+const phId=img=>img._pid||(img._pid='p'+Date.now().toString(36)+(++PID));
+function pack(){const ph=new Map(),pr=img=>{const id=phId(img);ph.set(id,img);return id};const bg={...S.bg};if(bg.img){bg.pid=pr(bg.img);delete bg.img}
+ const layers=S.layers.map(l=>{const o={...l};if(o.t==='ph'){o.pid=pr(o.img);delete o.img}else if(o.t==='el'){const e=elOf(o);if(e&&e.src)o.es=e.src}return o});
+ return{d:{v:DV,fmt:S.fmt,th:THEMES[S.th].id,bg,layers},ph}}
+function schedSave(){if(!S.dirty)return;clearTimeout(svT);svT=setTimeout(saveDraft,300)}
+async function saveDraft(){clearTimeout(svT);if(!S.dirty)return;if(svBusy){svAgain=true;return}svBusy=true;
+ try{const p=pack(),sig=JSON.stringify(p.d);if(sig===svSig)return;
+  const bufs=[];for(const[id,img]of p.ph)if(!SAVED.has(id)){if(!img._blob)throw new Error('no photo file');bufs.push([id,{type:img._blob.type,buf:await img._blob.arrayBuffer()}])}
+  await commit(DBH||await db(),p,sig,bufs)}
+ catch(e){draftErr()}
+ finally{svBusy=false;if(svAgain){svAgain=false;schedSave()}}}
+// Сам запис: транзакція відкривається одразу, без очікувань, щоб встигнути й тоді, коли сторінку закривають.
+function commit(d,p,sig,bufs,fast){const tx=d.transaction(['draft','photos'],'readwrite'),ps=tx.objectStore('photos');
+ bufs.forEach(([id,v])=>ps.put(v,id));tx.objectStore('draft').put({...p.d,at:Date.now(),pids:[...p.ph.keys()]},'current');
+ if(fast){if(tx.commit)tx.commit()}else{const kr=ps.getAllKeys();kr.onsuccess=()=>kr.result.forEach(k=>{if(!p.ph.has(k))ps.delete(k)})}
+ return new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error||new Error('abort'))}).then(()=>{svSig=sig;SAVED=new Set(p.ph.keys());if(dFail){dFail=false;dWarned=false;if(!$('#home').hidden)homePv()}keepStore()})}
+// Застосунок згортають чи закривають: записати негайно. Нові фото спершу треба прочитати з файлу, тож тоді — звичайним шляхом.
+function flushDraft(){clearTimeout(svT);if(!S.dirty)return;if(!DBH)return saveDraft();try{const p=pack(),sig=JSON.stringify(p.d);if(sig===svSig)return;if([...p.ph.keys()].some(k=>!SAVED.has(k)))return saveDraft();commit(DBH,p,sig,[],true).catch(draftErr)}catch(e){draftErr()}}
+// Не вдалося зберегти: одне тихе повідомлення до наступного успішного збереження й примітка на головній, без повторних попапів.
+function draftErr(){dFail=true;if(!dWarned){dWarned=true;toast(t('draftFail'))}if(!$('#home').hidden)homePv()}
+// Попросити браузер не видаляти дані сайту (Firefox питав би дозволу вікном, тому там не просимо).
+function keepStore(){if(pAsk)return;pAsk=true;try{const s=navigator.storage;if(s&&s.persist&&!/Firefox\//.test(navigator.userAgent))s.persisted().then(p=>p||s.persist()).catch(()=>{})}catch(e){}}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDraft()});addEventListener('pagehide',flushDraft);
+async function phLoad(id){const r=await dget('photos',id);if(!r||!r.buf)return null;const b=new Blob([r.buf],{type:r.type||'image/jpeg'}),img=new Image();img.src=URL.createObjectURL(b);await img.decode();img._blob=b;img._pid=id;return img}
+function elFix(l){const ok=GR[l.g]&&GR[l.g].els[l.i];if(l.es){if(ok&&ok.src===l.es)return true;for(const g in GR){const i=GR[g].els.findIndex(e=>e.src===l.es);if(i>=0){l.g=g;l.i=i;return true}}return false}return!!ok&&!ok.src}
+// Відновити чернетку при запуску. Пошкоджену чи несумісну чернетку тихо пропускаємо.
+async function loadDraft(){let o;try{o=await dget('draft','current')}catch(e){return}if(!o||o.v!==DV||!Array.isArray(o.layers)||!o.bg)return;
+ try{const ids=new Set([o.bg.pid,...o.layers.filter(l=>l.t==='ph').map(l=>l.pid)].filter(Boolean)),imgs={};
+  await Promise.all([...ids].map(id=>phLoad(id).then(i=>{if(i)imgs[id]=i}).catch(()=>{})));
+  if(S.dirty)return;
+  const ti=Math.max(0,THEMES.findIndex(x=>x.id===o.th)),th=THEMES[ti];let bg=o.bg;
+  if(bg.pid){bg=imgs[bg.pid]?{...bg,img:imgs[bg.pid]}:{id:th.bg0||'village'};delete bg.pid}else if(bg.id&&!BG[bg.id])bg={id:th.bg0||'village'};else if(!bg.id&&!bg.fill)bg={id:th.bg0||'village'};
+  if(bg.id&&!BG[bg.id])bg={id:Object.keys(BG)[0]};
+  const layers=[];for(const l of o.layers){if(l.t==='ph'){if(!imgs[l.pid])continue;l.img=imgs[l.pid];delete l.pid}else if(l.t==='el'){if(!elFix(l))continue;delete l.es}else if(l.t==='tx'){if(typeof l.text!=='string')continue;if(!FW[l.f])l.f='Unbounded'}else continue;layers.push(l)}
+  if(FH[o.fmt]&&o.fmt!==S.fmt){S.fmt=o.fmt;H=FH[o.fmt];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt))}
+  S.th=ti;S.bg=bg;S.layers=layers;keepS0();S.sel=-1;S.tab=th.blank?'bg':'el';hist=[];fut=[];S.dirty=true;
+  const p=pack();svSig=JSON.stringify(p.d);SAVED=new Set(Object.keys(imgs));if(!$('#home').hidden)homePv()}
+ catch(e){}}
+async function delDraft(){clearTimeout(svT);S.dirty=false;S.layers=[];S.sel=-1;hist=[];fut=[];svSig='';SAVED=new Set();
+ try{const d=await db(),tx=d.transaction(['draft','photos'],'readwrite');tx.objectStore('draft').clear();tx.objectStore('photos').clear()}catch(e){}
+ dFail=false;dWarned=false;homePv();toast(t('draftDeleted'))}
+// Підтвердження всередині застосунку (системні confirm() у перегляді Claude заблоковані).
+let askFn=null;function ask(q,p,yes,fn){askFn=fn;$('#askT').textContent=q;$('#askP').textContent=p;$('#askY').textContent=yes;$('#askN').textContent=t('cancel');$('#ask').hidden=false;$('#askN').focus({preventScroll:true})}
+function askEnd(ok){$('#ask').hidden=true;const f=askFn;askFn=null;if(ok&&f)f()}
+const fresh=fn=>S.dirty?ask(t('newQ'),t('newP'),t('newYes'),fn):fn();
+$('#ask').addEventListener('click',e=>{if(e.target.id==='ask')askEnd(false)});
+$('#ask').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();askEnd(false)}});
 applyLang();
+loadDraft();
 // Встановлення й робота без інтернету (лише на справжньому сайті, не в перегляді Claude)
 let instEv=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
