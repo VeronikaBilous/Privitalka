@@ -89,6 +89,9 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .inst{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;max-width:640px}
 #priv{margin-top:14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px}
 .inst p{margin:8px 0;color:var(--mut)}.inst a{color:var(--acc);font-weight:700;overflow-wrap:anywhere}
+.apsh{margin-top:26px}@media(min-width:641px){.big.apsh{width:auto;display:inline-flex;padding:0 22px}}
+.apx{display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;width:100%;color:var(--mut);font-size:14px;font-weight:700;text-align:left;min-height:44px;cursor:pointer}.apx:hover{color:var(--ink)}.apx svg{flex:none}
+.apt{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;padding:10px 12px;margin:0 0 14px}
 .foot{margin-top:28px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot b{color:var(--ink)}
 .foot .copy{flex-basis:100%;margin:0;font-size:13px;line-height:1.45}
@@ -107,6 +110,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
     <p class="lead" data-i18n="lead">Обери тему або почни з чистого полотна. Додай побажання й елементи і надішли листівку рідним.</p>
     <div id="contWrap"></div>
     <div class="sets" id="sets"></div>
+    <button class="big gh apsh" data-act="shareApp" data-where="holovna"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-i18n="shareApp">Поділитися Привіталкою</span></button>
     <details class="inst" id="inst">
       <summary data-i18n="instSum">Як додати Привіталку на екран і працювати без інтернету</summary>
       <button class="big ib2" id="instBtn" data-act="install" data-i18n="instBtn">Встановити Привіталку</button>
@@ -288,6 +292,7 @@ h2{font-size:24px}
         <button class="big red" id="saveBtn" data-act="save" data-i18n="saveTouch">Зберегти зображення</button>
         <button class="big alt" id="shareBtn" data-act="share" hidden data-i18n="share">Надіслати</button>
         <p class="hint" id="shHint"></p>
+        <button class="apx" data-act="shareApp" data-where="hotovo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-i18n="shareAppFr">Поділитися Привіталкою з друзями</span></button>
       </div>
     </div>
   </div>
@@ -295,6 +300,9 @@ h2{font-size:24px}
 <div class="cm" id="cm" role="menu" aria-label="Дії з елементом" data-i18n-aria="menuLabel" hidden></div>
 <div class="sheet" id="ask" hidden>
   <div class="sh ask" role="alertdialog" aria-modal="true" aria-labelledby="askT" aria-describedby="askP"><h2 id="askT"></h2><p id="askP"></p><div class="askb"><button class="big gh" id="askN" data-act="askNo"></button><button class="big" id="askY" data-act="askYes"></button></div></div>
+</div>
+<div class="sheet" id="apc" hidden>
+  <div class="sh ask" role="dialog" aria-modal="true" aria-labelledby="apcT"><h2 id="apcT" data-i18n="shareApp">Поділитися Привіталкою</h2><p data-i18n="apcP">Скопіюй цей текст і встав його в повідомлення.</p><textarea class="apt" id="apcX" readonly></textarea><div class="askb"><button class="big gh" data-act="apcClose" data-i18n="close">Закрити</button><button class="big" data-act="apcCopy" data-i18n="apcCopy">Копіювати</button></div></div>
 </div>
 <div class="sheet" id="upd" hidden>
   <div class="sh ask" role="dialog" aria-modal="true" aria-labelledby="updT"><h2 id="updT" data-i18n="updTitle">Доступне оновлення</h2><ul class="updl" id="updL"></ul><p id="updS"></p><div class="askb"><button class="big gh" data-act="updLater" data-i18n="updLater">Пізніше</button><button class="big" id="updN" data-act="updNow" data-i18n="updNow">Оновити зараз</button></div></div>
@@ -656,7 +664,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'dup':return change(()=>{S.layers.push({...L,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'flip':return change(()=>{L.fx=!L.fx});case'unlock':return change(()=>{L.lk=false});case'more':{const r=b.getBoundingClientRect();return openMenu(i,r.left,r.top,true)}case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
   case'fswap':if(S.bg.fill)change(()=>{const f=S.bg.fill;S.bg={fill:{...f,a:f.b,b:f.a}}});return;
-  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();
+  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();case'shareApp':return shareApp(d.where);case'apcClose':$('#apc').hidden=true;return;case'apcCopy':return apcCopy();
  }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
 let fieldPre=null;
@@ -757,7 +765,7 @@ stg.addEventListener('pointerup',up);stg.addEventListener('pointercancel',up);
 // Перемкнути мову інтерфейсу: оновлюється лише інтерфейс; листівка, її тексти й історія змін не змінюються.
 function applyLang(){document.documentElement.lang=UI;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.dataset.i18nHtml));document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));document.querySelectorAll('[data-i18n-alt]').forEach(e=>e.alt=t(e.dataset.i18nAlt));
  $('#mdesc').content=t('metaDesc');$('#atitle').content=t('appName');const mf=UI==='en'?'manifest-en.webmanifest':'manifest.webmanifest';if($('#mfst').getAttribute('href')!==mf)$('#mfst').setAttribute('href',mf);
- document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===UI);b.setAttribute('aria-pressed',b.dataset.lang===UI)});buildSets();homePv();tools();if(!$('#ed').hidden)pane();if(!$('#sheet').hidden&&EX){$('#szp').textContent=kb(EX.png);$('#szj').textContent=kb(EX.jpg);setSaveUI()}if(!$('#cm').hidden)closeCm();if(!$('#upd').hidden)fillUpd()}
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===UI);b.setAttribute('aria-pressed',b.dataset.lang===UI)});buildSets();homePv();tools();if(!$('#ed').hidden)pane();if(!$('#sheet').hidden&&EX){$('#szp').textContent=kb(EX.png);$('#szj').textContent=kb(EX.jpg);setSaveUI()}if(!$('#cm').hidden)closeCm();if(!$('#apc').hidden)$('#apcX').value=appMsg();if(!$('#upd').hidden)fillUpd()}
 function setLang(l){if(!LANGS.includes(l)||l===UI)return;UI=l;ls('pv-lang',l);if(qLang){const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u)}applyLang();track('lang-'+l,'Мова інтерфейсу: '+l)}
 // Чернетка: поточна листівка зберігається лише на цьому пристрої (IndexedDB, база pryvitalka) і відновлюється після згортання чи перезапуску.
 // draft/'current' = {v,at,fmt,th(id теми),bg,layers,pids}; фото — оригінальні файли в photos/<pid> як {type,buf}. Історія змін не зберігається.
@@ -823,6 +831,19 @@ async function delDraft(){clearTimeout(svT);{const n=Math.max(drev().rev,baseRev
  try{const d=await db(),tx=d.transaction(['draft','photos'],'readwrite');tx.objectStore('draft').clear();tx.objectStore('photos').clear()}catch(e){}
  dFail=false;dWarned=false;homePv();toast(t('draftDeleted'))}
 // Підтвердження всередині застосунку (системні confirm() у перегляді Claude заблоковані).
+// «Поділитися Привіталкою»: незалежно від листівки ділиться текстом про застосунок мовою інтерфейсу.
+// Системне меню поширення; без нього — копіювання; якщо й воно заблоковане — вікно з текстом для ручного копіювання.
+// Подія GoatCounter: podilytysia-zastosunkom-holovna | -hotovo (без тексту й адресата).
+const appMsg=()=>t('shareAppMsg')+'\n'+(UI==='uk'?SITE+'?lang=uk':SITE+'en/');
+async function copyText(s){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);return true}}catch(e){}
+ try{const a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
+async function shareApp(where){track('podilytysia-zastosunkom-'+(where==='hotovo'?'hotovo':'holovna'),'Поділитися застосунком: '+(where==='hotovo'?'листівка готова':'головна'));const s=appMsg();
+ if(navigator.share&&!inFrame){try{await navigator.share({text:s});return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(await copyText(s))return toast(t('shareAppCopied'));
+ $('#apcX').value=s;$('#apc').hidden=false;const x=$('#apcX');x.focus({preventScroll:true});x.select()}
+async function apcCopy(){const x=$('#apcX');x.focus();x.select();if(await copyText(x.value)){$('#apc').hidden=true;toast(t('shareAppCopied'))}else toast(t('apcManual'))}
+$('#apc').addEventListener('click',e=>{if(e.target.id==='apc')$('#apc').hidden=true});
+$('#apc').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#apc').hidden=true}});
 let askFn=null;function ask(q,p,yes,fn){askFn=fn;$('#askT').textContent=q;$('#askP').textContent=p;$('#askY').textContent=yes;$('#askN').textContent=t('cancel');$('#ask').hidden=false;$('#askN').focus({preventScroll:true})}
 function askEnd(ok){$('#ask').hidden=true;const f=askFn;askFn=null;if(ok&&f)f()}
 const fresh=fn=>{const go=()=>{dForce=true;fn()};S.dirty?ask(t('newQ'),t('newP'),t('newYes'),go):go()};

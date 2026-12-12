@@ -30,7 +30,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | instPhotos | Фото не покидають твій пристрій. | Your photos never leave your device. |
 | privSum | Конфіденційність і статистика | Privacy & Analytics |
 | priv1 | Фото, тексти й готові листівки обробляються лише на твоєму пристрої: листівка створюється прямо в браузері й нікуди не завантажується. | Your photos, texts and finished cards are processed only on your device: the card is made right in your browser and is never uploaded. |
-| priv2 | Щоб розуміти, чи Привіталка корисна, ми збираємо знеособлену статистику через сервіс GoatCounter: відвідування, які теми й мову інтерфейсу обирають, скільки листівок зберігають і надсилають, скільки разів застосунок встановили. У цій статистиці ніколи немає твоїх фото, текстів чи листівок. | To see whether Pryvitalka is useful, we collect anonymous usage statistics with GoatCounter: visits, which themes and interface language are chosen, how many cards are saved and shared, and how many times the app is installed. This data never includes your photos, texts or cards. |
+| priv2 | Щоб розуміти, чи Привіталка корисна, ми збираємо знеособлену статистику через сервіс GoatCounter: відвідування, які теми й мову інтерфейсу обирають, скільки листівок зберігають і надсилають, скільки разів застосунок встановили й діляться ним із друзями. У цій статистиці ніколи немає твоїх фото, текстів чи листівок. | To see whether Pryvitalka is useful, we collect anonymous usage statistics with GoatCounter: visits, which themes and interface language are chosen, how many cards are saved and shared, how many times the app is installed and how often it is shared with friends. This data never includes your photos, texts or cards. |
 | priv3 | GoatCounter не використовує cookies і не зберігає IP-адреси. IP-адреса використовується лише ненадовго, щоб визначити країну й порахувати унікальні відвідування. Разом із переліченими вище відвідуваннями й діями сервіс записує лише загальні дані: браузер, операційну систему, країну, мову й ширину екрана. Без реклами. | GoatCounter uses no cookies and does not store IP addresses. Your IP address is used only briefly to determine your country and count unique visits. Along with the visits and actions listed above, the service records only general information such as browser, operating system, country, language and screen width. No ads. |
 | priv4 | Як GoatCounter обробляє дані: goatcounter.com/help/privacy | How GoatCounter handles data: goatcounter.com/help/privacy |
 | footCredit | Привіталка · дизайн CitsyArt | Pryvitalka · design by CitsyArt |
@@ -44,6 +44,13 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | zout | Віддалити | Zoom out |
 | zfit | Вмістити листівку повністю | Fit to screen |
 | zin | Наблизити | Zoom in |
+| shareApp | Поділитися Привіталкою | Share Pryvitalka |
+| shareAppFr | Поділитися Привіталкою з друзями | Share Pryvitalka with friends |
+| shareAppMsg | 💌 Лови цікаву знахідку — «Привіталку»! Створюй унікальні листівки зі своїми фотографіями, привітаннями та красивими ілюстраціями. І все це безкоштовно! | 💌 Check out this lovely find — Pryvitalka! Create unique greeting cards with your own photos, heartfelt wishes and beautiful illustrations. And it's completely free! |
+| shareAppCopied | Текст і посилання скопійовано. Встав їх у повідомлення | Text and link copied. Paste them into a message |
+| apcP | Скопіюй цей текст і встав його в повідомлення. | Copy this text and paste it into a message. |
+| apcCopy | Копіювати | Copy |
+| apcManual | Не вдалося скопіювати. Виділи текст і скопіюй вручну | Couldn’t copy. Select the text and copy it manually |
 | sheetT | Листівка готова | Your card is ready |
 | close | Закрити | Close |
 | pvAlt | Готова листівка | Finished card |
