@@ -415,7 +415,7 @@ const BG={
  village:{n:'Село',fn:(c,W,H)=>{sky(c,W,H);hills(c,W,H,true)}},night:{n:'Колядна ніч',fn:(c,W,H)=>{sky(c,W,H);hills(c,W,H,false)}},
  wreath:{n:'Вінок',fn:wreath},smar:{n:'Смарагд',fn:smar},rowan:{n:'Калина',fn:rowan},
  linen:{n:'Льон',fn:linen},rush:{n:'Рушник',fn:rush},redc:{n:'Червоне полотно',fn:redc},gold:{n:'Золото',fn:gold},
- zyma:{n:'Зимова казка',src:'zymova-kazka',col:'#C9D6EA'},ranok:{n:'Добрий ранок',src:'ranok',col:'#F4EAD0'},ranokK:{n:'Ранкова кімната',src:'ranok-kimnata',col:'#D9A066'},domashnia:{n:'Домашній затишок',src:'domashnia',col:'#D8B48C'},bday:{n:'З днем народження',src:'den-narodzhennia',col:'#D9E6F7'},love:{n:'Кохання',src:'kokhannia',col:'#F6C9CB'}};
+ zyma:{n:'Зимова казка',src:'zymova-kazka',col:'#C9D6EA'},svitanok:{n:'Зимовий світанок',src:'zymovyi-svitanok',col:'#E6D6DC'},khatynka:{n:'Хатинка в снігу',src:'khatynka-v-snihu',col:'#D8DCEC'},ranok:{n:'Добрий ранок',src:'ranok',col:'#F4EAD0'},ranokK:{n:'Ранкова кімната',src:'ranok-kimnata',col:'#D9A066'},domashnia:{n:'Домашній затишок',src:'domashnia',col:'#D8B48C'},bday:{n:'З днем народження',src:'den-narodzhennia',col:'#D9E6F7'},love:{n:'Кохання',src:'kokhannia',col:'#F6C9CB'}};
 // Формати: сторіс 1080×1920, допис 1080×1440, квадрат 1080×1080. Картинковий фон має три файли: -story, -34, -sq.
 const FH={story:1920,post:1440,sq:1080},FS={story:'story',post:'34',sq:'sq'};
 const bgSrc=b=>`assets/bg/${b.src}-${FS[S.fmt]}.webp`;
@@ -427,7 +427,7 @@ const THEMES=[
    :sq?[T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.075,W/2,W*.17),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
    :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.08,W/2,cy-W*.42),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
  {id:'zyma',name:'Зимова казка',desc:'Звірята, сніговики й зимовий затишок',pal:['#1E3A6E','#C8201E','#FFFFFF',N.y,'#2F7D4A'],acc:'#C8201E',tx:'#1E3A6E',bg0:'zyma',
-  bgs:['zyma','night','gold','smar'],grs:['zyma','dekor','vikna','nich'],
+  bgs:['zyma','svitanok','khatynka','night','gold','smar'],grs:['zyma','dekor','vikna','nich'],
   phr:['З Новим роком!','Зимової казки!','Тепла і затишку','Хай буде диво','Зі святами!'],
   start:(W,H,sq,cy,p)=>p?[T(gs('zyma',0,'З Новим\nроком!'),'Unbounded','#1E3A6E',W*.09,W/2,W*.42),T(gs('zyma',1,'Хай буде диво'),'Caveat','#C8201E',W*.075,W/2,W*.63),E('zyma',0,W*.3,W*.98,W*.34),E('zyma',3,W*.71,W*1.01,W*.31)]
    :sq?[T(gs('zyma',2,'З Новим роком!'),'Unbounded','#1E3A6E',W*.075,W/2,W*.36),T(gs('zyma',1,'Хай буде диво'),'Caveat','#C8201E',W*.07,W/2,W*.48),E('zyma',0,W*.3,W*.74,W*.3),E('zyma',3,W*.7,W*.75,W*.29)]

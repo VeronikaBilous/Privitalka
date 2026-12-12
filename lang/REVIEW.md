@@ -266,6 +266,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | redc | Червоне полотно | Red Canvas |
 | gold | Золото | Gold |
 | zyma | Зимова казка | Winter Wonderland |
+| svitanok | Зимовий світанок | Winter Sunrise |
+| khatynka | Хатинка в снігу | Snowy Cottage |
 | ranok | Добрий ранок | Good Morning |
 | ranokK | Ранкова кімната | Morning Room |
 | domashnia | Домашній затишок | Cozy Home |

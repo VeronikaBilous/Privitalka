@@ -114,7 +114,7 @@ I18N.en={
  bg:{
   village:'Village',night:'Christmas Carol Night',wreath:'Wreath',smar:'Emerald',rowan:'Kalyna (Viburnum)',
   linen:'Linen',rush:'Rushnyk (Embroidered Towel)',redc:'Red Canvas',gold:'Gold',
-  zyma:'Winter Wonderland',ranok:'Good Morning',ranokK:'Morning Room',domashnia:'Cozy Home',bday:'Happy Birthday',love:'Love'
+  zyma:'Winter Wonderland',svitanok:'Winter Sunrise',khatynka:'Snowy Cottage',ranok:'Good Morning',ranokK:'Morning Room',domashnia:'Cozy Home',bday:'Happy Birthday',love:'Love'
  },
  el:{
   // Drawn elements: group.index

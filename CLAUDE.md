@@ -262,6 +262,7 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Frame colour:** with «Кольорова рамка» the Фото tab shows «Колір рамки», the same swatch row as text (theme `pal` + white + near-black + «Свій колір» `#pfc`), stored in the existing `L.fc`. Frame shapes and width are unchanged.
   - Draft: `cr` and `fc` are saved with the layer; an invalid `cr` or `fc` is ignored on restore.
   - New strings: `crop, cropT, cropHint, cropReset, cropOk, frameColor, ownFrameColor`.
+- **Two winter backgrounds (12 Dec, owner's art).** `svitanok` «Зимовий світанок» / "Winter Sunrise" (`assets/bg/zymovyi-svitanok-*`) and `khatynka` «Хатинка в снігу» / "Snowy Cottage" (`assets/bg/khatynka-v-snihu-*`), WebP q0.84 from her 1080×1920/1440/1080 JPGs, listed in «Зимова казка» right after `zyma` only (every background is available in every card anyway; owner's note). Sources are in `картинки/архів/Зимові фони — світанок і хатинка/`. A custom canvas size was discussed and declined by the owner.
 - **Batched releases (12 Dec, owner's rule).** Each improvement is built, tested and committed locally on its own, but users get one combined update. Release notes accumulate in `tools/release-notes.json`; `node tools/release.js` (which raises the version number) runs only right before the final publish. No push to `main` until the owner approves the publish. Until then `release.js --check` reports a mismatch, which is expected.
 
 ---
