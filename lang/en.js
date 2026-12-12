@@ -39,6 +39,7 @@ I18N.en={
   shareApp:'Share Pryvitalka',shareAppFr:'Share Pryvitalka with friends',
   shareAppMsg:'💌 Check out this lovely find — Pryvitalka! Create unique greeting cards with your own photos, heartfelt wishes and beautiful illustrations. And it\'s completely free!',
   shareAppCopied:'Text and link copied. Paste them into a message',apcP:'Copy this text and paste it into a message.',apcCopy:'Copy',apcManual:'Couldn’t copy. Select the text and copy it manually',
+  crop:'Crop',cropT:'Crop photo',cropHint:'Drag the frame or its corners',cropReset:'Reset',cropOk:'Done',frameColor:'Frame color',ownFrameColor:'Custom frame color',
   sheetT:'Your card is ready',close:'Close',pvAlt:'Finished card',fileFmt:'File format',
   pngD:'Best quality',jpgD:'Smaller, easier to send',
   saveTouch:'Save Image',saveDesk:'Save to Computer',share:'Share',

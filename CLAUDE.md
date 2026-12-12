@@ -255,6 +255,13 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Stats:** `podilytysia-zastosunkom-holovna` and `podilytysia-zastosunkom-hotovo`, counted on press, nothing else sent. `priv2` mentions it.
   - Card saving and sending (`save`, `shareFile`) are unchanged; exported PNG checked byte-identical before and after.
   - New strings: `shareApp, shareAppFr, shareAppMsg, shareAppCopied, apcP, apcCopy, apcManual`.
+- **Photo crop and frame colour (12 Dec, owner's spec; plan approved).**
+  - **Crop:** the original stays in `L.img`; `L.cr = {x,y,w,h}` is the visible part as fractions of the photo's width and height (absent = whole photo, so old drafts and cards are unchanged; uncropped photos export byte-identical to before). `dims()` gives «Ціле» the crop's proportions; `coverR()` draws the crop with the same proportions (shapes still clip it), so nothing is distorted.
+  - **Crop window** `#crop` (the export-sheet style): opened by «Кадрувати» in the Фото tab (under «Форма») and in the photo menu (after «Замінити фото», ✓ when cropped). A canvas `#crc` shows the whole photo, a darkened outside, a thirds grid and the shape outline for «Коло» / «Арка». Drag inside to move, drag a corner to resize (touch zone 24 px, mouse 12 px with resize cursors); arrows move it (Shift = 10%), Enter = «Готово», Esc = «Скасувати». «Ціле» is free; «Коло» 1:1, «Арка» and «Кадр» 4:5 (`PHA`). «Скинути» = the whole photo (or the largest centred shape-sized part).
+  - `crOk()` keeps the scale (card px per photo px) and the place of the visible part, taking rotation and flips into account, and is one undo step. «Замінити фото» removes `cr`. Changing the shape after a crop fits the crop into the new shape, centred.
+  - **Frame colour:** with «Кольорова рамка» the Фото tab shows «Колір рамки», the same swatch row as text (theme `pal` + white + near-black + «Свій колір» `#pfc`), stored in the existing `L.fc`. Frame shapes and width are unchanged.
+  - Draft: `cr` and `fc` are saved with the layer; an invalid `cr` or `fc` is ignored on restore.
+  - New strings: `crop, cropT, cropHint, cropReset, cropOk, frameColor, ownFrameColor`.
 - **Batched releases (12 Dec, owner's rule).** Each improvement is built, tested and committed locally on its own, but users get one combined update. Release notes accumulate in `tools/release-notes.json`; `node tools/release.js` (which raises the version number) runs only right before the final publish. No push to `main` until the owner approves the publish. Until then `release.js --check` reports a mismatch, which is expected.
 
 ---
@@ -312,7 +319,7 @@ The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `l
 - `layers` hold three layer types. Every layer also has a unique `id`, an optional `hd` (hidden; see the Layers panel) and `lk` (locked).
   - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
   - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.
-  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx}` is a photo; `sh` is `none` (whole, the default), `arch`, `circle` or `rect` (4:5). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
+  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx, cr}` is a photo (`cr`: optional crop, see «Photo crop and frame colour»); `sh` is `none` (whole, the default), `arch`, `circle` or `rect` (4:5). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
 - `x` and `y` are the centre and `r` is rotation in radians.
 
 **History:** `hist` / `fut` stacks of `snap()` copies, capped at 80. Wrap every discrete edit in `change(fn)`. Drags and pinches push one snapshot on `pointerup`. Text and size fields push one on `change`.

@@ -92,6 +92,8 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .apsh{margin-top:26px}@media(min-width:641px){.big.apsh{width:auto;display:inline-flex;padding:0 22px}}
 .apx{display:flex;align-items:center;gap:8px;margin-top:16px;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;width:100%;color:var(--mut);font-size:14px;font-weight:700;text-align:left;min-height:44px;cursor:pointer}.apx:hover{color:var(--ink)}.apx svg{flex:none}
 .apt{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;padding:10px 12px;margin:0 0 14px}
+.chip.ci{display:inline-flex;align-items:center;gap:6px}.chip.ci svg{width:18px;height:18px}
+.crb{display:grid;place-items:center;margin:10px 0 6px;min-height:160px}#crc{display:block;touch-action:none;border-radius:6px;outline-offset:3px}.crop .hint{text-align:center;margin:4px 0 14px}.crop{width:min(760px,100%)}
 .foot{margin-top:28px;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot b{color:var(--ink)}
 .foot .copy{flex-basis:100%;margin:0;font-size:13px;line-height:1.45}
@@ -301,6 +303,9 @@ h2{font-size:24px}
 <div class="sheet" id="ask" hidden>
   <div class="sh ask" role="alertdialog" aria-modal="true" aria-labelledby="askT" aria-describedby="askP"><h2 id="askT"></h2><p id="askP"></p><div class="askb"><button class="big gh" id="askN" data-act="askNo"></button><button class="big" id="askY" data-act="askYes"></button></div></div>
 </div>
+<div class="sheet" id="crop" hidden>
+  <div class="sh crop" role="dialog" aria-modal="true" aria-labelledby="crT"><div class="shh"><h2 id="crT" data-i18n="cropT">Кадрування</h2><button class="ib" data-act="cropNo" aria-label="Закрити" data-i18n-aria="close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="crb" id="crb"><canvas id="crc" tabindex="0" aria-label="Кадрування" data-i18n-aria="cropT"></canvas></div><p class="hint" data-i18n="cropHint">Перетягни рамку або її кути</p><div class="askb"><button class="big gh" data-act="cropReset" data-i18n="cropReset">Скинути</button><button class="big gh" data-act="cropNo" data-i18n="cancel">Скасувати</button><button class="big" data-act="cropOk" data-i18n="cropOk">Готово</button></div></div>
+</div>
 <div class="sheet" id="apc" hidden>
   <div class="sh ask" role="dialog" aria-modal="true" aria-labelledby="apcT"><h2 id="apcT" data-i18n="shareApp">Поділитися Привіталкою</h2><p data-i18n="apcP">Скопіюй цей текст і встав його в повідомлення.</p><textarea class="apt" id="apcX" readonly></textarea><div class="askb"><button class="big gh" data-act="apcClose" data-i18n="close">Закрити</button><button class="big" data-act="apcCopy" data-i18n="apcCopy">Копіювати</button></div></div>
 </div>
@@ -462,9 +467,10 @@ function tdim(L){mc.font=`${FW[L.f]} ${L.s}px "${L.f}"`;const ls=L.text.split('\
 // Текст по дузі чи хвилі: L.cv='arc'|'wave', L.cb — вигин −100…100 (плюс: арка вгору), L.wn — кількість хвиль.
 function curve(L,w){if(!L.cv)return null;const b=(L.cb??50)/100;if(Math.abs(b)<.01)return null;if(L.cv==='arc'){const th=Math.abs(b)*Math.PI,R=w/th;return{arc:true,R,k:Math.sign(b),sag:R*(1-Math.cos(th/2))}}return{A:b*L.s*.6,n:L.wn||2,w}}
 function olStyle(L){return{w:L.s*(L.ow??.16),col:L.oc||(lum(L.col)>.55?'#14161B':'#FFFFFF')}}
-function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L.t==='tx')return tdim(L);return{w:L.s,h:L.sh==='circle'?L.s:L.sh==='arch'?L.s*1.25:L.sh==='rect'?L.s*1.25:L.s*L.img.naturalHeight/L.img.naturalWidth}}
+function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L.t==='tx')return tdim(L);return{w:L.s,h:L.sh==='circle'?L.s:L.sh==='arch'?L.s*1.25:L.sh==='rect'?L.s*1.25:L.cr?L.s*L.cr.h*L.img.naturalHeight/(L.cr.w*L.img.naturalWidth):L.s*L.img.naturalHeight/L.img.naturalWidth}}
 // Форми фото: none — ціле, без обрізки; rect — кадр 4:5; arch — арка; circle — коло.
 function phPath(c,shp,w,h){c.beginPath();if(shp==='circle')c.arc(0,0,w/2,0,Math.PI*2);else if(shp==='arch'){c.moveTo(-w/2,h/2);c.lineTo(-w/2,-h/2+w/2);c.arc(0,-h/2+w/2,w/2,Math.PI,0);c.lineTo(w/2,h/2);c.closePath()}else c.rect(-w/2,-h/2,w,h)}
+function coverR(c,img,cr,x,y,w,h){const nw=img.naturalWidth,nh=img.naturalHeight,sx=cr.x*nw,sy=cr.y*nh,sw=cr.w*nw,sh=cr.h*nh,k=Math.max(w/sw,h/sh);c.drawImage(img,sx,sy,sw,sh,x+(w-sw*k)/2,y+(h-sh*k)/2,sw*k,sh*k)}
 function cover(c,img,x,y,w,h,fit){const iw=img.naturalWidth,ih=img.naturalHeight,k=(fit?Math.min:Math.max)(w/iw,h/ih);c.drawImage(img,x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k)}
 // Фон-колір чи градієнт: S.bg={fill:{t:'solid'|'lin'|'diag'|'rad',a,b}}. Без картинок, тож працює й без інтернету.
 function paintFill(c,f,W,H){if(f.t==='solid')c.fillStyle=f.a;else{let g;if(f.t==='rad'){const cx=W/2,cy=H*.42;g=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.6)}else if(f.t==='diag'){const dx=W*H*H/(W*W+H*H),dy=W*W*H/(W*W+H*H);g=c.createLinearGradient(W/2-dx,H/2-dy,W/2+dx,H/2+dy)}else g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,f.a);g.addColorStop(1,f.b);c.fillStyle=g}c.fillRect(0,0,W,H)}
@@ -484,7 +490,7 @@ function drawText(c,L){const{w,ls}=tdim(L),lh=L.s*1.15,g=curve(L,w);c.font=`${FW
 function drawLayer(c,L){c.save();c.translate(L.x,L.y);c.rotate(L.r);if(L.fx)c.scale(-1,1);if(L.fy)c.scale(1,-1);if(L.op!=null&&L.op<1)c.globalAlpha=L.op;
  if(L.t==='el'){const d=elOf(L),k=L.s/d.w;if(d.src){const img=im(d.src);if(img)c.drawImage(img,-L.s/2,-d.h*k/2,L.s,d.h*k)}else{c.scale(k,k);c.translate(-d.w/2,-d.h/2);paint(c,d.shapes)}}
  else if(L.t==='tx')drawText(c,L)
- else{const{w,h}=dims(L);if(L.sh==='none'||!L.sh)c.drawImage(L.img,-w/2,-h/2,w,h);else{c.save();phPath(c,L.sh,w,h);c.clip();cover(c,L.img,-w/2,-h/2,w,h);c.restore()}if(L.fr){phPath(c,L.sh==='none'?'rect':L.sh,w,h);c.lineWidth=w*.035;c.strokeStyle=L.fc;c.stroke()}}
+ else{const{w,h}=dims(L);if(L.sh==='none'||!L.sh){if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else c.drawImage(L.img,-w/2,-h/2,w,h)}else{c.save();phPath(c,L.sh,w,h);c.clip();if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else cover(c,L.img,-w/2,-h/2,w,h);c.restore()}if(L.fr){phPath(c,L.sh==='none'?'rect':L.sh,w,h);c.lineWidth=w*.035;c.strokeStyle=L.fc||TH().acc;c.stroke()}}
  c.restore()}
 const U=()=>W/(cv.getBoundingClientRect().width||W);
 // Рамка виділення малюється на окремому шарі #ov над усім полем редактора, тож її видно й за краями листівки.
@@ -526,7 +532,7 @@ function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.lengt
  document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt));buildLyr()}
 const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[thName(t),t.bgs]]:[];for(const o of THEMES){if(o===t||o.blank)continue;const ids=o.bgs.filter(b=>!seen.has(b));ids.forEach(b=>seen.add(b));if(ids.length)out.push([thName(o),ids])}return out};
 const elSections=()=>{const t=TH(),ord=[...t.grs,...Object.keys(GR).filter(g=>!t.grs.includes(g))];return ord};
-const PHS=['none','arch','circle','rect'];const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
+const PHS=['none','arch','circle','rect'],CROP='M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2';const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
 function pane(){const p=$('#pane'),t=TH(),tt=k=>I18N[UI].ui[k]??I18N.uk.ui[k],ar=`aspect-ratio:${W}/${H}`;
  if(S.tab==='bg'){const b=S.bg;let h='';
   if(b.img){const pads=[...new Set([b.auto,...t.pal,'#FFFFFF','#16181D'].filter(Boolean))];h+=`<span class="lbl" style="margin-top:0">${tt('ownPhoto')}</span><div class="row" style="margin-top:0"><button class="chip${b.fit!=='contain'?' on':''}" data-fit="cover">${tt('fitCover')}</button><button class="chip${b.fit==='contain'?' on':''}" data-fit="contain">${tt('fitContain')}</button></div><p class="hint">${b.fit==='contain'?tt('hintContain'):tt('hintCover')}</p>${b.fit==='contain'?`<div class="row">${pads.map(c=>`<button class="cl${b.pad===c?' on':''}" data-pad="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick" title="${tt('ownColor')}"><input type="color" id="padc" value="${b.pad||'#ffffff'}" aria-label="${tt('ownColor')}"></label></div>`:''}<hr class="sep">`}
@@ -539,7 +545,7 @@ function pane(){const p=$('#pane'),t=TH(),tt=k=>I18N[UI].ui[k]??I18N.uk.ui[k],ar
  else if(S.tab==='el')p.innerHTML=elSections().map((g,k)=>`<span class="lbl"${k?'':' style="margin-top:0"'}>${grName(g)}</span><div class="grid">${GR[g].els.map((d,i)=>{const off=d.src&&!have(d.src);return`<button class="tile${off?' off':''}" data-g="${g}" data-el="${i}"${off?' data-off="1"':''}><span class="th" style="background:${GR[g].bg||'var(--sf)'}">${off?ic(CLOUD):d.src?`<img class="e" alt="" loading="lazy" src="${d.src}">`:svgOf(d)}</span>${elName(g,i)}</button>`}).join('')}</div>`).join('');
  else if(S.tab==='tx'){const L=cur('tx');if(!L)p.innerHTML=`<button class="big" data-act="addtx">${ic('M12 5v14M5 12h14')}${tt('addText')}</button><p class="hint">${tt('orPhrase')}</p><div class="row" role="group" aria-label="${tt('greetLang')}"><span class="lbl" style="margin:0">${tt('greetLang')}</span>${[['uk','Українська'],['en','English']].map(([k,n])=>`<button class="chip${gl()===k?' on':''}" data-gl="${k}" lang="${k}" aria-pressed="${gl()===k}">${n}</button>`).join('')}</div><div class="row">${phrs(t).map((x,i)=>`<button class="chip" data-phr="${i}">${x}</button>`).join('')}</div>`;
   else{const cols=[...new Set([...t.pal,'#FFFFFF','#14161B'])];p.innerHTML=`<label class="lbl" for="tx" style="margin-top:0">${tt('textLbl')}</label><textarea id="tx" rows="2">${esc(L.text)}</textarea><span class="lbl">${tt('font')}</span><div class="row" style="margin-top:0">${FONTS.map(([f])=>`<button class="chip${L.f===f?' on':''}" data-font="${f}" translate="no" style="font-family:'${f}';font-size:${FCHIP[f]||15}px">${FNAME[f]||f}</button>`).join('')}</div><span class="lbl">${tt('color')}</span><div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${L.col===c?' on':''}" data-col="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick${cols.includes(L.col)?'':' on'}" title="${tt('ownColor')}"><input type="color" id="tcol" value="${L.col.toLowerCase()}" aria-label="${tt('ownTextColor')}"></label></div><div class="row"><label class="lbl" for="tsz" style="margin:0">${tt('size')}</label><input type="range" id="tsz" min="${Math.round(W*.02)}" max="${Math.round(W*.2)}" value="${Math.round(L.s)}"></div><div class="row">${['left','center','right'].map(a=>`<button class="chip${L.al===a?' on':''}" data-al="${a}">${tt('al_'+a)}</button>`).join('')}<button class="chip${L.ol?' on':''}" data-act="ol">${tt('outline')}</button></div>${L.ol?`<span class="lbl">${tt('olColor')}</span><div class="row sw" style="margin-top:0"><button class="chip${L.oc?'':' on'}" data-occ="auto">${tt('auto')}</button>${cols.map(c=>`<button class="cl${L.oc===c?' on':''}" data-occ="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick${L.oc&&!cols.includes(L.oc)?' on':''}" title="${tt('ownColor')}"><input type="color" id="occ" value="${(L.oc||'#FFFFFF').toLowerCase()}" aria-label="${tt('ownOlColor')}"></label></div><div class="row"><label class="lbl" for="ow" style="margin:0">${tt('thick')}</label><input type="range" id="ow" min="4" max="40" value="${Math.round((L.ow??.16)*100)}"></div>`:''}<span class="lbl">${tt('lineShape')}</span><div class="row" style="margin-top:0">${['line','arc','wave'].map(k=>`<button class="chip${(L.cv||'line')===k?' on':''}" data-cv="${k}">${tt('cv_'+k)}</button>`).join('')}</div>${L.cv?`<div class="row"><label class="lbl" for="cb" style="margin:0">${L.cv==='arc'?tt('bend'):tt('waveH')}</label><input type="range" id="cb" min="-100" max="100" value="${L.cb??50}"></div>${L.cv==='wave'?`<div class="row"><span class="lbl" style="margin:0">${tt('waves')}</span>${[1,2,3].map(n=>`<button class="chip${(L.wn||2)===n?' on':''}" data-wn="${n}">${n}</button>`).join('')}</div>`:''}`:''}<button class="link" data-act="addtx">${tt('moreText')}</button>`}}
- else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}${tt('pickPhoto')}</button><p class="hint">${tt('photoPriv')}</p>`+(L?`<span class="lbl">${tt('shape')}</span><div class="row" style="margin-top:0">${phs().map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><span class="lbl">${tt('frame')}</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">${tt('noFrame')}</button><button class="chip${L.fr?' on':''}" data-frm="1">${tt('colFrame')}</button></div>`:'')}
+ else{const L=cur('ph');p.innerHTML=`<button class="big" data-act="photo">${ic(IMG)}${tt('pickPhoto')}</button><p class="hint">${tt('photoPriv')}</p>`+(L?`<span class="lbl">${tt('shape')}</span><div class="row" style="margin-top:0">${phs().map(([k,n])=>`<button class="chip${(L.sh||'none')===k?' on':''}" data-shp="${k}">${n}</button>`).join('')}</div><div class="row"><button class="chip ci${L.cr?' on':''}" data-act="crop">${ic(CROP)}${tt('crop')}</button></div><span class="lbl">${tt('frame')}</span><div class="row" style="margin-top:0"><button class="chip${L.fr?'':' on'}" data-frm="0">${tt('noFrame')}</button><button class="chip${L.fr?' on':''}" data-frm="1">${tt('colFrame')}</button></div>${L.fr?(()=>{const cols=[...new Set([...t.pal,'#FFFFFF','#14161B'])],fc=L.fc||t.acc;return`<span class="lbl">${tt('frameColor')}</span><div class="row sw" style="margin-top:0">${cols.map(c=>`<button class="cl${fc===c?' on':''}" data-pfc="${c}" style="background:${c}" aria-label="${tt('color')} ${c}"></button>`).join('')}<label class="cl pick${cols.includes(fc)?'':' on'}" title="${tt('ownColor')}"><input type="color" id="pfc" value="${fc.toLowerCase()}" aria-label="${tt('ownFrameColor')}"></label></div>`})():''}`:'')}
  if(!NET&&(S.tab==='el'||S.tab==='bg'))p.insertAdjacentHTML('afterbegin',`<p class="net" role="status">${tt('net')}</p>`)}
 function select(i){S.sel=i;const L=S.layers[i];if(L)S.tab=L.t==='tx'?'tx':L.t==='ph'?'ph':'el';tools();pane();draw()}
 function show(ed){$('#home').hidden=ed;$('#ed').hidden=!ed;if(ed){S.dirty=true;tools();pane();requestAnimationFrame(()=>fit(true))}else{S.sel=-1;homePv();showUpd()}}
@@ -650,7 +656,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.pad&&S.bg.img)return change(()=>{S.bg={...S.bg,pad:d.pad}});
  if(d.el)return change(()=>{const el=GR[d.g].els[+d.el];S.layers.push(E(d.g,+d.el,W/2,H/2,el.src?Math.min(W*.42,el.w*1.5):W*.3));S.sel=S.layers.length-1});
  if(d.phr)return addText(phrs(TH())[+d.phr]);
- if(d.frm&&L)return change(()=>{L.fr=d.frm==='1'});
+ if(d.frm&&L)return change(()=>{L.fr=d.frm==='1'});if(d.pfc&&L)return change(()=>{L.fc=d.pfc});
  if(d.cv&&L)return change(()=>{if(d.cv==='line'){delete L.cv;return}if(L.cv!==d.cv)L.cb=d.cv==='arc'?50:40;L.cv=d.cv});if(d.wn&&L)return change(()=>{L.wn=+d.wn});if(d.occ&&L)return change(()=>{if(d.occ==='auto')delete L.oc;else L.oc=d.occ});
  if(d.font&&L)return change(()=>{L.f=d.font});if(d.col&&L)return change(()=>{L.col=d.col});if(d.al&&L)return change(()=>{L.al=d.al});if(d.shp&&L)return change(()=>{L.sh=d.shp});
  if(d.ext){ext=d.ext;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===b));return}
@@ -664,17 +670,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'dup':return change(()=>{S.layers.push({...L,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'flip':return change(()=>{L.fx=!L.fx});case'unlock':return change(()=>{L.lk=false});case'more':{const r=b.getBoundingClientRect();return openMenu(i,r.left,r.top,true)}case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
   case'fswap':if(S.bg.fill)change(()=>{const f=S.bg.fill;S.bg={fill:{...f,a:f.b,b:f.a}}});return;
-  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();case'shareApp':return shareApp(d.where);case'apcClose':$('#apc').hidden=true;return;case'apcCopy':return apcCopy();
+  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();case'crop':return crOpen(S.sel);case'cropOk':return crOk();case'cropNo':return crClose();case'cropReset':return crReset();case'shareApp':return shareApp(d.where);case'apcClose':$('#apc').hidden=true;return;case'apcCopy':return apcCopy();
  }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
 let fieldPre=null;
-const FLD=new Set(['tx','tsz','padc','cb','ow','occ','tcol']);
+const FLD=new Set(['tx','tsz','padc','cb','ow','occ','tcol','pfc']);
 document.addEventListener('focusin',e=>{if(FLD.has(e.target.id)||e.target.id.startsWith('fc-'))fieldPre=snap()});
-document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}});
-document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol')pane();if(bgc)draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;draw()}if(e.target.id==='tsz'){L.s=+e.target.value;draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}if(e.target.id==='pfc'){L.fc=e.target.value.toUpperCase();draw()}});
+document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol'||e.target.id==='pfc')pane();if(bgc)draw()}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}img._blob=f;
- if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
-document.addEventListener('keydown',e=>{if($('#ed').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
+ if(fileTo==='bg'){const a=avgCol(img);change(()=>{S.bg={img,fit:'cover',pad:a,auto:a}});if(S.tab!=='bg'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img;delete L.cr})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
+document.addEventListener('keydown',e=>{if($('#ed').hidden||!$('#crop').hidden||/TEXTAREA|INPUT/.test(e.target.tagName))return;const L=S.layers[S.sel];
  if((e.key==='Delete'||e.key==='Backspace')&&L){e.preventDefault();change(()=>{S.layers.splice(S.sel,1);S.sel=-1})}
  else if((e.metaKey||e.ctrlKey)&&/^[cvd]$/i.test(e.key)&&(L||e.key.toLowerCase()==='v')){e.preventDefault();cmPt=null;cmAct({c:'copy',v:'paste',d:'dup'}[e.key.toLowerCase()])}
  else if(e.key==='Escape'){if(!$('#cm').hidden)closeCm();else if(!$('#sheet').hidden)$('#sheet').hidden=true;else select(-1)}
@@ -724,7 +730,7 @@ function menuHTML(i){const L=S.layers[i];
  +cmIt('rs',t('resetSize'),'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6',{dis:L.s0==null||Math.abs(L.s-L.s0)<.5})
  +cmIt('lock',L.lk?t('unlock'):t('lock'),LOCK,{on:L.lk})
  +(tx?'<hr>'+cmIt('edtx',t('edtx'),'M4 20h4l10-10-4-4L4 16zM13 7l4 4')+cmIt('tstyle',t('tstyle'),'M5 20l6-16h2l6 16M8 14h8')+cmIt('ol',t('outline'),'M4 4h16v16H4z',{on:L.ol}):'')
- +(ph?'<hr>'+cmIt('reph',t('reph'),IMG)+'<div class="lb">'+t('shape')+'</div>'+cmRow('shp',phs(),L.sh||'none')+'<div class="lb">'+t('frame')+'</div>'+cmRow('frm',[['0',t('noFrame')],['1',t('colFrameShort')]],L.fr?'1':'0'):'')
+ +(ph?'<hr>'+cmIt('reph',t('reph'),IMG)+cmIt('crop',t('crop'),CROP,{on:!!L.cr})+'<div class="lb">'+t('shape')+'</div>'+cmRow('shp',phs(),L.sh||'none')+'<div class="lb">'+t('frame')+'</div>'+cmRow('frm',[['0',t('noFrame')],['1',t('colFrameShort')]],L.fr?'1':'0'):'')
  +'<hr>'+cmIt('del',t('del'),'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',{cls:'del'})}
 function openMenu(i,x,y,above){if(above)cmPt=null;if(i>=0&&i!==S.sel)select(i);const m=$('#cm');m.innerHTML=menuHTML(i);m.hidden=false;cmAt=Date.now();
  const w=m.offsetWidth,h=m.offsetHeight,vw=innerWidth,vh=innerHeight;let l=Math.min(x,vw-w-8),t=above?y-h-6:y+4;if(t+h>vh-8)t=y-h-4;l=Math.max(8,l);t=Math.max(8,Math.min(t,vh-h-8));m.style.left=l+'px';m.style.top=t+'px';
@@ -756,6 +762,7 @@ function cmAct(a,v){const i=S.sel,L=S.layers[i];
   case'tstyle':S.tab='tx';tools();pane();$('[data-font]')?.scrollIntoView({block:'start',behavior:'smooth'});return;
   case'ol':return change(()=>{L.ol=!L.ol});
   case'reph':fileTo='replace';return $('#file').click();
+  case'crop':return crOpen(i);
   case'shp':return change(()=>{L.sh=v});case'frm':return change(()=>{L.fr=v==='1'});
   case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
  }}
@@ -822,7 +829,7 @@ async function loadDraft(force){let o;try{o=await dget('draft','current');if(for
   const ti=Math.max(0,THEMES.findIndex(x=>x.id===o.th)),th=THEMES[ti];let bg=o.bg;
   if(bg.pid){bg=imgs[bg.pid]?{...bg,img:imgs[bg.pid]}:{id:th.bg0||'village'};delete bg.pid}else if(bg.id&&!BG[bg.id])bg={id:th.bg0||'village'};else if(!bg.id&&!bg.fill)bg={id:th.bg0||'village'};
   if(bg.id&&!BG[bg.id])bg={id:Object.keys(BG)[0]};
-  const layers=[];for(const l of o.layers){if(l.t==='ph'){if(!imgs[l.pid])continue;l.img=imgs[l.pid];delete l.pid}else if(l.t==='el'){if(!elFix(l))continue;delete l.es}else if(l.t==='tx'){if(typeof l.text!=='string')continue;if(!FW[l.f])l.f='Unbounded'}else continue;layers.push(l)}
+  const layers=[];for(const l of o.layers){if(l.t==='ph'){if(!imgs[l.pid])continue;l.img=imgs[l.pid];delete l.pid;const c=l.cr;if(c&&!(c.w>.001&&c.h>.001&&c.x>=0&&c.y>=0&&c.x+c.w<=1.0001&&c.y+c.h<=1.0001))delete l.cr;if(typeof l.fc!=='string'||!/^#[0-9a-f]{6}$/i.test(l.fc))delete l.fc}else if(l.t==='el'){if(!elFix(l))continue;delete l.es}else if(l.t==='tx'){if(typeof l.text!=='string')continue;if(!FW[l.f])l.f='Unbounded'}else continue;layers.push(l)}
   if(FH[o.fmt]&&o.fmt!==S.fmt){S.fmt=o.fmt;H=FH[o.fmt];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt))}
   S.th=ti;S.bg=bg;S.layers=layers;keepS0();S.sel=-1;S.tab=th.blank?'bg':'el';hist=[];fut=[];S.dirty=true;
   const p=pack();svSig=JSON.stringify(p.d);SAVED=new Set(Object.keys(imgs));baseRev=Math.max(o.rev||0,drev().rev);if(!$('#home').hidden)homePv();else if(!$('#ed').hidden){if(!$('#cm').hidden)closeCm();tools();pane();fit(true)}}
@@ -844,6 +851,48 @@ async function shareApp(where){track('podilytysia-zastosunkom-'+(where==='hotovo
 async function apcCopy(){const x=$('#apcX');x.focus();x.select();if(await copyText(x.value)){$('#apc').hidden=true;toast(t('shareAppCopied'))}else toast(t('apcManual'))}
 $('#apc').addEventListener('click',e=>{if(e.target.id==='apc')$('#apc').hidden=true});
 $('#apc').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#apc').hidden=true}});
+// Кадрування фото. Оригінал (L.img) не змінюється; L.cr = {x,y,w,h} — видима ділянка в частках ширини й висоти фото
+// (немає cr — фото ціле). Для «Ціле» рамка вільна, для інших форм має пропорції форми (PHA). Після «Готово» видима
+// частина лишається того самого масштабу й на тому самому місці листівки; це один крок «Скасувати».
+const PHA={circle:1,arch:.8,rect:.8};
+let CR=null;
+function crOpen(i){const L=S.layers[i];if(!L||L.t!=='ph')return;if(!$('#cm').hidden)closeCm();const nw=L.img.naturalWidth,nh=L.img.naturalHeight,c=L.cr||{x:0,y:0,w:1,h:1},A=PHA[L.sh]||0;
+ let r={x:c.x*nw,y:c.y*nh,w:c.w*nw,h:c.h*nh};if(A)r=crFit(r,A);CR={i,L,nw,nh,A,r,drag:null};$('#crop').hidden=false;crSize();$('#crc').focus({preventScroll:true})}
+// Найбільша ділянка з пропорціями A (ширина/висота) по центру r.
+function crFit(r,A){let w=r.w,h=w/A;if(h>r.h){h=r.h;w=h*A}return{x:r.x+(r.w-w)/2,y:r.y+(r.h-h)/2,w,h}}
+function crSize(){if(!CR)return;const cv=$('#crc'),box=$('#crb'),mob=innerWidth<=600,aw=box.clientWidth,ah=Math.max(160,mob?innerHeight-250:Math.min(innerHeight*.7,innerHeight-260)),k=Math.min(aw/CR.nw,ah/CR.nh),d=Math.min(devicePixelRatio||1,2);
+ CR.k=k;cv.style.width=Math.round(CR.nw*k)+'px';cv.style.height=Math.round(CR.nh*k)+'px';cv.width=Math.round(CR.nw*k*d);cv.height=Math.round(CR.nh*k*d);CR.d=d;crDraw()}
+function crDraw(){const cv=$('#crc'),c=cv.getContext('2d'),{k,d,r,L}=CR,s=k*d;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(L.img,0,0,cv.width,cv.height);
+ c.setTransform(s,0,0,s,0,0);c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.rect(0,0,CR.nw,CR.nh);c.rect(r.x,r.y,r.w,r.h);c.fill('evenodd');
+ const px=1/s;c.lineWidth=px;c.strokeStyle='rgba(255,255,255,.45)';c.beginPath();for(const f of[1/3,2/3]){c.moveTo(r.x+r.w*f,r.y);c.lineTo(r.x+r.w*f,r.y+r.h);c.moveTo(r.x,r.y+r.h*f);c.lineTo(r.x+r.w,r.y+r.h*f)}c.stroke();
+ if(L.sh==='circle'||L.sh==='arch'){c.save();c.translate(r.x+r.w/2,r.y+r.h/2);c.setLineDash([6*px,5*px]);c.lineWidth=1.5*px;c.strokeStyle='#fff';phPath(c,L.sh,r.w,r.h);c.stroke();c.restore()}
+ c.lineWidth=2*px;c.strokeStyle='#fff';c.strokeRect(r.x,r.y,r.w,r.h);
+ const q=Math.min(22*px,r.w/3,r.h/3);c.lineWidth=4*px;c.lineCap='square';c.beginPath();for(const[x,y,sx,sy]of[[r.x,r.y,1,1],[r.x+r.w,r.y,-1,1],[r.x+r.w,r.y+r.h,-1,-1],[r.x,r.y+r.h,1,-1]]){c.moveTo(x,y+sy*q);c.lineTo(x,y);c.lineTo(x+sx*q,y)}c.stroke()}
+// Точка вказівника в пікселях фото.
+const crPt=e=>{const b=$('#crc').getBoundingClientRect();return{x:(e.clientX-b.left)/CR.k,y:(e.clientY-b.top)/CR.k}};
+function crHit(p,e){const r=CR.r,tol=(e.pointerType==='mouse'?12:24)/CR.k,cs=[[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h]];
+ let best=-1,bd=tol;cs.forEach(([x,y],j)=>{const dd=Math.hypot(p.x-x,p.y-y);if(dd<=bd){bd=dd;best=j}});if(best>=0)return best;return p.x>r.x&&p.x<r.x+r.w&&p.y>r.y&&p.y<r.y+r.h?'m':null}
+const crMin=()=>Math.max(16,.05*Math.min(CR.nw,CR.nh));
+function crMove(p){const g=CR.drag,{nw,nh,A}=CR;if(g.h==='m'){const r=g.r0;CR.r={...r,x:Math.max(0,Math.min(nw-r.w,r.x+p.x-g.p0.x)),y:Math.max(0,Math.min(nh-r.h,r.y+p.y-g.p0.y))};return}
+ const r0=g.r0,j=g.h,sx=j===1||j===2?1:-1,sy=j>=2?1:-1,ox=sx>0?r0.x:r0.x+r0.w,oy=sy>0?r0.y:r0.y+r0.h,mxW=sx>0?nw-ox:ox,mxH=sy>0?nh-oy:oy,m=crMin();
+ let w=Math.max(m,Math.min(mxW,(p.x-ox)*sx)),h=Math.max(m,Math.min(mxH,(p.y-oy)*sy));
+ if(A){w=Math.max(w,h*A);w=Math.min(w,mxW,mxH*A);h=w/A}
+ CR.r={x:sx>0?ox:ox-w,y:sy>0?oy:oy-h,w,h}}
+{const cv=$('#crc');
+ cv.addEventListener('pointerdown',e=>{if(!CR||CR.drag)return;const p=crPt(e),h=crHit(p,e);if(h==null)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(err){}CR.drag={h,p0:p,r0:{...CR.r},id:e.pointerId}});
+ cv.addEventListener('pointermove',e=>{if(!CR)return;const p=crPt(e);if(CR.drag&&CR.drag.id===e.pointerId){crMove(p);crDraw();return}if(e.pointerType==='mouse'){const h=crHit(p,e);cv.style.cursor=h==='m'?'move':h===0||h===2?'nwse-resize':h===1||h===3?'nesw-resize':'default'}});
+ const up=e=>{if(CR&&CR.drag&&CR.drag.id===e.pointerId)CR.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('#crop').addEventListener('keydown',e=>{if(!CR)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();return crClose()}if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();return crOk()}
+  const dv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(dv&&e.target.id==='crc'){e.preventDefault();const st=(e.shiftKey?.1:.01)*Math.min(CR.nw,CR.nh),r=CR.r;CR.r={...r,x:Math.max(0,Math.min(CR.nw-r.w,r.x+dv[0]*st)),y:Math.max(0,Math.min(CR.nh-r.h,r.y+dv[1]*st))};crDraw()}});
+ $('#crop').addEventListener('click',e=>{if(e.target.id==='crop')crClose()});
+ addEventListener('resize',()=>{if(CR&&!$('#crop').hidden)crSize()})}
+function crClose(){$('#crop').hidden=true;CR=null}
+function crReset(){const r={x:0,y:0,w:CR.nw,h:CR.nh};CR.r=CR.A?crFit(r,CR.A):r;crDraw()}
+// Застосувати: масштаб (пікселів листівки на піксель фото) і місце видимої частини не змінюються.
+function crOk(){if(!CR)return;const{L,nw,nh,A}=CR,r=CR.r,o=L.cr||{x:0,y:0,w:1,h:1},ow=o.w*nw,oh=o.h*nh,{w:dw,h:dh}=dims(L),k=Math.max(dw/ow,dh/oh);
+ const full=A?crFit({x:0,y:0,w:nw,h:nh},A):{x:0,y:0,w:nw,h:nh},same=(a,b)=>Math.abs(a.x-b.x)<.5&&Math.abs(a.y-b.y)<.5&&Math.abs(a.w-b.w)<.5&&Math.abs(a.h-b.h)<.5;
+ let lx=((r.x+r.w/2)-(o.x*nw+ow/2))*k,ly=((r.y+r.h/2)-(o.y*nh+oh/2))*k;if(L.fx)lx=-lx;if(L.fy)ly=-ly;const cs=Math.cos(L.r),sn=Math.sin(L.r),i=CR.i;crClose();
+ change(()=>{const M=S.layers[i];if(!M||M.img!==L.img)return;if(same(r,full))delete M.cr;else M.cr={x:r.x/nw,y:r.y/nh,w:r.w/nw,h:r.h/nh};M.s=Math.max(20,k*r.w);M.x+=lx*cs-ly*sn;M.y+=lx*sn+ly*cs})}
 let askFn=null;function ask(q,p,yes,fn){askFn=fn;$('#askT').textContent=q;$('#askP').textContent=p;$('#askY').textContent=yes;$('#askN').textContent=t('cancel');$('#ask').hidden=false;$('#askN').focus({preventScroll:true})}
 function askEnd(ok){$('#ask').hidden=true;const f=askFn;askFn=null;if(ok&&f)f()}
 const fresh=fn=>{const go=()=>{dForce=true;fn()};S.dirty?ask(t('newQ'),t('newP'),t('newYes'),go):go()};

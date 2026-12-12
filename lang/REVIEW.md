@@ -51,6 +51,13 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | apcP | Скопіюй цей текст і встав його в повідомлення. | Copy this text and paste it into a message. |
 | apcCopy | Копіювати | Copy |
 | apcManual | Не вдалося скопіювати. Виділи текст і скопіюй вручну | Couldn’t copy. Select the text and copy it manually |
+| crop | Кадрувати | Crop |
+| cropT | Кадрування | Crop photo |
+| cropHint | Перетягни рамку або її кути | Drag the frame or its corners |
+| cropReset | Скинути | Reset |
+| cropOk | Готово | Done |
+| frameColor | Колір рамки | Frame color |
+| ownFrameColor | Свій колір рамки | Custom frame color |
 | sheetT | Листівка готова | Your card is ready |
 | close | Закрити | Close |
 | pvAlt | Готова листівка | Finished card |
