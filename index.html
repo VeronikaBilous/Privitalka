@@ -293,6 +293,7 @@ h2{font-size:24px}
         </div>
         <button class="big red" id="saveBtn" data-act="save" data-i18n="saveTouch">Зберегти зображення</button>
         <button class="big alt" id="shareBtn" data-act="share" hidden data-i18n="share">Надіслати</button>
+        <button class="big alt" id="copyBtn" data-act="copyImg" hidden data-i18n="copyCard">Копіювати листівку</button>
         <p class="hint" id="shHint"></p>
         <button class="apx" data-act="shareApp" data-where="hotovo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-i18n="shareAppFr">Поділитися Привіталкою з друзями</span></button>
       </div>
@@ -589,9 +590,13 @@ const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{retu
 const isTouch=()=>matchMedia('(pointer:coarse)').matches;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const canShareFiles=()=>{try{return!!(navigator.canShare&&window.File&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]}))}catch(e){return false}};
-function setSaveUI(){const T=isTouch(),sh=canShareFiles(),send=t('sendApps');
- $('#saveBtn').textContent=T?t('saveTouch'):t('saveDesk');$('#shareBtn').hidden=!sh;
- $('#shHint').textContent=!T?t('hintDesk')+(sh?t('hintDeskShare'):'')
+// Копіювання картинки в буфер обміну (лише ноутбук): Viber і Telegram Desktop не приймають файли з вікна «Поділитися» Windows, а Ctrl+V працює.
+const canCopyImg=()=>!inFrame&&!!(window.isSecureContext&&navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem);
+const pasteKey=()=>/Mac|iPhone|iPad/.test(navigator.platform||'')?'⌘V':'Ctrl+V';
+async function copyImg(){const b=EX&&EX.png;if(!b)return;try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast(t('copied').replace('{k}',pasteKey()))}catch(e){toast(t('copyFail'))}}
+function setSaveUI(){const T=isTouch(),sh=canShareFiles(),cp=!T&&canCopyImg(),send=t('sendApps');
+ $('#saveBtn').textContent=T?t('saveTouch'):t('saveDesk');$('#shareBtn').hidden=!sh;$('#copyBtn').hidden=!cp;
+ $('#shHint').textContent=!T?t('hintDesk')+(sh?t('hintDeskShare'):'')+(cp?t('hintDeskCopy').replace('{k}',pasteKey()):'')
   :isIOS&&sh?t('hintIos')+send
   :t('hintAndroid')+(sh?send:'')}
 async function shareFile(b,name){try{const f=new File([b],name,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
@@ -687,7 +692,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'dup':return change(()=>{S.layers.push({...L,x:L.x+W*.04,y:L.y+W*.04});S.sel=S.layers.length-1});
   case'flip':return change(()=>{L.fx=!L.fx});case'unlock':return change(()=>{L.lk=false});case'more':{const r=b.getBoundingClientRect();return openMenu(i,r.left,r.top,true)}case'del':return change(()=>{S.layers.splice(i,1);S.sel=-1});
   case'fswap':if(S.bg.fill)change(()=>{const f=S.bg.fill;S.bg={fill:{...f,a:f.b,b:f.a}}});return;
-  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'install':return install();case'crop':return crOpen(S.sel);case'cropOk':return crOk();case'cropNo':return crClose();case'cropReset':return crReset();case'shareApp':return shareApp(d.where);case'apcClose':$('#apc').hidden=true;return;case'apcCopy':return apcCopy();
+  case'layers':return toggleLyr();case'zin':return zoomAt(VW.k*1.5,0,0);case'zout':return zoomAt(VW.k/1.5,0,0);case'zfit':VW.k=1;VW.x=VW.y=0;return applyView(true);case'done':return openExport();case'close':$('#sheet').hidden=true;return;case'save':return save();case'share':return save(true);case'copyImg':return copyImg();case'install':return install();case'crop':return crOpen(S.sel);case'cropOk':return crOk();case'cropNo':return crClose();case'cropReset':return crReset();case'shareApp':return shareApp(d.where);case'apcClose':$('#apc').hidden=true;return;case'apcCopy':return apcCopy();
  }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.hidden=true});
 let fieldPre=null;

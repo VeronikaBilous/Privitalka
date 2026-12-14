@@ -162,11 +162,14 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | hintDeskAfter | Не бачиш файл у «Завантаженнях»? Клацни правою кнопкою на зображенні й обери «Зберегти зображення як…». | Can’t find the file in Downloads? Right-click the image and choose “Save image as…”. |
 | sendApps |  «Надіслати» відкриє системне меню «Поділитися»; які програми там будуть, залежить від пристрою. |  “Share” opens your device’s share menu; the apps available there depend on your device. |
 | hintDesk | Файл збережеться в папку «Завантаження». Або клацни правою кнопкою на зображенні й обери «Зберегти зображення як…». | The file will be saved to your Downloads folder. Or right-click the image and choose “Save image as…”. |
+| copyCard | Копіювати листівку | Copy card |
+| copied | Скопійовано | Copied |
+| copyFail | Не вдалося скопіювати. Збережи листівку й перетягни файл у чат. | Couldn’t copy. Save the card and drag the file into the chat. |
+| hintDeskCopy |  «Копіювати листівку» кладе картинку в буфер обміну: у Viber чи Telegram встав її через {k}. |  “Copy card” puts the picture on the clipboard: paste it into Viber or Telegram with {k}. |
 | hintDeskShare |  «Надіслати» відкриє системне меню «Поділитися»; які програми там будуть, залежить від пристрою. |  “Share” opens the system share menu; the apps available there depend on your device. |
 | hintIos | Відкриється меню «Поділитися»: обери в ньому «Зберегти зображення», щоб додати листівку у «Фото». | The share menu will open: choose “Save Image” to add the card to Photos. |
 | hintAndroid | Листівка збережеться в папку «Завантаження». Залежно від пристрою вона може з’явитися і в «Галереї» чи «Фото». | The card will be saved to your Downloads folder. Depending on your device, it may also appear in your Gallery or Photos app. |
 | photoErr | Не вдалося відкрити це фото | Couldn’t open this photo |
-| copied | Скопійовано | Copied |
 | installed | Привіталку встановлено | Pryvitalka installed |
 | kb | КБ | KB |
 | mb | МБ | MB |
