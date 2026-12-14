@@ -49,6 +49,7 @@ I18N.en={
   ownPhoto:'Your Photo',otherPhoto:'Another Photo',fitCover:'Fill',fitContain:'Fit',
   hintContain:'The whole photo is visible. Choose a color for the empty space:',
   hintCover:'The photo fills the whole background; the edges are cropped.',
+  kColor:'Doodle color',kOrig:'Original',ownKColor:'Custom doodle color',kContour:'White outline',kOn:'On',kOff:'Off',
   color:'Color',ownColor:'Custom color',ownTextColor:'Custom text color',ownOlColor:'Custom outline color',
   fillsHead:'Color & Gradient',colorCenter:'Center color',colorFirst:'First color',colorEdge:'Edge color',colorSecond:'Second color',swap:'Swap colors',
   ft_solid:'Solid',ft_lin:'Top to bottom',ft_diag:'Diagonal',ft_rad:'From center',
@@ -111,6 +112,7 @@ I18N.en={
   rnd:'Cozy Morning',rnp:'Morning Characters',
   lvp:'Couples in Love',lvd:'Romantic Decorations',
   dnz:'Sleepy Characters',dnd:'Cozy Night',
+  kar:'Doodles',
   vikna:'Windows'
  },
  bg:{
@@ -182,7 +184,9 @@ I18N.en={
   'zoloti-sertsia':'Golden Hearts','tsukerky-v-korobtsi-sertsi':'Heart-Shaped Box of Chocolates','kelykhy-z-troiandoiu':'Glasses with a Rose',
   'zamok-i-kliuchyk':'Lock and Key','kulky-sertsia':'Heart-Shaped Balloons','potsilunky':'Kisses','peliustky-troiand':'Rose Petals',
   'strichka-sertse':'Heart-Shaped Ribbon','zolotyi-shleif-iz-sertsem':'Golden Trail with a Heart',
-  // Sleepy characters
+  // Doodles
+  'strilka-duha':'Curved Arrow','strilka-punktyr':'Dashed Arrow','strilka-vnyz':'Down Arrow','strilka-z-peteleiu':'Loop Arrow','strilka-iz-serdechkom':'Heart Arrow','konturna-strilka':'Outline Arrow','podviina-strilka':'Double Chevron','pidkreslennia':'Underline','oval-vydilennia':'Highlight Oval','ramka-vydilennia':'Highlight Box','punktyrna-ramka':'Dashed Frame','bulbashka-repliky':'Speech Bubble','bulbashka-dumky':'Thought Bubble','vybukh':'Burst','promintsi':'Emphasis Lines','iskorky':'Sparkles','serdechko-z-promintsiamy':'Heart with Rays','zirka-kontur':'Star','halochka':'Check Mark','khrestyk':'Cross','znak-okluku':'Exclamation Mark','znak-pytannia':'Question Mark','pytannia-i-oklyk':'Question and Exclamation','try-krapky':'Ellipsis',
+ // Sleepy characters
   'koshenia-v-kovpaku':'Kitten in a Nightcap','tsutsenia-z-kistochkoiu':'Puppy with a Bone','linyvets-iz-zirochkoiu':'Sloth with a Star','myshka-z-syrom':'Mouse with Cheese','zaichyk-iz-morkvynkoiu':'Bunny with a Carrot','tsutsenia-na-pledi':'Puppy on a Blanket','zaichyk-u-pizhami':'Bunny in Pajamas','koshenia-pid-pledom':'Kitten under a Blanket','vedmedyk-u-kovpaku':'Teddy Bear in a Nightcap','vedmedyk-iz-zirkoiu':'Teddy Bear with a Star','zaichyk-iz-kovdroiu':'Bunny with a Blanket','koshenia-na-podushtsi':'Kitten on a Cushion','khlopchyk-iz-vedmedykom':'Boy with a Teddy Bear',
   // Cozy night
   'misiats-u-kovpaku':'Moon in a Nightcap','khmarynka-v-kovpaku':'Cloud in a Nightcap','usmikhneni-zirochky':'Smiling Stars','misiats-na-khmaryntsi':'Moon on a Cloud','sonna-khmarynka':'Sleepy Cloud','try-zirochky':'Three Stars','nichnyk-iz-misiatsem':'Moon Night Light','nichnyk-zirka':'Star Night Light','likhtaryk-iz-lavandoiu':'Lantern with Lavender','mobil-nad-lizhechkom':'Crib Mobile','knyzhka-kazky-na-nich':'“Bedtime Stories” Book','dvi-podushky':'Two Pillows','synii-kartatyi-pled':'Blue Plaid Blanket'

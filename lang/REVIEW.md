@@ -85,6 +85,12 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | fitContain | Вмістити | Fit |
 | hintContain | Фото видно повністю. Обери колір для порожніх місць: | The whole photo is visible. Choose a color for the empty space: |
 | hintCover | Фото збільшене на весь фон, краї обрізано. | The photo fills the whole background; the edges are cropped. |
+| kColor | Колір каракулі | Doodle color |
+| kOrig | Оригінальний | Original |
+| ownKColor | Свій колір каракулі | Custom doodle color |
+| kContour | Білий контур | White outline |
+| kOn | Є | On |
+| kOff | Немає | Off |
 | color | Колір | Color |
 | ownColor | Свій колір | Custom color |
 | ownTextColor | Свій колір тексту | Custom text color |
@@ -253,6 +259,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | lvd | Романтичний декор | Romantic Decorations |
 | dnz | Сонні персонажі | Sleepy Characters |
 | dnd | Нічний затишок | Cozy Night |
+| kar | Каракулі | Doodles |
 | vikna | Вікна | Windows |
 
 ## 4. Backgrounds

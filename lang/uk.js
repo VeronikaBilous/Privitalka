@@ -47,6 +47,7 @@ I18N.uk={
   ownPhoto:'Своє фото',otherPhoto:'Інше фото',fitCover:'Заповнити',fitContain:'Вмістити',
   hintContain:'Фото видно повністю. Обери колір для порожніх місць:',
   hintCover:'Фото збільшене на весь фон, краї обрізано.',
+  kColor:'Колір каракулі',kOrig:'Оригінальний',ownKColor:'Свій колір каракулі',kContour:'Білий контур',kOn:'Є',kOff:'Немає',
   color:'Колір',ownColor:'Свій колір',ownTextColor:'Свій колір тексту',ownOlColor:'Свій колір контуру',
   fillsHead:'Колір і градієнт',colorCenter:'Колір у центрі',colorFirst:'Перший колір',colorEdge:'Колір по краях',colorSecond:'Другий колір',swap:'Поміняти кольори місцями',
   ft_solid:'Один колір',ft_lin:'Згори вниз',ft_diag:'Діагональ',ft_rad:'Від центру',
