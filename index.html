@@ -545,7 +545,9 @@ function tools(){$('#undo').disabled=!hist.length;$('#redo').disabled=!fut.lengt
  $('#tabs').innerHTML=TABS.map(([k,n,d])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" aria-pressed="${S.tab===k}">${ic(d)}${t(n)}</button>`).join('');
  document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt));buildLyr()}
 const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[thName(t),t.bgs]]:[];for(const o of THEMES){if(o===t||o.blank)continue;const ids=o.bgs.filter(b=>!seen.has(b));ids.forEach(b=>seen.add(b));if(ids.length)out.push([thName(o),ids])}return out};
-const elSections=()=>{const t=TH(),ord=[...t.grs,...(t.grs.includes('kar')?[]:['kar']),...Object.keys(GR).filter(g=>g!=='kar'&&!t.grs.includes(g))];return ord};
+// Порядок груп: спершу групи теми; у «З нуля» — групи теми, до якої належить вибраний фон (якщо такий є), далі Каракулі, далі решта.
+const relTheme=()=>{const t=TH();if(!t.blank)return t;const id=S.bg&&S.bg.id;return(id&&THEMES.find(o=>!o.blank&&o.bgs.includes(id)))||t};
+const elSections=()=>{const t=relTheme(),ord=[...t.grs,...(t.grs.includes('kar')?[]:['kar']),...Object.keys(GR).filter(g=>g!=='kar'&&!t.grs.includes(g))];return ord};
 const PHS=['none','arch','circle','rect'],CROP='M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2';const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
 function pane(){const p=$('#pane'),t=TH(),tt=k=>I18N[UI].ui[k]??I18N.uk.ui[k],ar=`aspect-ratio:${W}/${H}`;
  if(S.tab==='bg'){const b=S.bg;let h='';
