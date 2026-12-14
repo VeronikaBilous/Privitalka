@@ -1,10 +1,10 @@
 {
- "v": 2,
- "date": "2026-12-12",
+ "v": 3,
+ "date": "2026-12-14",
  "files": {
   "index.html": {
-   "h": "c2f5e8e6b3b08767",
-   "s": 51842
+   "h": "7dc0f5563d65f7d5",
+   "s": 54844
   },
   "manifest.webmanifest": {
    "h": "278919539d039a39",
@@ -15,12 +15,12 @@
    "s": 347
   },
   "lang/uk.js": {
-   "h": "c58d7deaee4cad40",
-   "s": 5312
+   "h": "0bcc962adb7dcc06",
+   "s": 5371
   },
   "lang/en.js": {
-   "h": "6d59379be2a49a1d",
-   "s": 7508
+   "h": "61d48e89b2d2dc88",
+   "s": 8395
   },
   "fonts/fonts.css": {
    "h": "47e5d6da552b82de",
@@ -112,6 +112,18 @@
   "s": 3172
  },
  "notes": [
+  {
+   "v": 3,
+   "date": "2026-12-14",
+   "uk": [
+    "Нова тема «На добраніч»: чотири нічні фони, сонні звірята, місяць, зірки й нічний затишок",
+    "Нова група «Каракулі»: стрілки, рамки, бульбашки й позначки, колір яких можна змінити, а білий контур вимкнути"
+   ],
+   "en": [
+    "New “Good Night” theme: four night backgrounds, sleepy animals, the moon, stars and cozy night decorations",
+    "New “Doodles” group: arrows, frames, bubbles and marks in any color you like, with an optional white outline"
+   ]
+  },
   {
    "v": 2,
    "date": "2026-12-12",
