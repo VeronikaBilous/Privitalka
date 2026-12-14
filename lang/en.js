@@ -101,6 +101,7 @@ I18N.en={
   ranok:{name:'Good Morning',desc:'Sunshine, daisies and a quiet dawn'},
   bday:{name:'Happy Birthday',desc:'Balloons, gifts and confetti'},
   love:{name:'Love',desc:'Hearts, ribbons and soft pink'},
+  dobranich:{name:'Good Night',desc:'Sleepy animals, the moon and cozy nights'},
   blank:{name:'From Scratch'}
  },
  gr:{
@@ -109,12 +110,14 @@ I18N.en={
   drd:'Party Decorations',drz:'Party Animals',drl:'Party People',
   rnd:'Cozy Morning',rnp:'Morning Characters',
   lvp:'Couples in Love',lvd:'Romantic Decorations',
+  dnz:'Sleepy Characters',dnd:'Cozy Night',
   vikna:'Windows'
  },
  bg:{
   village:'Village',night:'Christmas Carol Night',wreath:'Wreath',smar:'Emerald',rowan:'Kalyna (Viburnum)',
   linen:'Linen',rush:'Rushnyk (Embroidered Towel)',redc:'Red Canvas',gold:'Gold',
-  zyma:'Winter Wonderland',svitanok:'Winter Sunrise',khatynka:'Snowy Cottage',ranok:'Good Morning',ranokK:'Morning Room',domashnia:'Cozy Home',bday:'Happy Birthday',love:'Love'
+  zyma:'Winter Wonderland',svitanok:'Winter Sunrise',khatynka:'Snowy Cottage',ranok:'Good Morning',ranokK:'Morning Room',domashnia:'Cozy Home',bday:'Happy Birthday',love:'Love',
+  dnKy:'Rug by the Window',dnLz:'Bed with a Star Pillow',dnKr:'Armchair by the Window',dnSp:'Bedroom with Fairy Lights'
  },
  el:{
   // Drawn elements: group.index
@@ -178,7 +181,11 @@ I18N.en={
   'troianda-z-bantom':'Rose with a Bow','buket-troiand':'Rose Bouquet','konvert-iz-sertsem':'Envelope with a Heart',
   'zoloti-sertsia':'Golden Hearts','tsukerky-v-korobtsi-sertsi':'Heart-Shaped Box of Chocolates','kelykhy-z-troiandoiu':'Glasses with a Rose',
   'zamok-i-kliuchyk':'Lock and Key','kulky-sertsia':'Heart-Shaped Balloons','potsilunky':'Kisses','peliustky-troiand':'Rose Petals',
-  'strichka-sertse':'Heart-Shaped Ribbon','zolotyi-shleif-iz-sertsem':'Golden Trail with a Heart'
+  'strichka-sertse':'Heart-Shaped Ribbon','zolotyi-shleif-iz-sertsem':'Golden Trail with a Heart',
+  // Sleepy characters
+  'koshenia-v-kovpaku':'Kitten in a Nightcap','tsutsenia-z-kistochkoiu':'Puppy with a Bone','linyvets-iz-zirochkoiu':'Sloth with a Star','myshka-z-syrom':'Mouse with Cheese','zaichyk-iz-morkvynkoiu':'Bunny with a Carrot','tsutsenia-na-pledi':'Puppy on a Blanket','zaichyk-u-pizhami':'Bunny in Pajamas','koshenia-pid-pledom':'Kitten under a Blanket','vedmedyk-u-kovpaku':'Teddy Bear in a Nightcap','vedmedyk-iz-zirkoiu':'Teddy Bear with a Star','zaichyk-iz-kovdroiu':'Bunny with a Blanket','koshenia-na-podushtsi':'Kitten on a Cushion','khlopchyk-iz-vedmedykom':'Boy with a Teddy Bear',
+  // Cozy night
+  'misiats-u-kovpaku':'Moon in a Nightcap','khmarynka-v-kovpaku':'Cloud in a Nightcap','usmikhneni-zirochky':'Smiling Stars','misiats-na-khmaryntsi':'Moon on a Cloud','sonna-khmarynka':'Sleepy Cloud','try-zirochky':'Three Stars','nichnyk-iz-misiatsem':'Moon Night Light','nichnyk-zirka':'Star Night Light','likhtaryk-iz-lavandoiu':'Lantern with Lavender','mobil-nad-lizhechkom':'Crib Mobile','knyzhka-kazky-na-nich':'“Bedtime Stories” Book','dvi-podushky':'Two Pillows','synii-kartatyi-pled':'Blue Plaid Blanket'
  },
  phr:{
   ukr:['Merry Christmas!','Happy New Year!','Blessed Christmas!','Christ is born!','Peace, warmth and light','Happy Holidays to my loved ones!','May your wishes come true'],
@@ -186,6 +193,7 @@ I18N.en={
   ranok:['Good morning!','Have a great day!','Greet the day with a smile','Coffee, sunshine and you','Big hugs'],
   bday:['Happy Birthday!','Joy, love and wonder','May your dreams come true','Have a wonderful day!','Big hugs'],
   love:['I love you','You have my heart','Together forever','Happy Valentine’s Day!','Big hugs'],
+  dobranich:['Good night!','Sweet dreams','Sleep tight','Dream of the stars','Big hugs'],
   blank:['Happy New Year!','Happy Birthday!','I love you','Good morning!','Big hugs','Thank you']
  },
  start:{
@@ -193,6 +201,7 @@ I18N.en={
   zyma:['Happy New\nYear!','May your days be\nfilled with magic','Happy New Year!'],
   ranok:['Good\nmorning!','Have a great day'],
   bday:['Happy\nBirthday!','Joy, love and wonder'],
-  love:['I love\nyou','You have my heart']
+  love:['I love\nyou','You have my heart'],
+  dobranich:['Good\nnight!','Sweet dreams']
  }
 };

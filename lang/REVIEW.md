@@ -231,6 +231,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | ranok | Добрий ранок | Good Morning | Сонце, ромашки й тихий світанок | Sunshine, daisies and a quiet dawn |
 | bday | З днем народження | Happy Birthday | Кульки, подарунки й конфеті | Balloons, gifts and confetti |
 | love | Кохання | Love | Серця, стрічки й ніжний рожевий | Hearts, ribbons and soft pink |
+| dobranich | На добраніч | Good Night | Сонні звірята, місяць і нічний затишок | Sleepy animals, the moon and cozy nights |
 | blank | З нуля | From Scratch |  |  |
 
 ## 3. Element groups
@@ -250,6 +251,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | rnp | Ранкові персонажі | Morning Characters |
 | lvp | Закохані | Couples in Love |
 | lvd | Романтичний декор | Romantic Decorations |
+| dnz | Сонні персонажі | Sleepy Characters |
+| dnd | Нічний затишок | Cozy Night |
 | vikna | Вікна | Windows |
 
 ## 4. Backgrounds
@@ -272,6 +275,10 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | ranokK | Ранкова кімната | Morning Room |
 | domashnia | Домашній затишок | Cozy Home |
 | bday | З днем народження | Happy Birthday |
+| dnKy | Килим біля вікна | Rug by the Window |
+| dnLz | Ліжко із зіркою | Bed with a Star Pillow |
+| dnKr | Крісло біля вікна | Armchair by the Window |
+| dnSp | Спальня з гірляндами | Bedroom with Fairy Lights |
 | love | Кохання | Love |
 
 ## 5. Elements
@@ -428,6 +435,32 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | peliustky-troiand | Пелюстки троянд | Rose Petals |
 | strichka-sertse | Стрічка-серце | Heart-Shaped Ribbon |
 | zolotyi-shleif-iz-sertsem | Золотий шлейф із серцем | Golden Trail with a Heart |
+| koshenia-v-kovpaku | Кошеня в ковпаку | Kitten in a Nightcap |
+| tsutsenia-z-kistochkoiu | Цуценя з кісточкою | Puppy with a Bone |
+| linyvets-iz-zirochkoiu | Лінивець із зірочкою | Sloth with a Star |
+| myshka-z-syrom | Мишка з сиром | Mouse with Cheese |
+| zaichyk-iz-morkvynkoiu | Зайчик із морквинкою | Bunny with a Carrot |
+| tsutsenia-na-pledi | Цуценя на пледі | Puppy on a Blanket |
+| zaichyk-u-pizhami | Зайчик у піжамі | Bunny in Pajamas |
+| koshenia-pid-pledom | Кошеня під пледом | Kitten under a Blanket |
+| vedmedyk-u-kovpaku | Ведмедик у ковпаку | Teddy Bear in a Nightcap |
+| vedmedyk-iz-zirkoiu | Ведмедик із зіркою | Teddy Bear with a Star |
+| zaichyk-iz-kovdroiu | Зайчик із ковдрою | Bunny with a Blanket |
+| koshenia-na-podushtsi | Кошеня на подушці | Kitten on a Cushion |
+| khlopchyk-iz-vedmedykom | Хлопчик із ведмедиком | Boy with a Teddy Bear |
+| misiats-u-kovpaku | Місяць у ковпаку | Moon in a Nightcap |
+| khmarynka-v-kovpaku | Хмаринка в ковпаку | Cloud in a Nightcap |
+| usmikhneni-zirochky | Усміхнені зірочки | Smiling Stars |
+| misiats-na-khmaryntsi | Місяць на хмаринці | Moon on a Cloud |
+| sonna-khmarynka | Сонна хмаринка | Sleepy Cloud |
+| try-zirochky | Три зірочки | Three Stars |
+| nichnyk-iz-misiatsem | Нічник із місяцем | Moon Night Light |
+| nichnyk-zirka | Нічник-зірка | Star Night Light |
+| likhtaryk-iz-lavandoiu | Ліхтарик із лавандою | Lantern with Lavender |
+| mobil-nad-lizhechkom | Мобіль над ліжечком | Crib Mobile |
+| knyzhka-kazky-na-nich | Книжка «Казки на ніч» | “Bedtime Stories” Book |
+| dvi-podushky | Дві подушки | Two Pillows |
+| synii-kartatyi-pled | Синій картатий плед | Blue Plaid Blanket |
 | vikno-z-firankamy | Вікно з фіранками | Window with Curtains |
 | vikno | Вікно | Window |
 
@@ -462,6 +495,11 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | love | Разом назавжди | Together forever |
 | love | З Днем закоханих! | Happy Valentine’s Day! |
 | love | Обіймаю міцно | Big hugs |
+| dobranich | Добраніч! | Good night! |
+| dobranich | Солодких снів | Sweet dreams |
+| dobranich | Спокійної ночі | Sleep tight |
+| dobranich | Хай тобі насняться зорі | Dream of the stars |
+| dobranich | Обіймаю міцно | Big hugs |
 | blank | З Новим роком! | Happy New Year! |
 | blank | З днем народження! | Happy Birthday! |
 | blank | Кохаю тебе | I love you |
@@ -484,6 +522,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | bday | Щастя, любові й дива | Joy, love and wonder |
 | love | Кохаю ⏎ тебе | I love ⏎ you |
 | love | Ти моє серце | You have my heart |
+| dobranich | Добраніч! | Good ⏎ night! |
+| dobranich | Солодких снів | Sweet dreams |
 
 ## 8. App names
 
