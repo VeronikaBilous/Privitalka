@@ -1,10 +1,10 @@
 {
- "v": 4,
- "date": "2026-12-14",
+ "v": 5,
+ "date": "2026-12-15",
  "files": {
   "index.html": {
-   "h": "4c66197d243c10a2",
-   "s": 55309
+   "h": "273e2697e351c74f",
+   "s": 56144
   },
   "manifest.webmanifest": {
    "h": "278919539d039a39",
@@ -15,12 +15,12 @@
    "s": 347
   },
   "lang/uk.js": {
-   "h": "59a2f6b415851465",
-   "s": 5479
+   "h": "fb018e8c0b93403e",
+   "s": 5496
   },
   "lang/en.js": {
-   "h": "86c10c55f0d25dad",
-   "s": 8490
+   "h": "2d2a15240f6bde3b",
+   "s": 8742
   },
   "fonts/fonts.css": {
    "h": "47e5d6da552b82de",
@@ -112,6 +112,16 @@
   "s": 3172
  },
  "notes": [
+  {
+   "v": 5,
+   "date": "2026-12-15",
+   "uk": [
+    "Нова група «Емодзі»: 20 котиків, колір яких можна змінити, а білий контур вимкнути"
+   ],
+   "en": [
+    "New “Emoji” group: 20 cats whose color you can change and whose white outline you can turn off"
+   ]
+  },
   {
    "v": 4,
    "date": "2026-12-14",
