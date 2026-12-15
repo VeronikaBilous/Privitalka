@@ -49,7 +49,7 @@ I18N.en={
   ownPhoto:'Your Photo',otherPhoto:'Another Photo',fitCover:'Fill',fitContain:'Fit',
   hintContain:'The whole photo is visible. Choose a color for the empty space:',
   hintCover:'The photo fills the whole background; the edges are cropped.',
-  kColor:'Doodle color',kOrig:'Original',ownKColor:'Custom doodle color',kContour:'White outline',kOn:'On',kOff:'Off',
+  kColor:'Doodle color',kOrig:'Original',ownKColor:'Custom doodle color',kContour:'White outline',eColor:'Emoji color',ownEColor:'Custom emoji color',kOn:'On',kOff:'Off',
   color:'Color',ownColor:'Custom color',ownTextColor:'Custom text color',ownOlColor:'Custom outline color',
   fillsHead:'Color & Gradient',colorCenter:'Center color',colorFirst:'First color',colorEdge:'Edge color',colorSecond:'Second color',swap:'Swap colors',
   ft_solid:'Solid',ft_lin:'Top to bottom',ft_diag:'Diagonal',ft_rad:'From center',
@@ -116,7 +116,7 @@ I18N.en={
   rnd:'Cozy Morning',rnp:'Morning Characters',
   lvp:'Couples in Love',lvd:'Romantic Decorations',
   dnz:'Sleepy Characters',dnd:'Cozy Night',
-  kar:'Doodles',
+  kar:'Doodles',emo:'Emoji',
   vikna:'Windows'
  },
  bg:{
@@ -189,6 +189,7 @@ I18N.en={
   'zamok-i-kliuchyk':'Lock and Key','kulky-sertsia':'Heart-Shaped Balloons','potsilunky':'Kisses','peliustky-troiand':'Rose Petals',
   'strichka-sertse':'Heart-Shaped Ribbon','zolotyi-shleif-iz-sertsem':'Golden Trail with a Heart',
   // Doodles
+  'usmikhnenyi':'Smiling','rehoche':'Laughing','pidmorhuie':'Winking','zakokhanyi':'In Love','yanholiatko':'Little Angel','krutyi-v-okuliarakh':'Cool in Sunglasses','zdyvovanyi':'Surprised','pokazuie-yazyk':'Tongue Out','zakotyv-ochi':'Eye Roll','sumnyi-zi-slozoiu':'Sad with a Tear','serdytyi':'Angry','naliakanyi':'Scared','sonnyi':'Sleepy','soromiazlyvyi':'Shy','sviatkovyi':'Party Cat','lapa-na-oblychchi':'Facepalm','khytryi':'Sly','z-serdechkom':'With a Heart','khykhykaie':'Giggling','rozchulenyi':'Pleading',
   'strilka-duha':'Curved Arrow','strilka-punktyr':'Dashed Arrow','strilka-vnyz':'Down Arrow','strilka-z-peteleiu':'Loop Arrow','strilka-iz-serdechkom':'Heart Arrow','konturna-strilka':'Outline Arrow','podviina-strilka':'Double Chevron','pidkreslennia':'Underline','oval-vydilennia':'Highlight Oval','ramka-vydilennia':'Highlight Box','punktyrna-ramka':'Dashed Frame','bulbashka-repliky':'Speech Bubble','bulbashka-dumky':'Thought Bubble','vybukh':'Burst','promintsi':'Emphasis Lines','iskorky':'Sparkles','serdechko-z-promintsiamy':'Heart with Rays','zirka-kontur':'Star','halochka':'Check Mark','khrestyk':'Cross','znak-okluku':'Exclamation Mark','znak-pytannia':'Question Mark','pytannia-i-oklyk':'Question and Exclamation','try-krapky':'Ellipsis',
  // Sleepy characters
   'koshenia-v-kovpaku':'Kitten in a Nightcap','tsutsenia-z-kistochkoiu':'Puppy with a Bone','linyvets-iz-zirochkoiu':'Sloth with a Star','myshka-z-syrom':'Mouse with Cheese','zaichyk-iz-morkvynkoiu':'Bunny with a Carrot','tsutsenia-na-pledi':'Puppy on a Blanket','zaichyk-u-pizhami':'Bunny in Pajamas','koshenia-pid-pledom':'Kitten under a Blanket','vedmedyk-u-kovpaku':'Teddy Bear in a Nightcap','vedmedyk-iz-zirkoiu':'Teddy Bear with a Star','zaichyk-iz-kovdroiu':'Bunny with a Blanket','koshenia-na-podushtsi':'Kitten on a Cushion','khlopchyk-iz-vedmedykom':'Boy with a Teddy Bear',

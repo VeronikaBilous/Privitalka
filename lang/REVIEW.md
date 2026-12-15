@@ -89,6 +89,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | kOrig | Оригінальний | Original |
 | ownKColor | Свій колір каракулі | Custom doodle color |
 | kContour | Білий контур | White outline |
+| eColor | Колір емодзі | Emoji color |
+| ownEColor | Свій колір емодзі | Custom emoji color |
 | kOn | Є | On |
 | kOff | Немає | Off |
 | color | Колір | Color |
@@ -262,6 +264,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | lvd | Романтичний декор | Romantic Decorations |
 | dnz | Сонні персонажі | Sleepy Characters |
 | dnd | Нічний затишок | Cozy Night |
+| emo | Емодзі | Emoji |
 | kar | Каракулі | Doodles |
 | vikna | Вікна | Windows |
 
