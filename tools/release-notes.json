@@ -1,12 +1,4 @@
 {
- "uk": [
-  "Почни листівку з власного фото! У вкладці «Фото» тепер окремо «Фото як фон» і «Додати фото», зручніше керування вибраним фото та нові форми: «Серце» і «Зірка».",
-  "Довгий напис сам переноситься на новий рядок, а повзунок «Ширина блоку» змінює його ширину. Літери на дузі більше не налазять одна на одну. Також зручніше додавати написи й вирівнювати все на листівці, а «Готово» показує, що листівка готується. Кнопки на телефоні більші, а написи й позначки контрастніші.",
-  "Новий шрифт: український Arsenal замість Manrope. Написи у твоїй чернетці перейдуть на нього самі."
- ],
- "en": [
-  "Start a card with your own photo! The Photo tab now has separate “Photo as background” and “Add photo” buttons, handier controls for the selected photo, and two new shapes: Heart and Star.",
-  "Long text now wraps by itself, and the “Block width” slider sets how wide it is. Letters on an arc no longer run into each other. It is also easier to add text and align things on the card, and “Done” shows that your card is being prepared. Buttons are bigger on phones, and labels and markers have better contrast.",
-  "New font: the Ukrainian typeface Arsenal replaces Manrope. Text in your draft switches to it automatically."
- ]
+ "uk": [],
+ "en": []
 }
