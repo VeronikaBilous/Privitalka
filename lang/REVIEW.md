@@ -20,6 +20,9 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | blankTile | Чисте полотно | Blank Canvas |
 | blankName | З нуля | From Scratch |
 | blankDesc | Фони й кольори, елементи з усіх тем, текст і твоє фото | Backgrounds and colours, elements from every theme, text and your photo |
+| photoTile | Обрати фото | Choose a photo |
+| photoName | З власного фото | Start with a photo |
+| photoDesc | Твоє фото стане фоном листівки | Your photo becomes the card background |
 | instSum | Як додати Привіталку на екран і працювати без інтернету | How to add Pryvitalka to your home screen and use it offline |
 | instSumApp | Як працювати без інтернету | How to use it offline |
 | instBtn | Встановити Привіталку | Install Pryvitalka |
@@ -140,7 +143,13 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | waveH | Висота хвилі | Wave height |
 | waves | Хвиль | Waves |
 | moreText | + Ще один напис | + Add another text |
-| pickPhoto | Обрати фото з галереї | Choose a photo from your device |
+| phAsBg | Фото як фон | Photo as background |
+| phAsBgD | на всю листівку | covers the whole card |
+| addPhotoD | окремим шаром | as a separate layer |
+| phSel | Вибране фото | Selected photo |
+| phBgHead | Фото на фоні | Background photo |
+| cropPh | Кадрувати фото | Crop photo |
+| phTap | Щоб змінити додане фото, торкнися його на листівці. | To edit a photo you added, tap it on the card. |
 | photoPriv | Фото лишається на твоєму пристрої й нікуди не надсилається. | Your photo stays on your device and is never uploaded. |
 | shape | Форма | Shape |
 | frame | Рамка | Frame |
