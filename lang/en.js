@@ -64,6 +64,7 @@ I18N.en={
   sh_none:'Original',sh_arch:'Arch',sh_circle:'Circle',sh_rect:'Portrait',
   net:'No internet. Themes you have already opened on this device still work. Pictures with a cloud will load when you are back online.',
   offTile:'This picture isn’t saved on your device yet. Connect to the internet and it will load.',
+  expBusy:'Preparing your card…',expErr:'Something stopped the card from being created. Your work is still here, so try again.',expNet:'Some pictures didn’t load. Check your connection and try again. Your work is still here.',expRetry:'Try again',
   fileErr:'Couldn’t create the file',saved:'Card saved',rate:'Wait a second and try again',
   shareFail:'Couldn’t open the share menu. Save the card and send it as a file.',
   frameNo:'This button can’t save the file here',

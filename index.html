@@ -142,6 +142,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .ib{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center}
 .ib:hover{background:var(--sf)}.ib:disabled{opacity:.3;cursor:default;background:none}
 .pri{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:44px;font-weight:800;margin-left:6px}
+.pri[aria-busy=true]{position:relative;color:transparent!important}.pri[aria-busy=true]::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;box-sizing:border-box;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:prs .8s linear infinite}@keyframes prs{to{transform:rotate(1turn)}}
 .stage{background:var(--sf);position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cm{position:fixed;z-index:20;width:max-content;min-width:230px;max-width:min(290px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px -14px rgba(0,0,0,.5);padding:6px;overscroll-behavior:contain}
 .cm[hidden]{display:none}
@@ -470,15 +471,15 @@ const S={fmt:'story',th:0,bg:{id:'village'},layers:[],sel:-1,tab:'el',dirty:fals
 const IM={};let imT=0;
 function im(src){let o=IM[src];if(!o){o=IM[src]=new Image();o.decoding='async';o.onload=()=>{clearTimeout(imT);imT=setTimeout(()=>{draw();if(!$('#home').hidden)homePv()},40)};o.src=src}return o.complete&&o.naturalWidth?o:null}
 const VS={},VP={};
-function vload(src){if(VS[src])return VS[src];if(!VP[src])VP[src]=fetch(src).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{const x=new DOMParser().parseFromString(tx,'image/svg+xml'),vb=(x.documentElement.getAttribute('viewBox')||'0 0 1 1').split(/[\s,]+/).map(Number),A=(e,k)=>{const v=e.getAttribute(k);return v==null?null:v.toLowerCase()==='white'?'#FFFFFF':v};
+const VA={};function vload(src){if(VS[src])return VS[src];if(!VP[src])VP[src]=fetch(src,{signal:(VA[src]=new AbortController()).signal}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{const x=new DOMParser().parseFromString(tx,'image/svg+xml'),vb=(x.documentElement.getAttribute('viewBox')||'0 0 1 1').split(/[\s,]+/).map(Number),A=(e,k)=>{const v=e.getAttribute(k);return v==null?null:v.toLowerCase()==='white'?'#FFFFFF':v};
   VS[src]={vb,it:[...x.querySelectorAll('path,circle')].map(e=>{const c=e.tagName==='circle',r=+e.getAttribute('r'),cx=+e.getAttribute('cx'),cy=+e.getAttribute('cy');return{d:c?`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`:e.getAttribute('d'),f:A(e,'fill')??'#000',s:A(e,'stroke'),w:+(e.getAttribute('stroke-width')||0),cap:e.getAttribute('stroke-linecap')||'butt',join:e.getAttribute('stroke-linejoin')||'miter',dash:(e.getAttribute('stroke-dasharray')||'').split(/[\s,]+/).filter(Boolean).map(Number),wc:e.classList.contains('wc'),fr:e.getAttribute('fill-rule')==='evenodd'?'evenodd':'nonzero'}})};clearTimeout(imT);imT=setTimeout(()=>{draw();if(S.sel>=0&&!$('#lyr').hidden)buildLyr()},40)}).catch(()=>{delete VP[src]});return null}
 // Відтінок від кольору користувача: темніший, а для дуже темного кольору — світліший, щоб риси обличчя було видно.
 const vdark=(h,k)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,lt=(r*299+g*587+b*114)/1000<70,f=v=>Math.round(lt?v+(255-v)*k:v*(1-k)).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)};
 const vcol=(d,L)=>c=>{if(!c)return c;const C=c.toUpperCase();if(C===d.mc)return L.ec||d.mc;if(L.ec&&d.dv&&d.dv[C]!=null)return vdark(L.ec,d.dv[C]);return c};
 function vpaint(c,V,d,L){const rc=vcol(d,L);c.scale(d.w/V.vb[2],d.h/V.vb[3]);c.translate(-V.vb[0],-V.vb[1]);for(const p of V.it){if(L.nw&&p.wc)continue;const P=p2(p.d);if(p.f&&p.f!=='none'){c.fillStyle=rc(p.f);c.fill(P,p.fr)}if(p.s&&p.s!=='none'&&p.w>0){c.strokeStyle=rc(p.s);c.lineWidth=p.w;c.lineCap=p.cap;c.lineJoin=p.join;c.setLineDash(p.dash);c.stroke(P);c.setLineDash([])}}}
 const vsvg=(d,L)=>{const V=VS[d.src];if(!V)return`<img src="${d.src}" alt="">`;const rc=vcol(d,L);return`<svg viewBox="${V.vb.join(' ')}" aria-hidden="true">${V.it.filter(p=>!(L.nw&&p.wc)).map(p=>`<path d="${p.d}" fill="${rc(p.f)||'none'}" fill-rule="${p.fr}" stroke="${rc(p.s)||'none'}" stroke-width="${p.w}" stroke-linecap="${p.cap}" stroke-linejoin="${p.join}"${p.dash.length?` stroke-dasharray="${p.dash.join(' ')}"`:''}/>`).join('')}</svg>`};
-const imReady=src=>{if(/\.svg$/.test(src)){vload(src);return VP[src]?VP[src].catch(()=>{}):Promise.resolve()}im(src);const o=IM[src];return o.complete?Promise.resolve():new Promise(r=>{o.addEventListener('load',r,{once:true});o.addEventListener('error',r,{once:true})})};
-const srcsOf=sc=>[...(sc.bg.id&&BG[sc.bg.id].src?[bgSrc(BG[sc.bg.id])]:[]),...sc.layers.filter(l=>l.t==='el'&&elOf(l).src).map(l=>elOf(l).src)];
+const imReady=src=>{if(/\.svg$/.test(src)){vload(src);return VP[src]?VP[src].catch(()=>{}):Promise.resolve()}if(IM[src]&&IM[src].complete&&!IM[src].naturalWidth)delete IM[src];im(src);const o=IM[src];return o.complete?Promise.resolve():new Promise(r=>{o.addEventListener('load',r,{once:true});o.addEventListener('error',r,{once:true})})};
+const srcsOf=sc=>[...(sc.bg.id&&BG[sc.bg.id].src?[bgSrc(BG[sc.bg.id])]:[]),...sc.layers.filter(l=>l.t==='el'&&!l.hd&&elOf(l).src).map(l=>elOf(l).src)];
 let hist=[],fut=[],fileTo='layer',ext='png',EX=null;
 const cv=$('#cv');
 const mc=document.createElement('canvas').getContext('2d');
@@ -592,7 +593,7 @@ function avgCol(img){try{const n=24,c=document.createElement('canvas');c.width=c
 function startBlank(){S.th=THEMES.findIndex(t=>t.blank);S.bg={fill:{t:'solid',a:'#F6EFE3',b:'#F6EFE3'}};S.layers=[];S.sel=-1;S.tab='bg';hist=[];fut=[];show(true);track('tema-z-nulia','Тема: з нуля')}
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));schedSave();if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
 function addText(t){const th=TH();change(()=>{const ph=th.blank&&S.bg.img,L=T(t,'Unbounded',ph?'#FFFFFF':th.tx,W*.07,W/2,H/2);if(ph)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(2600,m.length*45))}
+let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
 const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const isTouch=()=>matchMedia('(pointer:coarse)').matches;
@@ -611,7 +612,21 @@ async function shareFile(b,name){try{const f=new File([b],name,{type:b.type});if
 function dlLink(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
 const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const kb=b=>b?(b.size>1048576?(b.size/1048576).toFixed(1).replace('.',t('dec'))+'\u00a0'+t('mb'):Math.round(b.size/1024)+'\u00a0'+t('kb')):'';
-async function openExport(){S.sel=-1;tools();pane();draw();await Promise.all(srcsOf(S).map(imReady));const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);const[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png){toast(t('fileErr'));return}EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false;track('hotovo','Відкрито «Листівка готова»')}
+// «Готово»: кнопка одразу показує, що листівка готується, а повторні натискання не запускають другий експорт.
+// Якщо картинка не завантажилася за EXP_MAX або файл не створився, з’являється вікно з кнопкою «Спробувати ще раз».
+const EXP_MAX=30000;let expOn=false,expT=0;
+const expMsg=()=>toast(t('expBusy'),60000),expSig=()=>JSON.stringify(pack().d),expOk=u=>/\.svg$/.test(u)?!!VS[u]:!!(IM[u]&&IM[u].complete&&IM[u].naturalWidth);
+const painted=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,200)});
+function expBusy(on){expOn=on;clearTimeout(expT);const b=$('.tb [data-act=done]');if(on){b.setAttribute('aria-busy','true');expT=setTimeout(expMsg,500)}else{b.removeAttribute('aria-busy');if($('#toast').textContent===t('expBusy'))$('#toast').classList.remove('show')}}
+async function openExport(){if(expOn)return expMsg();expBusy(true);let err='';
+ try{await painted();S.sel=-1;tools();pane();draw();let png,jpg;
+  // Якщо листівку змінили, поки вона готувалася, малюємо її ще раз, щоб файл збігався з редактором.
+  for(let k=0;k<3;k++){const sig=expSig(),src=srcsOf(S);let tm;await Promise.race([Promise.all(src.map(imReady)),new Promise(r=>{tm=setTimeout(r,EXP_MAX)})]);clearTimeout(tm);
+   if($('#ed').hidden)return;const no=src.filter(u=>!expOk(u));if(no.length){no.forEach(u=>{if(VA[u])VA[u].abort();if(IM[u])IM[u].src='';delete IM[u];delete VP[u]});err='expNet';throw 0}
+   const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),S,false);[png,jpg]=await Promise.all([blobOf(c,'image/png'),blobOf(c,'image/jpeg',.92)]);if(!png||!jpg)throw 0;
+   if($('#ed').hidden)return;if(expSig()===sig)break}
+  EX={png,jpg};$('#pv').src=URL.createObjectURL(png);$('#szp').textContent=kb(png);$('#szj').textContent=kb(jpg);setSaveUI();$('#sheet').hidden=false;track('hotovo','Відкрито «Листівка готова»')
+ }catch(e){if(!$('#ed').hidden)ask(t('fileErr'),t(err||'expErr'),t('expRetry'),openExport)}finally{expBusy(false)}}
 const fileDate=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 async function save(share){track((share?'nadislaty-':'zberehty-')+ext,(share?'Надіслати ':'Зберегти ')+ext.toUpperCase());const b=EX&&EX[ext];if(!b)return;const TOUCH=isTouch(),name=`pryvitalka-${fileDate()}.${ext}`,hint=$('#shHint');
  const dl=share?null:await dlP;
