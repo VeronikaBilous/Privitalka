@@ -54,7 +54,7 @@ I18N.uk={
   ft_solid:'Один колір',ft_lin:'Згори вниз',ft_diag:'Діагональ',ft_rad:'Від центру',
   fill_white:'Біла',fill_cream:'Кремова',fill_kalyna:'Калина',fill_wsky:'Зимове небо',fill_snow:'Сніг',fill_night:'Ніч',fill_dawn:'Світанок',fill_mint:'М’ята',fill_lavender:'Лаванда',fill_party:'Свято',fill_love:'Кохання',fill_gold:'Золото',
   addText:'Додати напис',orPhrase:'Або почни з готового побажання:',greetLang:'Мова побажань',
-  textLbl:'Напис',font:'Шрифт',size:'Розмір',al_left:'Ліворуч',al_center:'Центр',al_right:'Праворуч',
+  textLbl:'Напис',font:'Шрифт',size:'Розмір',blockW:'Ширина блоку',al_left:'Ліворуч',al_center:'Центр',al_right:'Праворуч',
   outline:'Контур',olColor:'Колір контуру',auto:'Авто',thick:'Товщина',
   lineShape:'Форма рядка',cv_line:'Пряма',cv_arc:'Дуга',cv_wave:'Хвиля',bend:'Вигин',waveH:'Висота хвилі',waves:'Хвиль',
   moreText:'+ Ще один напис',

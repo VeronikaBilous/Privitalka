@@ -296,6 +296,14 @@ These were settled in a question-by-question interview with the owner. Each deci
   - The star has exactly seven points: `STAR` holds 14 vertices (inner radius 0.64), stretched to fill the box, so the selection frame and alignment fit it. The frame of both shapes has round joins, so the points do not turn into long spikes.
   - The menu's shape row wraps to 3 + 3 (`.cm .rw.r-shp`). A new shape needs: `PHS`, `PHA`, `phPath()` and `sh_<id>` in both dictionaries.
   - An app version without these shapes would draw such a photo as a rectangle; nothing is lost.
+- **Automatic text wrapping (U02, 18 Dec, owner's spec; the control approved before building).** Local only until the owner approves a release.
+  - **Control:** the «Ширина блоку» / "Block width" slider with an «Авто» chip, under «Розмір» in the Текст tab. There is no side handle on the card on purpose: on a phone it would sit too close to the corner handle of a one-line text.
+  - **Fields:** `L.bw` is the block width in card px; `L.aw` is Auto, which wraps at `WRAP` = 90% of the card width. A layer with neither (old drafts, theme starter texts) never wraps, so it looks and exports exactly as before. New texts get `aw:true`. An old text starts wrapping only when the user moves the slider or taps «Авто».
+  - **One calculation:** `tdim()` returns the lines, width and height for drawing, selection, hit testing and export. `wrapText()` breaks at spaces and keeps manual line breaks; a word wider than the block is split by whole characters (`glyphs()`, so emoji stay whole), with no hyphen. It measures at a fixed 100 px, so the breaks do not jump while the text is scaled.
+  - The font size is never changed by wrapping. The «Розмір» slider keeps `bw`; the corner handle, a pinch and «Скинути розмір» scale `bw` with the font. `setBw()` keeps the left edge, centre or right edge in place, following the alignment.
+  - «Дуга» and «Хвиля» are unchanged: `wrapLim()` returns 0, the slider is hidden, and the width comes back with «Пряма».
+  - The undo snapshot for range sliders is now also taken on `pointerdown`, because Safari does not always focus a slider.
+  - New string: `blockW`.
 - **Batched releases (12 Dec, owner's rule).** Each improvement is built, tested and committed locally on its own, but users get one combined update. Release notes accumulate in `tools/release-notes.json`; `node tools/release.js` (which raises the version number) runs only right before the final publish. No push to `main` until the owner approves the publish. Until then `release.js --check` reports a mismatch, which is expected.
 
 ---
@@ -352,7 +360,7 @@ The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `l
 - `bg` is `{id}` (a key of `BG`), `{fill:{t,a,b}}` for a colour or gradient, or `{img, fit:'cover'|'contain', pad, auto}` for the user's photo. `pad` is the gap colour; `auto` is the photo's average colour.
 - `layers` hold three layer types. Every layer also has a unique `id`, an optional `hd` (hidden; see the Layers panel) and `lk` (locked).
   - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
-  - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.
+  - `{t:'tx', text, f, col, s, x, y, r, al, ol, bw, aw}` is text; `s` is the font size, `bw` / `aw` the block width (see «Automatic text wrapping») and `ol` turns on the auto-contrast outline.
   - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx, cr}` is a photo (`cr`: optional crop, see «Photo crop and frame colour»); `sh` is `none` (whole, the default), `arch`, `circle`, `rect` (4:5), `heart` or `star` (seven points). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
 - `x` and `y` are the centre and `r` is rotation in radians.
 

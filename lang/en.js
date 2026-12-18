@@ -56,7 +56,7 @@ I18N.en={
   ft_solid:'Solid',ft_lin:'Top to bottom',ft_diag:'Diagonal',ft_rad:'From center',
   fill_white:'White',fill_cream:'Cream',fill_kalyna:'Kalyna (Viburnum)',fill_wsky:'Winter Sky',fill_snow:'Snow',fill_night:'Night',fill_dawn:'Dawn',fill_mint:'Mint',fill_lavender:'Lavender',fill_party:'Party',fill_love:'Love',fill_gold:'Gold',
   addText:'Add text',orPhrase:'Or choose a greeting',greetLang:'Greeting language',
-  textLbl:'Text',font:'Font',size:'Size',al_left:'Left',al_center:'Center',al_right:'Right',
+  textLbl:'Text',font:'Font',size:'Size',blockW:'Block width',al_left:'Left',al_center:'Center',al_right:'Right',
   outline:'Outline',olColor:'Outline color',auto:'Auto',thick:'Thickness',
   lineShape:'Text shape',cv_line:'Straight',cv_arc:'Arc',cv_wave:'Wave',bend:'Bend',waveH:'Wave height',waves:'Waves',
   moreText:'+ Add another text',

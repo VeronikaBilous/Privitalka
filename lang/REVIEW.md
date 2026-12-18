@@ -128,6 +128,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | textLbl | Напис | Text |
 | font | Шрифт | Font |
 | size | Розмір | Size |
+| blockW | Ширина блоку | Block width |
 | al_left | Ліворуч | Left |
 | al_center | Центр | Center |
 | al_right | Праворуч | Right |
