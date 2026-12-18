@@ -1,4 +1,10 @@
 {
- "uk": [],
- "en": []
+ "uk": [
+  "Кнопка «Ще один напис» тепер одразу під полем тексту.",
+  "У меню елемента зрозуміліші назви: «Скинути поворот» і «Вирівнювання на листівці», а кнопки вирівнювання отримали іконки."
+ ],
+ "en": [
+  "“Add another text” is now right below the text field.",
+  "Clearer names in the element menu: “Reset rotation” and “Align on card”, and the alignment buttons now have icons."
+ ]
 }

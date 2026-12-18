@@ -139,7 +139,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | bend | Вигин | Bend |
 | waveH | Висота хвилі | Wave height |
 | waves | Хвиль | Waves |
-| moreText | + Ще один напис | + Add more text |
+| moreText | + Ще один напис | + Add another text |
 | pickPhoto | Обрати фото з галереї | Choose a photo from your device |
 | photoPriv | Фото лишається на твоєму пристрої й нікуди не надсилається. | Your photo stays on your device and is never uploaded. |
 | shape | Форма | Shape |
@@ -182,12 +182,12 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | copyIt | Копіювати | Copy |
 | dup | Дублювати | Duplicate |
 | rot90 | Повернути на 90° | Rotate 90° |
-| rot0 | Вирівняти | Straighten |
+| rot0 | Скинути поворот | Reset rotation |
 | flipH | Віддзеркалити | Flip horizontally |
 | flipV | Віддзеркалити згори вниз | Flip vertically |
 | front | На передній план | Bring to front |
 | backward | На задній план | Send to back |
-| ctrHead | По центру листівки | Center on card |
+| ctrHead | Вирівнювання на листівці | Align on card |
 | ctr_h | По ширині | Horizontal |
 | ctr_v | По висоті | Vertical |
 | ctr_c | У центр | Both |
