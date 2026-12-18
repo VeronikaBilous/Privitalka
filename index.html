@@ -396,7 +396,7 @@ const qy=(t,a,b,e)=>(1-t)*(1-t)*a+2*t*(1-t)*b+t*t*e;
 function hills(c,W,H,houses){const a=H-W*.26,b=H-W*.32,e=H-W*.22,u=W/1080;c.fillStyle='#C9D4EA';c.beginPath();c.moveTo(0,a);c.quadraticCurveTo(W/2,b,W,e);c.lineTo(W,H);c.lineTo(0,H);c.fill();if(houses)[.12,.27,.36,.58,.7,.86].forEach((t,i)=>{const x=t*W,y=qy(t,a,b,e)+6*u,s=(i%2?46:60)*u;c.fillStyle='#16244A';c.fillRect(x-s/2,y-s*.7,s,s*.7);c.beginPath();c.moveTo(x-s*.65,y-s*.65);c.lineTo(x,y-s*1.2);c.lineTo(x+s*.65,y-s*.65);c.fill();c.fillStyle=N.y;c.fillRect(x-s*.18,y-s*.48,s*.22,s*.2)});c.fillStyle=N.c;c.beginPath();c.moveTo(0,H-W*.13);c.quadraticCurveTo(W*.4,H-W*.19,W,H-W*.1);c.lineTo(W,H);c.lineTo(0,H);c.fill()}
 function gold(c,W,H){c.fillStyle='#E9B949';c.fillRect(0,0,W,H);const r=rng(7),u=W/1080;c.fillStyle='rgba(255,250,235,.85)';for(let i=0;i<22;i++){c.save();c.translate(r()*W,r()*H);const k=(.6+r()*1.6)*u*2;c.scale(k,k);c.fill(p2(SP));c.restore()}}
 
-const T=(text,f,col,s,x,y)=>({t:'tx',text,f,col,s,x,y,r:0,al:'center',ol:false});
+const T=(text,f,col,s,x,y)=>({t:'tx',text,f,col,s,x,y,r:0,al:'center',ol:false,aw:true});
 const E=(g,i,x,y,s)=>({t:'el',g,i,x,y,s,r:0,fx:false});
 // Елементи: намальовані кодом (shapes) або картинки CitsyArt (src). Групи впорядковані за темами.
 const pic=(dir,a)=>a.map(([f,n,w,h])=>({n,w,h,src:`assets/el/${dir}/${f}.webp`}));
@@ -488,8 +488,8 @@ let hist=[],fut=[],fileTo='layer',ext='png',EX=null;
 const cv=$('#cv');
 const mc=document.createElement('canvas').getContext('2d');
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
-// Перенесення рядків. L.bw — задана ширина блоку (px листівки), L.aw — «Авто»: межа WRAP ширини листівки. Немає жодного — напис зі
-// старої листівки чи шаблону, він не переноситься. На «Дузі» й «Хвилі» перенесення вимкнене.
+// Перенесення рядків. L.bw — задана ширина блоку (px листівки), L.aw — «Авто»: межа WRAP ширини листівки. Немає жодного — напис із
+// чернетки, створеної раніше, він не переноситься. На «Дузі» й «Хвилі» перенесення вимкнене.
 const WRAP=.9,wrapLim=L=>L.cv?0:L.bw||(L.aw?W*WRAP:0);
 const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter('uk',{granularity:'grapheme'}):null,glyphs=s=>SEG?[...SEG.segment(s)].map(x=>x.segment):s.match(/\P{M}\p{M}*/gu)||[...s];
 // Ширини міряються при сталих 100 px, тому переноси не стрибають, коли напис масштабують разом із блоком.
@@ -618,7 +618,7 @@ function openBlank(bg,tab){S.th=THEMES.findIndex(t=>t.blank);S.bg=bg;S.layers=[]
 function startBlank(){openBlank({fill:{t:'solid',a:'#F6EFE3',b:'#F6EFE3'}},'bg');track('tema-z-nulia','Тема: з нуля')}
 // «З власного фото»: спершу вибір фото. Поточна чернетка замінюється лише після того, як фото відкрилося й користувач підтвердив нову листівку.
 function setFmt(f){if(f===S.fmt)return;const oH=H;S.fmt=f;H=FH[f];S.layers.forEach(l=>{l.y*=H/oH});hist=[];fut=[];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===f));schedSave();if($('#ed').hidden)homePv();else{tools();pane();fit(true)}}
-function addText(t){const th=TH();change(()=>{const ph=th.blank&&S.bg.img,L=T(t,'Unbounded',ph?'#FFFFFF':th.tx,W*.07,W/2,H/2);if(ph)L.ol=true;L.aw=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
+function addText(t){const th=TH();change(()=>{const ph=th.blank&&S.bg.img,L=T(t,'Unbounded',ph?'#FFFFFF':th.tx,W*.07,W/2,H/2);if(ph)L.ol=true;S.layers.push(L);S.sel=S.layers.length-1;S.tab='tx'})}
 let toastT;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||Math.max(2600,m.length*45))}
 let dlP=Promise.resolve(null);try{const pr=window.claude&&window.claude.use&&window.claude.use('downloads');if(pr)dlP=Promise.resolve(pr).catch(()=>null)}catch(e){}
 const SITE='https://veronikabilous.github.io/Privitalka/',inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
@@ -819,7 +819,7 @@ $('#cm').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!
 $('#cm').addEventListener('keydown',e=>{const it=[...$('#cm').querySelectorAll('button:not(:disabled)')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(k+(e.key==='ArrowDown'?1:-1)+it.length)%it.length]?.focus()}else if(e.key==='Escape'){e.stopPropagation();closeCm()}});
 function cmAct(a,v){const i=S.sel,L=S.layers[i];
  if(a==='paste'){if(!clip)return;return change(()=>{const n={...clip,lk:false};if(cmPt){n.x=cmPt.x;n.y=cmPt.y}else{n.x+=W*.04;n.y+=W*.04}S.layers.push(n);S.sel=S.layers.length-1;cmPt=null})}
- if(a==='addtx')return change(()=>{S.layers.push({...T(yourG(),'Unbounded',TH().tx,W*.07,cmPt?cmPt.x:W/2,cmPt?cmPt.y:H/2),aw:true});S.sel=S.layers.length-1;S.tab='tx'});
+ if(a==='addtx')return change(()=>{S.layers.push(T(yourG(),'Unbounded',TH().tx,W*.07,cmPt?cmPt.x:W/2,cmPt?cmPt.y:H/2));S.sel=S.layers.length-1;S.tab='tx'});
  if(a==='addph'){fileTo='layer';return $('#file').click()}
  if(a==='bg'){S.tab='bg';S.sel=-1;tools();pane();draw();return}
  if(!L)return;
