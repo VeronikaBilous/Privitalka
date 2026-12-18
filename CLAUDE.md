@@ -291,6 +291,11 @@ These were settled in a question-by-question interview with the owner. Each deci
   - A background picked from the Фото tab stays in that tab and deselects the layer, so its controls are visible; picked from the Фон tab it works as before. The Фон tile and both context menus are unchanged.
   - New strings: `photoTile, photoName, photoDesc, phAsBg, phAsBgD, addPhotoD, phSel, phBgHead, cropPh, phTap`; `pickPhoto` was removed. Background removal (cutout) is out of scope by the owner's decision.
 - **English “Good night!” starter (18 Dec).** The title was split into two lines while the Ukrainian one has one, so “Sweet dreams” ran into it. It is one line now. A starter text in `lang/en.js` `start` must have the same number of lines as the Ukrainian one, or the gap must be checked in all three formats. Cards already made are not changed.
+- **Photo shapes «Серце» / Heart and «Зірка» / Star (H02, 18 Dec, owner's spec).** Local only until the owner approves a release.
+  - `L.sh` is also `heart` or `star` (listed in `PHS`, so both appear in the Фото tab and the photo menu). The outlines are in `phPath()`, proportions (width / height) in `PHA`: heart 1.08, star `STAR_A` ≈ 1.026. Clipping, cropping, the frame and drafts use the existing code; the original photo is never changed.
+  - The star has exactly seven points: `STAR` holds 14 vertices (inner radius 0.64), stretched to fill the box, so the selection frame and alignment fit it. The frame of both shapes has round joins, so the points do not turn into long spikes.
+  - The menu's shape row wraps to 3 + 3 (`.cm .rw.r-shp`). A new shape needs: `PHS`, `PHA`, `phPath()` and `sh_<id>` in both dictionaries.
+  - An app version without these shapes would draw such a photo as a rectangle; nothing is lost.
 - **Batched releases (12 Dec, owner's rule).** Each improvement is built, tested and committed locally on its own, but users get one combined update. Release notes accumulate in `tools/release-notes.json`; `node tools/release.js` (which raises the version number) runs only right before the final publish. No push to `main` until the owner approves the publish. Until then `release.js --check` reports a mismatch, which is expected.
 
 ---
@@ -348,7 +353,7 @@ The app is one file, **`index.html`**, plus the dictionaries `lang/uk.js` and `l
 - `layers` hold three layer types. Every layer also has a unique `id`, an optional `hd` (hidden; see the Layers panel) and `lk` (locked).
   - `{t:'el', g, i, x, y, s, r, fx}` is an element from group `GR[g]`; `s` is its width in logical px.
   - `{t:'tx', text, f, col, s, x, y, r, al, ol}` is text; `s` is the font size and `ol` turns on the auto-contrast outline.
-  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx, cr}` is a photo (`cr`: optional crop, see «Photo crop and frame colour»); `sh` is `none` (whole, the default), `arch`, `circle` or `rect` (4:5). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
+  - `{t:'ph', img, x, y, s, r, sh, fr, fc, fx, cr}` is a photo (`cr`: optional crop, see «Photo crop and frame colour»); `sh` is `none` (whole, the default), `arch`, `circle`, `rect` (4:5), `heart` or `star` (seven points). `fr` turns on the frame in the theme's accent `fc`; it is off by default.
 - `x` and `y` are the centre and `r` is rotation in radians.
 
 **History:** `hist` / `fut` stacks of `snap()` copies, capped at 80. Wrap every discrete edit in `change(fn)`. Drags and pinches push one snapshot on `pointerup`. Text and size fields push one on `change`.

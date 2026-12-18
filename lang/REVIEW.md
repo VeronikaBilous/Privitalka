@@ -160,6 +160,8 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | sh_arch | Арка | Arch |
 | sh_circle | Коло | Circle |
 | sh_rect | Кадр | Portrait |
+| sh_heart | Серце | Heart |
+| sh_star | Зірка | Star |
 | net | Немає інтернету. Працюють теми, які вже відкривали на цьому пристрої. Картинки з хмаринкою завантажаться, коли зв’язок повернеться. | No internet. Themes you have already opened on this device still work. Pictures with a cloud will load when you are back online. |
 | offTile | Ця картинка ще не збережена на пристрої. Підключись до інтернету, і вона завантажиться. | This picture isn’t saved on your device yet. Connect to the internet and it will load. |
 | expBusy | Готую листівку… | Preparing your card… |

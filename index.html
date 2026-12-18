@@ -156,6 +156,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .cm .lb{font-size:12px;font-weight:700;color:var(--mut);padding:6px 10px 4px}
 .cm .rw{display:flex;gap:4px;padding:0 6px 6px}
 .cm .rw button{flex:1 1 auto;min-height:38px;padding:0 6px;border:1px solid var(--line);background:var(--bg);border-radius:9px;font:inherit;font-weight:700;font-size:13px;color:inherit;white-space:nowrap}
+.cm .rw.r-shp{flex-wrap:wrap}.cm .rw.r-shp button{flex-basis:30%}
 .cm .rw.ctr button{flex:1 1 auto;min-width:44px;min-height:54px;padding:5px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.cm .rw.ctr svg{width:20px;height:20px;color:var(--mut)}
 .cm .rw button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .selbar .lk{color:var(--acc)}
@@ -491,9 +492,11 @@ function tdim(L){mc.font=`${FW[L.f]} ${L.s}px "${L.f}"`;const ls=L.text.split('\
 // Текст по дузі чи хвилі: L.cv='arc'|'wave', L.cb — вигин −100…100 (плюс: арка вгору), L.wn — кількість хвиль.
 function curve(L,w){if(!L.cv)return null;const b=(L.cb??50)/100;if(Math.abs(b)<.01)return null;if(L.cv==='arc'){const th=Math.abs(b)*Math.PI,R=w/th;return{arc:true,R,k:Math.sign(b),sag:R*(1-Math.cos(th/2))}}return{A:b*L.s*.6,n:L.wn||2,w}}
 function olStyle(L){return{w:L.s*(L.ow??.16),col:L.oc||(lum(L.col)>.55?'#14161B':'#FFFFFF')}}
-function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L.t==='tx')return tdim(L);return{w:L.s,h:L.sh==='circle'?L.s:L.sh==='arch'?L.s*1.25:L.sh==='rect'?L.s*1.25:L.cr?L.s*L.cr.h*L.img.naturalHeight/(L.cr.w*L.img.naturalWidth):L.s*L.img.naturalHeight/L.img.naturalWidth}}
-// Форми фото: none — ціле, без обрізки; rect — кадр 4:5; arch — арка; circle — коло.
-function phPath(c,shp,w,h){c.beginPath();if(shp==='circle')c.arc(0,0,w/2,0,Math.PI*2);else if(shp==='arch'){c.moveTo(-w/2,h/2);c.lineTo(-w/2,-h/2+w/2);c.arc(0,-h/2+w/2,w/2,Math.PI,0);c.lineTo(w/2,h/2);c.closePath()}else c.rect(-w/2,-h/2,w,h)}
+function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L.t==='tx')return tdim(L);return{w:L.s,h:L.sh==='circle'?L.s:L.sh==='arch'?L.s*1.25:L.sh==='rect'?L.s*1.25:PHA[L.sh]?L.s/PHA[L.sh]:L.cr?L.s*L.cr.h*L.img.naturalHeight/(L.cr.w*L.img.naturalWidth):L.s*L.img.naturalHeight/L.img.naturalWidth}}
+// Форми фото: none — ціле, без обрізки; rect — кадр 4:5; arch — арка; circle — коло; heart — серце; star — зірка із сімома променями.
+// STAR: 14 вершин (промінь, западина, …), розтягнуті на всю рамку −½…½; STAR_A — її природні пропорції (ширина/висота).
+const STAR_A=1.9499/1.901,STAR=Array.from({length:14},(_,i)=>{const a=-Math.PI/2+i*Math.PI/7,r=i%2?.64:1;return[r*Math.cos(a)/1.9499,(r*Math.sin(a)+1)/1.901-.5]});
+function phPath(c,shp,w,h){c.beginPath();if(shp==='circle')c.arc(0,0,w/2,0,Math.PI*2);else if(shp==='arch'){c.moveTo(-w/2,h/2);c.lineTo(-w/2,-h/2+w/2);c.arc(0,-h/2+w/2,w/2,Math.PI,0);c.lineTo(w/2,h/2);c.closePath()}else if(shp==='heart'){const b=(...p)=>c.bezierCurveTo(...p.map((v,i)=>v*(i%2?h:w)));c.moveTo(0,h/2);b(-.12,.38,-.5,.14,-.5,-.2);b(-.5,-.38,-.38,-.5,-.25,-.5);b(-.13,-.5,-.04,-.43,0,-.3);b(.04,-.43,.13,-.5,.25,-.5);b(.38,-.5,.5,-.38,.5,-.2);b(.5,.14,.12,.38,0,.5);c.closePath()}else if(shp==='star'){STAR.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath()}else c.rect(-w/2,-h/2,w,h)}
 function coverR(c,img,cr,x,y,w,h){const nw=img.naturalWidth,nh=img.naturalHeight,sx=cr.x*nw,sy=cr.y*nh,sw=cr.w*nw,sh=cr.h*nh,k=Math.max(w/sw,h/sh);c.drawImage(img,sx,sy,sw,sh,x+(w-sw*k)/2,y+(h-sh*k)/2,sw*k,sh*k)}
 function cover(c,img,x,y,w,h,fit){const iw=img.naturalWidth,ih=img.naturalHeight,k=(fit?Math.min:Math.max)(w/iw,h/ih);c.drawImage(img,x+(w-iw*k)/2,y+(h-ih*k)/2,iw*k,ih*k)}
 // Фон-колір чи градієнт: S.bg={fill:{t:'solid'|'lin'|'diag'|'rad',a,b}}. Без картинок, тож працює й без інтернету.
@@ -514,7 +517,7 @@ function drawText(c,L){const{w,ls}=tdim(L),lh=L.s*1.15,g=curve(L,w);c.font=`${FW
 function drawLayer(c,L){c.save();c.translate(L.x,L.y);c.rotate(L.r);if(L.fx)c.scale(-1,1);if(L.fy)c.scale(1,-1);if(L.op!=null&&L.op<1)c.globalAlpha=L.op;
  if(L.t==='el'){const d=elOf(L),k=L.s/d.w;if(d.vec){const V=vload(d.src);if(V){c.scale(k,k);c.translate(-d.w/2,-d.h/2);vpaint(c,V,d,L)}}else if(d.src){const img=im(d.src);if(img)c.drawImage(img,-L.s/2,-d.h*k/2,L.s,d.h*k)}else{c.scale(k,k);c.translate(-d.w/2,-d.h/2);paint(c,d.shapes)}}
  else if(L.t==='tx')drawText(c,L)
- else{const{w,h}=dims(L);if(L.sh==='none'||!L.sh){if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else c.drawImage(L.img,-w/2,-h/2,w,h)}else{c.save();phPath(c,L.sh,w,h);c.clip();if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else cover(c,L.img,-w/2,-h/2,w,h);c.restore()}if(L.fr){phPath(c,L.sh==='none'?'rect':L.sh,w,h);c.lineWidth=w*.035;c.strokeStyle=L.fc||TH().acc;c.stroke()}}
+ else{const{w,h}=dims(L);if(L.sh==='none'||!L.sh){if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else c.drawImage(L.img,-w/2,-h/2,w,h)}else{c.save();phPath(c,L.sh,w,h);c.clip();if(L.cr)coverR(c,L.img,L.cr,-w/2,-h/2,w,h);else cover(c,L.img,-w/2,-h/2,w,h);c.restore()}if(L.fr){phPath(c,L.sh==='none'?'rect':L.sh,w,h);c.lineWidth=w*.035;c.strokeStyle=L.fc||TH().acc;if(L.sh==='heart'||L.sh==='star')c.lineJoin='round';c.stroke()}}
  c.restore()}
 const U=()=>W/(cv.getBoundingClientRect().width||W);
 // Рамка виділення малюється на окремому шарі #ov над усім полем редактора, тож її видно й за краями листівки.
@@ -559,7 +562,7 @@ const bgSections=()=>{const t=TH(),seen=new Set(t.bgs),out=t.bgs.length?[[thName
 const relTheme=()=>{const t=TH();if(!t.blank)return t;const id=S.bg&&S.bg.id;return(id&&THEMES.find(o=>!o.blank&&o.bgs.includes(id)))||t};
 const elSections=()=>{const t=relTheme(),ord=[...t.grs,...['kar','emo'].filter(g=>!t.grs.includes(g)),...Object.keys(GR).filter(g=>g!=='kar'&&g!=='emo'&&!t.grs.includes(g))];return ord};
 const PHL='M3 8h13v13H3zM3 18l4-4 3 3 2-2 4 4M19 2v8M15 6h8';
-const PHS=['none','arch','circle','rect'],CROP='M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2';const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
+const PHS=['none','arch','circle','rect','heart','star'],CROP='M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2';const phs=()=>PHS.map(k=>[k,t('sh_'+k)]);
 // Кожна вкладка відкривається з початку; під час роботи в тій самій вкладці прокрутка не змінюється.
 let paneTab='';
 function pane(){const p=$('#pane'),t=TH(),tt=k=>I18N[UI].ui[k]??I18N.uk.ui[k],ar=`aspect-ratio:${W}/${H}`;
@@ -771,7 +774,7 @@ function longPress(x,y){lpT=0;if(pts.size!==1)return;stopGesture();openAt(x,y)}
 stg.addEventListener('contextmenu',e=>{e.preventDefault();if(Date.now()-cmAt<800)return;stopGesture();openAt(e.clientX,e.clientY)});
 function openAt(x,y){const p=lp({clientX:x,clientY:y});cmPt={x:Math.min(W,Math.max(0,p.x)),y:Math.min(H,Math.max(0,p.y))};openMenu(hit(p.x,p.y,true),x,y,false)}
 const cmIt=(a,label,icon,o={})=>`<button class="it${o.cls?' '+o.cls:''}" role="menuitem" data-cm="${a}"${o.dis?' disabled':''}>${icon?ic(icon):''}<span>${label}</span>${o.on?'<span class="ck">✓</span>':''}</button>`;
-const cmRow=(a,opts,curV)=>`<div class="rw">${opts.map(([v,n])=>`<button role="menuitemradio" aria-checked="${v===curV}" class="${v===curV?'on':''}" data-cm="${a}" data-v="${v}">${n}</button>`).join('')}</div>`;
+const cmRow=(a,opts,curV)=>`<div class="rw r-${a}">${opts.map(([v,n])=>`<button role="menuitemradio" aria-checked="${v===curV}" class="${v===curV?'on':''}" data-cm="${a}" data-v="${v}">${n}</button>`).join('')}</div>`;
 // Кнопки центрування: підпис з іконкою над ним. Це дії, а не вибір, тому звичайні пункти меню.
 const CTRI={h:'M12 3v3M12 10v4M12 18v3M4 6h16v4H4zM7 14h10v4H7z',v:'M3 12h3M10 12h4M18 12h3M6 4h4v16H6zM14 7h4v10h-4z',c:'M12 3v5M12 16v5M3 12h5M16 12h5M8 8h8v8H8z'};
 const cmCtr=()=>`<div class="lb">${t('ctrHead')}</div><div class="rw ctr" role="group" aria-label="${t('ctrHead')}">${['h','v','c'].map(k=>`<button role="menuitem" data-cm="ctr" data-v="${k}">${ic(CTRI[k])}<span>${t('ctr_'+k)}</span></button>`).join('')}</div>`;
@@ -913,7 +916,7 @@ $('#apc').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation(
 // Кадрування фото. Оригінал (L.img) не змінюється; L.cr = {x,y,w,h} — видима ділянка в частках ширини й висоти фото
 // (немає cr — фото ціле). Для «Ціле» рамка вільна, для інших форм має пропорції форми (PHA). Після «Готово» видима
 // частина лишається того самого масштабу й на тому самому місці листівки; це один крок «Скасувати».
-const PHA={circle:1,arch:.8,rect:.8};
+const PHA={circle:1,arch:.8,rect:.8,heart:1.08,star:STAR_A};
 let CR=null;
 function crOpen(i){const L=S.layers[i];if(!L||L.t!=='ph')return;if(!$('#cm').hidden)closeCm();const nw=L.img.naturalWidth,nh=L.img.naturalHeight,c=L.cr||{x:0,y:0,w:1,h:1},A=PHA[L.sh]||0;
  let r={x:c.x*nw,y:c.y*nh,w:c.w*nw,h:c.h*nh};if(A)r=crFit(r,A);CR={i,L,nw,nh,A,r,drag:null};$('#crop').hidden=false;crSize();$('#crc').focus({preventScroll:true})}
@@ -924,7 +927,7 @@ function crSize(){if(!CR)return;const cv=$('#crc'),box=$('#crb'),mob=innerWidth<
 function crDraw(){const cv=$('#crc'),c=cv.getContext('2d'),{k,d,r,L}=CR,s=k*d;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(L.img,0,0,cv.width,cv.height);
  c.setTransform(s,0,0,s,0,0);c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.rect(0,0,CR.nw,CR.nh);c.rect(r.x,r.y,r.w,r.h);c.fill('evenodd');
  const px=1/s;c.lineWidth=px;c.strokeStyle='rgba(255,255,255,.45)';c.beginPath();for(const f of[1/3,2/3]){c.moveTo(r.x+r.w*f,r.y);c.lineTo(r.x+r.w*f,r.y+r.h);c.moveTo(r.x,r.y+r.h*f);c.lineTo(r.x+r.w,r.y+r.h*f)}c.stroke();
- if(L.sh==='circle'||L.sh==='arch'){c.save();c.translate(r.x+r.w/2,r.y+r.h/2);c.setLineDash([6*px,5*px]);c.lineWidth=1.5*px;c.strokeStyle='#fff';phPath(c,L.sh,r.w,r.h);c.stroke();c.restore()}
+ if(L.sh!=='rect'&&PHA[L.sh]){c.save();c.translate(r.x+r.w/2,r.y+r.h/2);c.setLineDash([6*px,5*px]);c.lineWidth=1.5*px;c.strokeStyle='#fff';phPath(c,L.sh,r.w,r.h);c.stroke();c.restore()}
  c.lineWidth=2*px;c.strokeStyle='#fff';c.strokeRect(r.x,r.y,r.w,r.h);
  const q=Math.min(22*px,r.w/3,r.h/3);c.lineWidth=4*px;c.lineCap='square';c.beginPath();for(const[x,y,sx,sy]of[[r.x,r.y,1,1],[r.x+r.w,r.y,-1,1],[r.x+r.w,r.y+r.h,-1,-1],[r.x,r.y+r.h,1,-1]]){c.moveTo(x,y+sy*q);c.lineTo(x,y);c.lineTo(x+sx*q,y)}c.stroke()}
 // Точка вказівника в пікселях фото.

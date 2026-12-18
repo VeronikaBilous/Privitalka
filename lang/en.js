@@ -63,7 +63,7 @@ I18N.en={
   phAsBg:'Photo as background',phAsBgD:'covers the whole card',addPhotoD:'as a separate layer',phSel:'Selected photo',phBgHead:'Background photo',cropPh:'Crop photo',
   phTap:'To edit a photo you added, tap it on the card.',photoPriv:'Your photo stays on your device and is never uploaded.',
   shape:'Shape',frame:'Frame',noFrame:'No frame',colFrame:'Colored frame',colFrameShort:'Color',
-  sh_none:'Original',sh_arch:'Arch',sh_circle:'Circle',sh_rect:'Portrait',
+  sh_none:'Original',sh_arch:'Arch',sh_circle:'Circle',sh_rect:'Portrait',sh_heart:'Heart',sh_star:'Star',
   net:'No internet. Themes you have already opened on this device still work. Pictures with a cloud will load when you are back online.',
   offTile:'This picture isn’t saved on your device yet. Connect to the internet and it will load.',
   expBusy:'Preparing your card…',expErr:'Something stopped the card from being created. Your work is still here, so try again.',expNet:'Some pictures didn’t load. Check your connection and try again. Your work is still here.',expRetry:'Try again',
