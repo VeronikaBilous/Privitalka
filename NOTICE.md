@@ -21,7 +21,7 @@
 | Шрифт | Правовласник | Ліцензія |
 |---|---|---|
 | Unbounded | The Unbounded Project Authors | SIL OFL 1.1 |
-| Manrope | The Manrope Project Authors | SIL OFL 1.1 |
+| Arsenal | The Arsenal Project Authors | SIL OFL 1.1 |
 | Playfair Display | The Playfair Display Project Authors (Reserved Font Name «Playfair Display») | SIL OFL 1.1 |
 | Caveat | The Caveat Project Authors | SIL OFL 1.1 |
 | Great Vibes | The Great Vibes Pro Project Authors | SIL OFL 1.1 |
@@ -50,7 +50,7 @@
 | Font | Copyright holder | Licence |
 |---|---|---|
 | Unbounded | The Unbounded Project Authors | SIL OFL 1.1 |
-| Manrope | The Manrope Project Authors | SIL OFL 1.1 |
+| Arsenal | The Arsenal Project Authors | SIL OFL 1.1 |
 | Playfair Display | The Playfair Display Project Authors (Reserved Font Name "Playfair Display") | SIL OFL 1.1 |
 | Caveat | The Caveat Project Authors | SIL OFL 1.1 |
 | Great Vibes | The Great Vibes Pro Project Authors | SIL OFL 1.1 |

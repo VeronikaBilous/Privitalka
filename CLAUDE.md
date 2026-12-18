@@ -37,7 +37,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 | — | Export formats | **PNG** (best quality) and **JPG** (smaller, easier to send). PDF for printing was considered and dropped. | These are the two formats people actually send and post. |
 | — | Saving and sending | **Through the system share sheet.** On iPhone the user taps "Поділитися" and picks "Зберегти зображення" or sends straight to Telegram/Viber/Instagram. The UI says this in a hint. | A web app cannot write to the photo gallery directly. Without the hint, users think the button is broken. |
 | — | Product framing | **A standalone product** named **Привіталка**, design credited to **CitsyArt**. | The owner's choice. It is not just a promo for her Etsy shop. |
-| — | Typeface | **Unbounded 700** for display and the logo, **Manrope** for UI text. Card fonts: Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope (Fixel and Great Vibes added 9 Dec). | Full, good-quality Cyrillic (ґ, є, ї, і) is mandatory. Many trendy fonts lack it or draw it badly. All four are on Google Fonts under the OFL. |
+| — | Typeface | **Unbounded 700** for display and the logo, **Arsenal** for UI text (it replaced Manrope on 18 Dec, see section 3). Card fonts: Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Arsenal (Fixel and Great Vibes added 9 Dec). | Full, good-quality Cyrillic (ґ, є, ї, і) is mandatory. Many trendy fonts lack it or draw it badly. All four are on Google Fonts under the OFL. |
 | — | UI palette | White ground `#FFFFFF`, ink `#16181D`, one accent of kalyna red `#D92B23`. Dark theme: ground `#0F1115`, accent `#F0463C`. | The interface stays quiet so the card carries all the colour. |
 
 ### Risks named before building, and how they are handled
@@ -203,7 +203,7 @@ These were settled in a question-by-question interview with the owner. Each deci
 - **Two more card fonts (9 Dec).** At the owner's request:
   - **Fixel Display Bold** (MacPaw, a Ukrainian-made grotesque, OFL) is `fonts/FixelDisplay-Bold.woff2`, one file for all scripts, taken from github.com/MacPaw/Fixel because it is not on Google Fonts. Its chip reads «Fixel».
   - **Great Vibes** 400 (a calligraphic script, OFL) is `fonts/GreatVibes-{cyrillic,cyrillic-ext,latin}.woff2` from Google Fonts. Its lines are thin, so on busy backgrounds it reads best with a contour.
-  - `FONTS` is now Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope. `FNAME` holds short chip names and `FCHIP` larger chip sizes for the script fonts. Both licences are appended to `fonts/OFL.txt`.
+  - `FONTS` is now Unbounded, Fixel Display, Playfair Display, Great Vibes, Caveat, Manrope (Arsenal since 18 Dec). `FNAME` holds short chip names and `FCHIP` larger chip sizes for the script fonts. Both licences are appended to `fonts/OFL.txt`.
   - Font chips and the home logo carry `translate="no"`: Chrome's page translation had turned «Caveat» into «Застереження».
   - The service worker is `pryvitalka-v7` and precaches the new font files.
 - **Two morning backgrounds and windows (9 Dec).**
@@ -279,6 +279,12 @@ These were settled in a question-by-question interview with the owner. Each deci
   - **Errors:** pictures not loaded (`expNet`, also after `EXP_MAX` = 30 s) or a failed PNG/JPG (`expErr`) open the `#ask` sheet with «Спробувати ще раз». Before, a picture that failed to load was silently missing from the file. On failure the stuck requests are aborted (`VA` holds the AbortControllers for SVGs), because a retry would otherwise wait for the same hung request. Hidden layers no longer hold up the export.
   - `toast(m, ms)` takes an optional duration. The export screen, saving, sharing and the `hotovo` event are unchanged (`hotovo` is sent once per finished export). Exported PNGs are byte-identical to before.
   - New strings: `expBusy, expErr, expNet, expRetry`.
+- **Arsenal instead of Manrope (F01, 18 Dec).** An editorial decision by the owner, not a finding from usability testing (unlike U01, U03 and U05). Local only until the owner approves a release.
+  - **Font:** Arsenal by Andrij Shevchenko, version 2.001, OFL 1.1, from github.com/alexeiva/Arsenal (commit `e34db56`). `fonts/Arsenal-Regular.woff2` and `fonts/Arsenal-Bold.woff2` (about 42 KB each) are subsets of the official TTFs with the same character ranges as the other fonts (Latin, all Cyrillic, punctuation, ₴ №) plus the arrows ← →, made with npm `subset-font` from the scratchpad. Kerning and the licence fields are kept.
+  - **Weights:** Arsenal has only 400 and 700. The UI's 500 renders as 400; 600 and 800 render as 700. The card font is `['Arsenal',700]`; Manrope was 800.
+  - **`size-adjust:108%`** in `fonts/fonts.css`: Arsenal's small letters are lower (x-height 0.50 against 0.54), so without it all UI text would look about 8% smaller. It applies to the canvas as well. Lines are still about 5% narrower than with Manrope. Safari older than 17 ignores it and shows slightly smaller text.
+  - **Old drafts:** `FOLD={Manrope:'Arsenal'}` next to `FONTS` maps removed font names when a draft is restored; only `f` changes. Any future font removal goes there. An unknown font still becomes Unbounded.
+  - `sw.js` needs no change: `tools/release.js` lists `fonts/*.woff2` itself. The update downloads about 85 KB of fonts and the old Manrope files leave with the old cache.
 - **Batched releases (12 Dec, owner's rule).** Each improvement is built, tested and committed locally on its own, but users get one combined update. Release notes accumulate in `tools/release-notes.json`; `node tools/release.js` (which raises the version number) runs only right before the final publish. No push to `main` until the owner approves the publish. Until then `release.js --check` reports a mismatch, which is expected.
 
 ---

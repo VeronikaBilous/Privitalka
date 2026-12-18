@@ -1,12 +1,12 @@
 {
  "uk": [
-  "Кнопка «Ще один напис» тепер одразу під полем тексту, а кожна вкладка відкривається з початку.",
-  "У меню елемента зрозуміліші назви: «Скинути поворот» і «Вирівнювання на листівці», а кнопки вирівнювання отримали іконки.",
-  "«Готово» одразу показує, що листівка готується, а якщо щось завадило, можна спробувати ще раз."
+  "Редактор став зрозумілішим: «Ще один напис» одразу під полем тексту, вкладки відкриваються з початку, у меню елемента є «Скинути поворот» і «Вирівнювання на листівці» з іконками.",
+  "«Готово» одразу показує, що листівка готується, а якщо щось завадило, можна спробувати ще раз.",
+  "Новий шрифт: український Arsenal замість Manrope. Написи у твоїй чернетці перейдуть на нього самі."
  ],
  "en": [
-  "“Add another text” is now right below the text field, and every tab opens from the top.",
-  "Clearer names in the element menu: “Reset rotation” and “Align on card”, and the alignment buttons now have icons.",
-  "“Done” now shows right away that your card is being prepared, and lets you try again if something goes wrong."
+  "A clearer editor: “Add another text” is right below the text field, tabs open from the top, and the element menu has “Reset rotation” and “Align on card” with icons.",
+  "“Done” now shows right away that your card is being prepared, and lets you try again if something goes wrong.",
+  "New font: the Ukrainian typeface Arsenal replaces Manrope. Text in your draft switches to it automatically."
  ]
 }

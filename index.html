@@ -44,16 +44,16 @@
    IDEA a printed greeting card lying on a designer's worktable
    PICTURE the card itself, large in the editor; on the start screen three live sample cards
    COLOUR white ground, ink #16181D, kalyna red #D92B23 accent; night #0F1115
-   TYPE Unbounded 700 display + Manrope text; card fonts Unbounded, Fixel Display, Playfair, Great Vibes, Caveat, Manrope
+   TYPE Unbounded 700 display + Arsenal text; card fonts Unbounded, Fixel Display, Playfair, Great Vibes, Caveat, Arsenal
    LAYOUT phone: bar, card, tools under it, tabs at the bottom; laptop: card left, tool column right */
 :root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1115);--ink:light-dark(#16181D,#F2F0EC);--mut:light-dark(#5E626B,#A2A6AE);--line:light-dark(#E7E3DD,#2A2E36);--sf:light-dark(#F5F2EE,#181B21);--acc:light-dark(#D92B23,#F0463C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Arsenal,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,.logo,.nm{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1,h2,.logo,.nm{font-family:Unbounded,Arsenal,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -194,7 +194,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .big{width:100%;min-height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 .hint{color:var(--mut);font-size:14px;margin:10px 0 0}.hint a{color:var(--acc);font-weight:700;overflow-wrap:anywhere}
 .lbl{font-size:14px;font-weight:700;color:var(--mut);display:block;margin:12px 0 6px}
-textarea{width:100%;font:16px/1.4 Manrope,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea{width:100%;font:16px/1.4 Arsenal,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .row.sw{flex-wrap:nowrap;overflow-x:auto;padding:2px;margin:0 -2px;scrollbar-width:none}.row.sw::-webkit-scrollbar{display:none}.row.sw .cl,.row.sw .chip{flex:none}
 .selbar button{flex:none}
@@ -433,9 +433,9 @@ const THEMES=[
  {id:'ukr',name:'Українське Різдво',desc:'Колядники, Дідух, петриківка й вишиванка',pal:[N.b,N.y,N.c,N.r,P.g,P.l],acc:N.y,tx:N.c,bg0:'village',
   bgs:['village','night','wreath','smar','rowan','linen','rush','redc','gold'],grs:['ukr','dekor','petr','vysh','nich'],
   phr:['Щасливого Різдва!','З Новим роком!','З Різдвом Христовим!','Христос народився!','Миру, тепла і світла','Зі святами, рідні!','Хай збудеться задумане'],
-  start:(W,H,sq,cy,p)=>p?[E('nich',2,W*.82,H*.08,W*.16),E('nich',5,W*.17,H*.12,W*.14),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.078,W/2,W*.25),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.04,W/2,W*.35),E('ukr',0,W*.5,W*.86,W*.5)]
-   :sq?[T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.075,W/2,W*.17),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
-   :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.08,W/2,cy-W*.42),T(gs('ukr',1,'Нехай зірка веде додому'),'Manrope',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
+  start:(W,H,sq,cy,p)=>p?[E('nich',2,W*.82,H*.08,W*.16),E('nich',5,W*.17,H*.12,W*.14),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.078,W/2,W*.25),T(gs('ukr',1,'Нехай зірка веде додому'),'Arsenal',N.y,W*.04,W/2,W*.35),E('ukr',0,W*.5,W*.86,W*.5)]
+   :sq?[T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.075,W/2,W*.17),T(gs('ukr',1,'Нехай зірка веде додому'),'Arsenal',N.y,W*.038,W/2,W*.27),E('ukr',0,W*.5,W*.62,W*.42)]
+   :[E('nich',2,W*.8,H*.09,W*.2),E('nich',5,W*.18,H*.14,W*.18),T(gs('ukr',0,'Щасливого Різдва!'),'Playfair Display',N.c,W*.08,W/2,cy-W*.42),T(gs('ukr',1,'Нехай зірка веде додому'),'Arsenal',N.y,W*.042,W/2,cy-W*.31),E('ukr',0,W*.5,cy+W*.3,W*.62)]},
  {id:'zyma',name:'Зимова казка',desc:'Звірята, сніговики й зимовий затишок',pal:['#1E3A6E','#C8201E','#FFFFFF',N.y,'#2F7D4A'],acc:'#C8201E',tx:'#1E3A6E',bg0:'zyma',
   bgs:['zyma','svitanok','khatynka','night','gold','smar'],grs:['zyma','dekor','vikna','nich'],
   phr:['З Новим роком!','Зимової казки!','Тепла і затишку','Хай буде диво','Зі святами!'],
@@ -447,7 +447,7 @@ const THEMES=[
   start:(W,H,sq,cy,p)=>[T(gs('ranok',0,'Доброго\nранку!'),'Playfair Display','#2E4A2B',W*(sq?.1:p?.11:.12),W/2,sq?W*.4:p?W*.46:cy-W*.25),T(gs('ranok',1,'Гарного дня'),'Caveat','#B7791F',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.0)]},
  {id:'bday',name:'З днем народження',desc:'Кульки, подарунки й конфеті',pal:['#7C3AED','#E8467C','#F2B33D','#2A7DE1','#FFFFFF'],acc:'#E8467C',tx:'#7C3AED',bg0:'bday',bgs:['bday'],grs:['drd','drz','drl'],
   phr:['З днем народження!','Щастя, любові й дива','Хай збуваються мрії','Зі святом тебе!','Обіймаю міцно'],
-  start:(W,H,sq,cy,p)=>[T(gs('bday',0,'З днем\nнародження!'),'Unbounded','#7C3AED',W*(sq?.08:p?.085:.09),W/2,sq?W*.4:p?W*.5:cy-W*.25),T(gs('bday',1,'Щастя, любові й дива'),'Manrope','#E8467C',W*.045,W/2,sq?W*.58:p?W*.71:cy-W*.02)]},
+  start:(W,H,sq,cy,p)=>[T(gs('bday',0,'З днем\nнародження!'),'Unbounded','#7C3AED',W*(sq?.08:p?.085:.09),W/2,sq?W*.4:p?W*.5:cy-W*.25),T(gs('bday',1,'Щастя, любові й дива'),'Arsenal','#E8467C',W*.045,W/2,sq?W*.58:p?W*.71:cy-W*.02)]},
  {id:'love',name:'Кохання',desc:'Серця, стрічки й ніжний рожевий',pal:['#A3132B','#5A0F1C','#FFFFFF','#E8467C'],acc:'#A3132B',tx:'#A3132B',bg0:'love',bgs:['love'],grs:['lvp','lvd','drl'],
   phr:['Кохаю тебе','Ти моє серце','Разом назавжди','З Днем закоханих!','Обіймаю міцно'],
   start:(W,H,sq,cy,p)=>[T(gs('love',0,'Кохаю\nтебе'),'Playfair Display','#A3132B',W*(sq?.12:p?.13:.14),W/2,sq?W*.4:p?W*.46:cy-W*.2),T(gs('love',1,'Ти моє серце'),'Caveat','#5A0F1C',W*.08,W/2,sq?W*.6:p?W*.7:cy+W*.08)]},
@@ -458,9 +458,11 @@ const THEMES=[
   phr:['З Новим роком!','З днем народження!','Кохаю тебе','Доброго ранку!','Обіймаю міцно','Дякую тобі'],start:()=>[]}];
 const TH=()=>THEMES[S.th];
 const elOf=L=>GR[L.g].els[L.i];
-const FONTS=[['Unbounded',700],['Fixel Display',700],['Playfair Display',700],['Great Vibes',400],['Caveat',700],['Manrope',800]];
+const FONTS=[['Unbounded',700],['Fixel Display',700],['Playfair Display',700],['Great Vibes',400],['Caveat',700],['Arsenal',700]];
 const FNAME={'Playfair Display':'Playfair','Fixel Display':'Fixel'},FCHIP={'Caveat':20,'Great Vibes':22};
 const FW=Object.fromEntries(FONTS);
+// Шрифти, яких більше немає: у старих чернетках вони замінюються на вказаний тут.
+const FOLD={Manrope:'Arsenal'};
 const ic=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const CLOUD='M7 18h10a4 4 0 00.6-7.95A6 6 0 006.2 9.3 4.4 4.4 0 007 18zM4 4l16 16',IMG='M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01',LOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3',UNLOCK='M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 016.8-1.2',EYE='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9.2a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6',EYEOFF='M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A16.6 16.6 0 002 12s3.6 7 10 7a9.6 9.6 0 005.4-1.6M9.9 9.9a2.8 2.8 0 004.2 4.2',GRIP='M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',LAYERS='M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5';
 const TABS=[['bg','tab_bg','M4 4h16v16H4zM4 15l5-4 4 3 7-6'],['el','tab_el','M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z'],['tx','tab_tx','M5 6V4h14v2M12 4v16M9 20h6'],['ph','tab_ph',IMG]];
@@ -879,7 +881,7 @@ async function loadDraft(force){let o;try{o=await dget('draft','current');if(for
   const ti=Math.max(0,THEMES.findIndex(x=>x.id===o.th)),th=THEMES[ti];let bg=o.bg;
   if(bg.pid){bg=imgs[bg.pid]?{...bg,img:imgs[bg.pid]}:{id:th.bg0||'village'};delete bg.pid}else if(bg.id&&!BG[bg.id])bg={id:th.bg0||'village'};else if(!bg.id&&!bg.fill)bg={id:th.bg0||'village'};
   if(bg.id&&!BG[bg.id])bg={id:Object.keys(BG)[0]};
-  const layers=[];for(const l of o.layers){if(l.t==='ph'){if(!imgs[l.pid])continue;l.img=imgs[l.pid];delete l.pid;const c=l.cr;if(c&&!(c.w>.001&&c.h>.001&&c.x>=0&&c.y>=0&&c.x+c.w<=1.0001&&c.y+c.h<=1.0001))delete l.cr;if(typeof l.fc!=='string'||!/^#[0-9a-f]{6}$/i.test(l.fc))delete l.fc}else if(l.t==='el'){if(!elFix(l))continue;delete l.es;if(l.ec!=null&&!(typeof l.ec==='string'&&/^#[0-9a-f]{6}$/i.test(l.ec)))delete l.ec;if(l.nw!=null&&l.nw!==true)delete l.nw}else if(l.t==='tx'){if(typeof l.text!=='string')continue;if(!FW[l.f])l.f='Unbounded'}else continue;layers.push(l)}
+  const layers=[];for(const l of o.layers){if(l.t==='ph'){if(!imgs[l.pid])continue;l.img=imgs[l.pid];delete l.pid;const c=l.cr;if(c&&!(c.w>.001&&c.h>.001&&c.x>=0&&c.y>=0&&c.x+c.w<=1.0001&&c.y+c.h<=1.0001))delete l.cr;if(typeof l.fc!=='string'||!/^#[0-9a-f]{6}$/i.test(l.fc))delete l.fc}else if(l.t==='el'){if(!elFix(l))continue;delete l.es;if(l.ec!=null&&!(typeof l.ec==='string'&&/^#[0-9a-f]{6}$/i.test(l.ec)))delete l.ec;if(l.nw!=null&&l.nw!==true)delete l.nw}else if(l.t==='tx'){if(typeof l.text!=='string')continue;if(!FW[l.f])l.f=FOLD[l.f]||'Unbounded'}else continue;layers.push(l)}
   if(FH[o.fmt]&&o.fmt!==S.fmt){S.fmt=o.fmt;H=FH[o.fmt];document.querySelectorAll('[data-fmt]').forEach(b=>b.classList.toggle('on',b.dataset.fmt===S.fmt))}
   S.th=ti;S.bg=bg;S.layers=layers;keepS0();S.sel=-1;S.tab=th.blank?'bg':'el';hist=[];fut=[];S.dirty=true;
   const p=pack();svSig=JSON.stringify(p.d);SAVED=new Set(Object.keys(imgs));baseRev=Math.max(o.rev||0,drev().rev);if(!$('#home').hidden)homePv();else if(!$('#ed').hidden){if(!$('#cm').hidden)closeCm();tools();pane();fit(true)}}
