@@ -548,7 +548,7 @@ Generated from `lang/uk.js`, `lang/en.js` and the data in `index.html`. ⏎ mark
 | bday | Щастя, любові й дива | Joy, love and wonder |
 | love | Кохаю ⏎ тебе | I love ⏎ you |
 | love | Ти моє серце | You have my heart |
-| dobranich | Добраніч! | Good ⏎ night! |
+| dobranich | Добраніч! | Good night! |
 | dobranich | Солодких снів | Sweet dreams |
 
 ## 8. App names

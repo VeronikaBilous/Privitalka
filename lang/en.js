@@ -214,6 +214,6 @@ I18N.en={
   ranok:['Good\nmorning!','Have a great day'],
   bday:['Happy\nBirthday!','Joy, love and wonder'],
   love:['I love\nyou','You have my heart'],
-  dobranich:['Good\nnight!','Sweet dreams']
+  dobranich:['Good night!','Sweet dreams']
  }
 };
