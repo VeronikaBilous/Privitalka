@@ -500,12 +500,34 @@ function wrapText(L,lim){mc.font=`${FW[L.f]} 100px "${L.f}"`;const m=lim*100/L.s
    for(const ch of glyphs(tk)){if(cur&&!fit(cur+ch)){out.push(cur);cur=''}cur+=ch}}
   if(cur.trim())out.push(cur.trimEnd())}
  return out}
-function tdim(L){const lim=wrapLim(L),ls=lim?wrapText(L,lim):L.text.split('\n');mc.font=`${FW[L.f]} ${L.s}px "${L.f}"`;const w=Math.max(L.s*.5,lim&&L.bw||0,...ls.map(l=>mc.measureText(l).width));let h=ls.length*L.s*1.15;const g=curve(L,w);if(g)h+=g.arc?g.sag:2*Math.abs(g.A);return{ls,w,h}}
+function tdim(L){const lim=wrapLim(L),ls=lim?wrapText(L,lim):L.text.split('\n');mc.font=`${FW[L.f]} ${L.s}px "${L.f}"`;const w=Math.max(L.s*.5,lim&&L.bw||0,...ls.map(l=>mc.measureText(l).width));let h=ls.length*L.s*1.15;const g=curve(L,w,ls);if(g)h+=g.arc?g.sag:2*Math.abs(g.A);return{ls,w:g&&g.arc?Math.max(L.s*.5,g.w):w,h,g}}
 // Нова ширина блоку: на місці лишається край (або центр), за яким вирівняно текст.
 function setBw(L,bw){const a=tdim(L).w;if(bw){L.bw=bw;delete L.aw}else{L.aw=true;delete L.bw}const d=(tdim(L).w-a)/2*(L.al==='left'?1:L.al==='right'?-1:0);L.x+=d*Math.cos(L.r);L.y+=d*Math.sin(L.r)}
 function syncBw(L){const r=$('#tbw');if(r&&document.activeElement!==r)r.value=tdim(L).w;const b=$('[data-act=baw]');if(b)b.classList.toggle('on',!!L.aw)}
 // Текст по дузі чи хвилі: L.cv='arc'|'wave', L.cb — вигин −100…100 (плюс: арка вгору), L.wn — кількість хвиль.
-function curve(L,w){if(!L.cv)return null;const b=(L.cb??50)/100;if(Math.abs(b)<.01)return null;if(L.cv==='arc'){const th=Math.abs(b)*Math.PI,R=w/th;return{arc:true,R,k:Math.sign(b),sag:R*(1-Math.cos(th/2))}}return{A:b*L.s*.6,n:L.wn||2,w}}
+// Дуга. Літери не розтягуються: кожна стоїть цілою, повернута за дугою. На внутрішньому боці дуги літери сходяться, тому кут між
+// сусідніми рахується за їхніми справжніми контурами: на кожній висоті літери не наїжджають одна на одну,
+// а з’єднання й перехресні розчерки рукописних шрифтів не глибші, ніж у прямому рядку.
+// Радіус підбирається так, щоб загальний вигин лишався тим, що на повзунку. Усе рахується при 100 px і масштабується розміром шрифту.
+// inkOf: для кожного рядка пікселів літери — край ліворуч і праворуч від її середини; null — порожня або контур недоступний.
+const IK=new Map(),AL=new Map(),IKW=512,IKH=360,IKP=3,ikc=document.createElement('canvas').getContext('2d',{willReadFrequently:true});ikc.canvas.width=IKW;ikc.canvas.height=IKH;
+const fontOk=(f,t)=>{try{return document.fonts.check(f,t)}catch(e){return true}};
+function inkOf(f,ch){const key=f+ch;if(IK.has(key))return IK.get(key);let r=null;ikc.clearRect(0,0,IKW,IKH);ikc.font=f;ikc.textAlign='center';ikc.textBaseline='middle';ikc.fillStyle='#000';ikc.fillText(ch,IKW/2,IKH/2);
+ try{const d=ikc.getImageData(0,0,IKW,IKH).data;if(d[3]<100){const l=new Float32Array(IKH).fill(1e4),m=new Float32Array(IKH).fill(-1e4);let any=false;
+  for(let y=0;y<IKH;y++)for(let x=0;x<IKW;x++)if(d[(y*IKW+x)*4+3]>100){any=true;for(let q=Math.max(0,y-IKP);q<=Math.min(IKH-1,y+IKP);q++){if(x-IKW/2<l[q])l[q]=x-IKW/2;if(x+1-IKW/2>m[q])m[q]=x+1-IKW/2}}
+  if(any)r={l,m}}}catch(e){}
+ if(fontOk(f,ch))IK.set(key,r);return r}
+function arcLay(L,ls,th,k){const f=`${FW[L.f]} 100px "${L.f}"`,key=[f,th,k,L.al,ls.join('\n')].join('|');if(AL.has(key))return AL.get(key);mc.font=f;const wd=x=>mc.measureText(x).width;
+ const rows=ls.map(l=>{const gl=glyphs(l),ws=gl.map(wd);let pos=0,last=-1;const it=gl.map((x,j)=>{if(j)pos+=wd(gl[j-1]+x)-ws[j-1]-ws[j]+(ws[j-1]+ws[j])/2;return{x,p:pos}});
+  const vis=it.filter(o=>o.x.trim());const pairs=vis.slice(1).map((b,n)=>{const a=vis[n],D=b.p-a.p,A=inkOf(f,a.x),B=inkOf(f,b.x),need=[];if(A&&B){let g=1e9;for(let y=0;y<IKH;y++)if(A.m[y]>-1e3&&B.l[y]<1e3)g=Math.min(g,D-A.m[y]+B.l[y]);const m=g>0?g*.45:2;for(let y=0;y<IKH;y+=2)if(A.m[y]>-1e3&&B.l[y]<1e3)need.push([y-IKH/2,A.m[y],-B.l[y],Math.min(m,D-A.m[y]+B.l[y])])}return{D,need}});
+  return{vis,pairs,e0:vis.length?vis[0].p+ws[0]/2:0,e1:vis.length?pos+ws[ws.length-1]/2-vis[vis.length-1].p:0}});
+ // Кут між двома сусідніми літерами при радіусі R: не менший, ніж у прямому рядку, і без наїзду на жодній висоті.
+ const step=(q,R)=>{let d=q.D/R;for(const[h,a,b,g]of q.need){const r=Math.max(R-k*h,R*.25);d=Math.max(d,Math.atan(a/r)+Math.atan(b/r)+g/r)}return d};
+ const ang=(o,R)=>o.vis.length?o.e0/R+o.e1/R+o.pairs.reduce((s,q)=>s+step(q,R),0):0,tot=R=>Math.max(...rows.map(o=>ang(o,R)));
+ let lo=Math.max(50,...rows.map(o=>o.e0+o.e1+o.pairs.reduce((s,q)=>s+q.D,0)))/th,hi=lo;for(let n=0;n<8&&tot(hi)>th;n++)hi*=1.5;for(let n=0;n<26;n++){const m=(lo+hi)/2;if(tot(m)>th)lo=m;else hi=m}
+ const R=hi,out={R,th,rows:rows.map(o=>{const t=ang(o,R);let a=(L.al==='left'?-th/2:L.al==='right'?th/2-t:-t/2)+o.e0/R;return o.vis.map((v,n)=>{if(n)a+=step(o.pairs[n-1],R);return[v.x,a]})})};
+ if(fontOk(f,ls.join(''))){if(AL.size>60)AL.clear();AL.set(key,out)}return out}
+function curve(L,w,ls){if(!L.cv)return null;const b=(L.cb??50)/100;if(Math.abs(b)<.01)return null;if(L.cv==='arc'){const a=arcLay(L,ls,Math.abs(b)*Math.PI,Math.sign(b)),R=a.R*L.s/100;return{arc:true,R,k:Math.sign(b),sag:R*(1-Math.cos(a.th/2)),w:R*a.th,rows:a.rows}}return{A:b*L.s*.6,n:L.wn||2,w}}
 function olStyle(L){return{w:L.s*(L.ow??.16),col:L.oc||(lum(L.col)>.55?'#14161B':'#FFFFFF')}}
 function dims(L){if(L.t==='el'){const d=elOf(L);return{w:L.s,h:L.s*d.h/d.w}}if(L.t==='tx')return tdim(L);return{w:L.s,h:L.sh==='circle'?L.s:L.sh==='arch'?L.s*1.25:L.sh==='rect'?L.s*1.25:PHA[L.sh]?L.s/PHA[L.sh]:L.cr?L.s*L.cr.h*L.img.naturalHeight/(L.cr.w*L.img.naturalWidth):L.s*L.img.naturalHeight/L.img.naturalWidth}}
 // Форми фото: none — ціле, без обрізки; rect — кадр 4:5; arch — арка; circle — коло; heart — серце; star — зірка із сімома променями.
@@ -523,10 +545,11 @@ const FT=['solid','lin','diag','rad'];
 function shade(h){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,l=(r*299+g*587+b*114)/1000,k=l>140?-.35:.55;const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0');return'#'+f(r)+f(g)+f(b)}
 function drawBg(c,b){if(b.fill)return paintFill(c,b.fill,W,H);if(b.img){if(b.fit==='contain'){c.fillStyle=b.pad||'#FFFFFF';c.fillRect(0,0,W,H);cover(c,b.img,0,0,W,H,true)}else cover(c,b.img,0,0,W,H);return}
  const d=BG[b.id];if(d.fn)return d.fn(c,W,H);const img=im(bgSrc(d));c.fillStyle=d.col||'#EEE';c.fillRect(0,0,W,H);if(img)cover(c,img,0,0,W,H)}
-function drawText(c,L){const{w,ls}=tdim(L),lh=L.s*1.15,g=curve(L,w);c.font=`${FW[L.f]} ${L.s}px "${L.f}"`;c.textBaseline='middle';const gl=[];
+function drawText(c,L){const{w,ls,g}=tdim(L),lh=L.s*1.15;c.font=`${FW[L.f]} ${L.s}px "${L.f}"`;c.textBaseline='middle';const gl=[];
  if(!g){c.textAlign=L.al;const x0=L.al==='left'?-w/2:L.al==='right'?w/2:0;ls.forEach((l,i)=>gl.push([l,x0,(i-(ls.length-1)/2)*lh,0]))}
+ else if(g.arc){c.textAlign='center';g.rows.forEach((r,i)=>{const y0=(i-(ls.length-1)/2)*lh;r.forEach(([x,f])=>gl.push([x,g.R*Math.sin(f),y0+g.k*(g.R*(1-Math.cos(f))-g.sag/2),g.k*f]))})}
  else{c.textAlign='center';ls.forEach((l,i)=>{const y0=(i-(ls.length-1)/2)*lh,ch=[...l],ws=ch.map(x=>c.measureText(x).width),lw=c.measureText(l).width,k=lw/(ws.reduce((a,b)=>a+b,0)||1),off=L.al==='left'?lw/2-w/2:L.al==='right'?w/2-lw/2:0;let s=off-lw/2;
-  ch.forEach((x,j)=>{const cw=ws[j]*k,p=s+cw/2;s+=cw;if(g.arc){const f=p/g.R;gl.push([x,g.R*Math.sin(f),y0+g.k*(g.R*(1-Math.cos(f))-g.sag/2),g.k*f])}else{const t=2*Math.PI*g.n*(p+w/2)/w;gl.push([x,p,y0+g.A*Math.sin(t),Math.atan(g.A*2*Math.PI*g.n/w*Math.cos(t))])}})})}
+  ch.forEach((x,j)=>{const cw=ws[j]*k,p=s+cw/2;s+=cw;const t=2*Math.PI*g.n*(p+w/2)/w;gl.push([x,p,y0+g.A*Math.sin(t),Math.atan(g.A*2*Math.PI*g.n/w*Math.cos(t))])})})}
  const put=(fn)=>gl.forEach(([x,px,py,r])=>{if(!r)return fn(x,px,py);c.save();c.translate(px,py);c.rotate(r);fn(x,0,0);c.restore()});
  if(L.ol){const o=olStyle(L);c.lineWidth=o.w;c.lineJoin='round';c.strokeStyle=o.col;put((x,a,b)=>c.strokeText(x,a,b))}c.fillStyle=L.col;put((x,a,b)=>c.fillText(x,a,b))}
 function drawLayer(c,L){c.save();c.translate(L.x,L.y);c.rotate(L.r);if(L.fx)c.scale(-1,1);if(L.fy)c.scale(1,-1);if(L.op!=null&&L.op<1)c.globalAlpha=L.op;
