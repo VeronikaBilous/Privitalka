@@ -163,6 +163,7 @@ h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
 .cm .rw button.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .selbar .lk{color:var(--acct)}
 #ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage.pz,.stage.pz #cv{touch-action:pinch-zoom}button,.cl,input{touch-action:manipulation}
 #cv{touch-action:none;display:block;border-radius:4px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .zm{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
 .zm .ib{width:44px;height:44px}
@@ -776,11 +777,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&performance.now()-expAt>700)e.target.hidden=true});
 let fieldPre=null;
 const FLD=new Set(['tx','tsz','tbw','padc','cb','ow','occ','tcol','pfc','ecol']);
-document.addEventListener('focusin',e=>{if(FLD.has(e.target.id)||e.target.id.startsWith('fc-'))fieldPre=snap()});
+// Палітра iPhone надсилає change після кожного дотику до кольору, тому панель тоді не перебудовується (разом із полем зникла б і палітра):
+// позначки оновлює colSync(), а всі кольори, вибрані за одне відкриття палітри, — один крок «Скасувати» (colPre).
+let colPre=null;
+function colSync(i){const v=i.value.toUpperCase(),r=i.closest('.row');let any=false;r.querySelectorAll('button').forEach(b=>{const d=b.dataset,on=[d.col,d.occ,d.ecl,d.pfc,d.pad,d.fv].some(c=>c&&c.toUpperCase()===v);b.classList.toggle('on',on);any=any||on});if(['tcol','occ','pfc','ecol'].includes(i.id))i.closest('.cl').classList.toggle('on',!any);if(i.id.startsWith('fc-'))document.querySelectorAll('#pane .tile.on[data-fill]').forEach(b=>b.classList.remove('on'))}
+document.addEventListener('click',e=>{if(e.target.type==='color'){colPre=null;fieldPre=snap()}});
+document.addEventListener('focusin',e=>{colPre=null;if(FLD.has(e.target.id)||e.target.id.startsWith('fc-'))fieldPre=snap()});
 // Safari не завжди дає повзунку фокус, тому стан для «Скасувати» запам’ятовується і з дотику.
 document.addEventListener('pointerdown',e=>{if(e.target.type==='range'&&FLD.has(e.target.id))fieldPre=snap()});
 document.addEventListener('input',e=>{if(e.target.id==='padc'&&S.bg.img){S.bg={...S.bg,pad:e.target.value};draw();return}if(e.target.id.startsWith('fc-')&&S.bg.fill){S.bg={fill:{...S.bg.fill,[e.target.id.slice(3)]:e.target.value.toUpperCase()}};draw();return}const L=S.layers[S.sel];if(!L)return;if(e.target.id==='tx'){L.text=e.target.value;syncBw(L);draw()}if(e.target.id==='tsz'){L.s=+e.target.value;syncBw(L);draw()}if(e.target.id==='tbw'){setBw(L,+e.target.value);syncBw(L);draw()}if(e.target.id==='cb'){L.cb=+e.target.value;draw()}if(e.target.id==='ow'){L.ow=e.target.value/100;draw()}if(e.target.id==='occ'){L.oc=e.target.value.toUpperCase();draw()}if(e.target.id==='tcol'){L.col=e.target.value.toUpperCase();draw()}if(e.target.id==='pfc'){L.fc=e.target.value.toUpperCase();draw()}if(e.target.id==='ecol'){L.ec=e.target.value.toUpperCase();draw()}});
-document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');hist.push(fieldPre);fut=[];if(bgc)fixText(S.layers);fieldPre=snap();tools();if(bgc||e.target.id==='occ'||e.target.id==='tcol'||e.target.id==='pfc'||e.target.id==='ecol')pane();if(bgc)draw()}});
+document.addEventListener('change',e=>{if((FLD.has(e.target.id)||e.target.id.startsWith('fc-'))&&fieldPre){const bgc=e.target.id==='padc'||e.target.id.startsWith('fc-');const col=e.target.type==='color';if(!col||!colPre||hist[hist.length-1]!==colPre){hist.push(fieldPre);colPre=col?fieldPre:null}fut=[];if(bgc){S.layers.forEach(l=>{const o=l.t==='tx'&&colPre&&colPre.layers.find(q=>q.id===l.id);if(o)l.col=o.col});fixText(S.layers)}fieldPre=snap();tools();if(col)colSync(e.target);if(bgc)draw()}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(err){toast(t('photoErr'));return}img._blob=f;
  if(fileTo==='start')return fresh(()=>openBlank(photoBg(img),'ph'));
  if(fileTo==='bg'){change(()=>{S.bg=photoBg(img);if(S.tab==='ph')S.sel=-1});if(S.tab!=='bg'&&S.tab!=='ph'){S.tab='bg';tools();pane()}}else if(fileTo==='replace'&&cur('ph')){const L=cur('ph');change(()=>{L.img=img;delete L.cr})}else change(()=>{S.layers.push({t:'ph',img,x:W/2,y:H/2,s:W*.55,r:0,sh:'none',fr:false,fc:TH().acc,fx:false});S.sel=S.layers.length-1;S.tab='ph'})});
@@ -796,14 +802,16 @@ const lp=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.wi
 const clampS=(L,s)=>L.t==='tx'?Math.min(Math.max(s,W*.02),W*.4):Math.min(Math.max(s,W*.05),W*2);
 const snapR=r=>{const q=Math.round(r/(Math.PI/2))*(Math.PI/2);return Math.abs(r-q)<.06?q:r};
 function hit(x,y,all){const pad=8*U();for(let i=S.layers.length-1;i>=0;i--){const L=S.layers[i];if(L.hd||(L.lk&&!all))continue;const{w,h}=dims(L),dx=x-L.x,dy=y-L.y,c=Math.cos(-L.r),s=Math.sin(-L.r),lx=dx*c-dy*s,ly=dx*s+dy*c;if(Math.abs(lx)<=w/2+pad&&Math.abs(ly)<=h/2+pad)return i}return -1}
-stg.addEventListener('pointerdown',e=>{if(e.target.closest('.zm')||e.button===2)return;if(!$('#cm').hidden){closeCm();return}clearTimeout(lpT);lpT=0;try{stg.setPointerCapture(e.pointerId)}catch(_){}const p=lp(e);pts.set(e.pointerId,p);spt.set(e.pointerId,sp(e));const L0=S.layers[S.sel];
- if(pts.size===2){clearTimeout(lpT);lpT=0;if(L0&&(mode==='mv'||mode==='hd')){const[a,b]=[...pts.values()];mode='pinch';g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,a:Math.atan2(b.y-a.y,b.x-a.x),s:L0.s,bw:L0.bw,r:L0.r,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:L0.x,y:L0.y};return}
-  const[a,b]=[...spt.values()];mode='vz';vmoved=true;g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,k:VW.k,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:VW.x,y:VW.y};return}
+let lastDn=null;
+function stageDown(e){if(e.target.closest('.zm')||e.button===2)return;lastDn=e;if(pts.size&&e.isPrimary)dropPts();if(!$('#cm').hidden){closeCm();return}clearTimeout(lpT);lpT=0;try{stg.setPointerCapture(e.pointerId)}catch(_){}const p=lp(e);pts.set(e.pointerId,p);spt.set(e.pointerId,sp(e));const L0=S.layers[S.sel];
+ if(pts.size===2){clearTimeout(lpT);lpT=0;if(L0&&!stg.classList.contains('pz')&&(mode==='mv'||mode==='hd')){const[a,b]=[...pts.values()];mode='pinch';g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,a:Math.atan2(b.y-a.y,b.x-a.x),s:L0.s,bw:L0.bw,r:L0.r,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:L0.x,y:L0.y};return}
+  if(stg.classList.contains('pz')){mode=null;return}const[a,b]=[...spt.values()];mode='vz';vmoved=true;g0={d:Math.hypot(b.x-a.x,b.y-a.y)||1,k:VW.k,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,x:VW.x,y:VW.y};return}
  if(pts.size>2)return;pre=snap();moved=false;vmoved=false;lp0={x:e.clientX,y:e.clientY};if(e.pointerType!=='mouse')lpT=setTimeout(()=>longPress(lp0.x,lp0.y),500);
  const ms=e.pointerType==='mouse';if(fineP!==ms){fineP=ms;hovC=-1;drawOv()}
  if(L0&&!L0.lk&&!L0.hd){const cs=corners(L0);for(const j of ms?[0,1,2,3]:[2])if(Math.hypot(p.x-cs[j].x,p.y-cs[j].y)<24*U()){if(ms)hovC=j;mode='hd';g0={d:Math.hypot(p.x-L0.x,p.y-L0.y)||1,a:Math.atan2(p.y-L0.y,p.x-L0.x),s:L0.s,bw:L0.bw,r:L0.r};return}}
  const i=hit(p.x,p.y);if(i<0){const q=spt.get(e.pointerId);mode='pan';g0={sx:q.x,sy:q.y,x:VW.x,y:VW.y};return}
- if(i!==S.sel)select(i);const L=S.layers[i];mode='mv';g0={dx:p.x-L.x,dy:p.y-L.y}});
+ if(i!==S.sel)select(i);const L=S.layers[i];mode='mv';g0={dx:p.x-L.x,dy:p.y-L.y}}
+stg.addEventListener('pointerdown',stageDown);
 stg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!pts.size)hover(e);if(!pts.has(e.pointerId))return;if(lpT&&Math.hypot(e.clientX-lp0.x,e.clientY-lp0.y)>8){clearTimeout(lpT);lpT=0}const q=sp(e);spt.set(e.pointerId,q);
  if(mode==='pan'){if(Math.hypot(q.x-g0.sx,q.y-g0.sy)>6)vmoved=true;if(vmoved){VW.x=g0.x+q.x-g0.sx;VW.y=g0.y+q.y-g0.sy;applyView(false)}return}
  if(mode==='vz'){if(spt.size<2)return;const[a,b]=[...spt.values()],k2=Math.min(ZMAX,Math.max(ZMIN,g0.k*Math.hypot(b.x-a.x,b.y-a.y)/g0.d)),cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;VW.k=k2;VW.x=g0.cx-(g0.cx-g0.x)*k2/g0.k+cx-g0.cx;VW.y=g0.cy-(g0.cy-g0.y)*k2/g0.k+cy-g0.cy;applyView(false);return}
@@ -814,7 +822,17 @@ stg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!pts.size)hov
  moved=true;draw()});
 function hover(e){fineP=true;const L=S.layers[S.sel];let j=-1;if(L&&!L.lk&&!L.hd){const p=lp(e),cs=corners(L);j=cs.findIndex(q=>Math.hypot(p.x-q.x,p.y-q.y)<24*U())}if(j!==hovC){hovC=j;stg.style.cursor=j<0?'':j%2?'nesw-resize':'nwse-resize';drawOv()}}
 stg.addEventListener('pointerleave',()=>{if(!pts.size&&hovC>=0){hovC=-1;stg.style.cursor='';drawOv()}});
-const up=e=>{clearTimeout(lpT);lpT=0;if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);spt.delete(e.pointerId);if(!pts.size){if(mode==='pan'&&!vmoved&&S.sel>=0)select(-1);if(moved&&pre){hist.push(pre);fut=[];tools();if(S.tab==='tx')pane()}mode=null;pre=null;moved=false;vmoved=false}else if(mode==='pinch'||mode==='vz')mode=null};
+function endGest(){if(moved&&pre){hist.push(pre);fut=[];tools();if(S.tab==='tx')pane()}mode=null;pre=null;moved=false;vmoved=false}
+const up=e=>{clearTimeout(lpT);lpT=0;if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);spt.delete(e.pointerId);if(!pts.size){if(mode==='pan'&&!vmoved&&S.sel>=0)select(-1);endGest()}else if(mode==='pinch'||mode==='vz')mode=null};
+// Safari на iPhone інколи не повідомляє, що палець піднято (ні pointerup, ні pointercancel). Такий «загублений» палець лишався в pts
+// і блокував полотно до перезавантаження. Тому pts звіряється зі справжнім списком дотиків; уже зроблена зміна зберігається в історії.
+function dropPts(){clearTimeout(lpT);lpT=0;if(!pts.size)return;pts.clear();spt.clear();endGest()}
+const realT=e=>[...e.touches].filter(t=>stg.contains(t.target)&&!t.target.closest('.zm')).length;
+document.addEventListener('touchstart',e=>{if(pts.size>1&&pts.size>realT(e)){dropPts();if(realT(e)===1&&lastDn&&lastDn.pointerType==='touch'&&Math.abs(e.timeStamp-lastDn.timeStamp)<100)stageDown(lastDn)}},{capture:true,passive:true});
+for(const n of['touchend','touchcancel'])document.addEventListener(n,e=>{if(pts.size>realT(e))dropPts();if(!e.touches.length){shD=null;if(lyD)lyEnd({pointerId:lyD.pid},true);if(CR)CR.drag=null}},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')dropPts()});
+// Коли збільшено саму сторінку, щипок над полотном керує нею (інакше з полотна її не зменшити), а один палець і далі редагує.
+if(window.visualViewport){const pz=()=>stg.classList.toggle('pz',visualViewport.scale>1.1);visualViewport.addEventListener('resize',pz);pz()}
 let lpT=0,lp0={x:0,y:0},cmAt=0,cmPt={x:0,y:0},clip=null;
 function stopGesture(){clearTimeout(lpT);lpT=0;if(moved&&pre)restore(pre);mode=null;pre=null;moved=false;vmoved=true}
 function longPress(x,y){lpT=0;if(pts.size!==1)return;stopGesture();openAt(x,y)}
