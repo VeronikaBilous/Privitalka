@@ -1,10 +1,10 @@
 {
- "v": 6,
- "date": "2026-12-18",
+ "v": 7,
+ "date": "2026-12-20",
  "files": {
   "index.html": {
-   "h": "52e442086d4034ac",
-   "s": 61889
+   "h": "f75216d314d0d648",
+   "s": 62941
   },
   "manifest.webmanifest": {
    "h": "278919539d039a39",
@@ -108,6 +108,16 @@
   "s": 3172
  },
  "notes": [
+  {
+   "v": 7,
+   "date": "2026-12-20",
+   "uk": [
+    "Редактор на iPhone надійніший: жести не блокують листівку, а свій колір можна вибирати скільки завгодно разів"
+   ],
+   "en": [
+    "The editor is more reliable on iPhone: gestures no longer block the card, and you can pick your own colour as many times as you like"
+   ]
+  },
   {
    "v": 6,
    "date": "2026-12-18",
